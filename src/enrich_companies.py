@@ -114,15 +114,30 @@ def fetch_wikipedia_summary(company_name: str) -> dict:
 # ---------------------------------------------------------------------------
 SEC_SUFFIX_RE = re.compile(
     r",?\s+(Inc\.?|Incorporated|Corp\.?|Corporation|Co\.?|Company|Ltd\.?|LLC|L\.P\.|PLC|"
-    r"Holdings?|Group)\.?\s*$", re.IGNORECASE)
+    r"Holdings?|Group|S\.A\.?|N\.V\.?|A\.?G\.?|S\.?E\.?|ASA|SpA|B\.?V\.?)\.?\s*$", re.IGNORECASE)
+# SEC appends the state of incorporation in slashes to disambiguate same-named companies,
+# e.g. "WHIRLPOOL CORP /DE/" — strip this before/between suffix-stripping passes.
+STATE_CODE_RE = re.compile(r"\s*/[A-Z]{2}/\s*$")
+
+# A handful of companies whose SEC legal name shares no meaningful substring with the
+# brand name at all — no string-similarity approach bridges "John Deere" to "DEERE & CO"
+# or "Instacart" to "Maplebear Inc." (its actual registrant name). Confirmed via direct
+# lookup against SEC's ticker file (2026-07-19); add more here as you find them rather
+# than trying to make the fuzzy matcher smarter — some of these are fundamentally
+# unmatchable without a lookup table.
+SEC_NAME_ALIASES = {
+    "john deere": "deere",  # -> normalize_sec_name("DEERE & CO") == "deere"
+}
 
 
 def normalize_sec_name(name: str) -> str:
-    """Strip trailing corporate suffixes so 'Asana, Inc.' and 'Asana' compare equal.
-    Iterative because some names stack suffixes ('X Holdings, Inc.')."""
+    """Strip trailing corporate suffixes and state-of-incorporation codes so
+    'Asana, Inc.' and 'WHIRLPOOL CORP /DE/' compare equal to 'Asana' and 'Whirlpool'.
+    Iterative because some names stack them ('X Holdings, Inc. /DE/')."""
     prev, n = None, name.strip()
     while prev != n:
         prev = n
+        n = STATE_CODE_RE.sub("", n)
         n = SEC_SUFFIX_RE.sub("", n).strip()
     return n.lower()
 
@@ -148,13 +163,42 @@ def load_ticker_map() -> dict:
 
 def find_cik(company_name: str, ticker_map: dict) -> str | None:
     query = normalize_sec_name(company_name)
+    query = SEC_NAME_ALIASES.get(query, query)
     if query in ticker_map:
         return ticker_map[query]
-    # fuzzy fallback on already-normalized names (both sides suffix-stripped, so a
-    # similarity cutoff is meaningful here — comparing raw un-stripped names fails
-    # for short company names where the suffix dominates the character count)
+    # Containment fallback: "robinhood" vs SEC's "Robinhood Markets" — "Markets" is a
+    # real brand word, not a legal suffix, so it survives normalization and a pure
+    # similarity ratio undershoots any reasonable cutoff for short names. But if our
+    # query is a clean prefix of a candidate (or vice versa), that's a strong signal
+    # regardless of the extra trailing word. Prefer the shortest such match (least
+    # extra text = most likely the right entity, not a coincidental prefix collision).
+    prefix_matches = [k for k in ticker_map if len(query) >= 4 and
+                      (k.startswith(query + " ") or query.startswith(k + " ") or k == query)]
+    if prefix_matches:
+        best = min(prefix_matches, key=len)
+        return ticker_map[best]
+    # fuzzy fallback on already-normalized names for everything else (typos, minor variants)
     matches = difflib.get_close_matches(query, ticker_map.keys(), n=1, cutoff=0.80)
     return ticker_map[matches[0]] if matches else None
+
+
+IFRS_REVENUE_TAGS = ["Revenue"]  # IFRS standard concept name (IAS 1 / IFRS 15), singular —
+                                 # distinct from us-gaap's plural "Revenues". Foreign private
+                                 # issuers filing 20-F often report under ifrs-full instead of
+                                 # reconciling to US-GAAP, so us-gaap-only lookups miss them
+                                 # entirely (confirmed via Grab Holdings, which has zero
+                                 # us-gaap revenue tags but presumably reports IFRS revenue).
+
+
+def _best_annual_entry(entries: list) -> dict | None:
+    """Prefer fp=='FY' entries, but fall back to any entry under an accepted annual
+    form — the form type (10-K/20-F/40-F) already guarantees it's annual data, and
+    some companies' XBRL tagging doesn't consistently set fp='FY' even on annual
+    filings (confirmed via Amazon, where fp=='FY' filtering alone found nothing
+    despite the revenue tag being present)."""
+    annual_strict = [e for e in entries if e.get("form") in ANNUAL_REPORT_FORMS and e.get("fp") == "FY"]
+    pool = annual_strict or [e for e in entries if e.get("form") in ANNUAL_REPORT_FORMS]
+    return max(pool, key=lambda e: e.get("end", "")) if pool else None
 
 
 def fetch_sec_revenue(cik: str) -> dict:
@@ -162,15 +206,17 @@ def fetch_sec_revenue(cik: str) -> dict:
     try:
         resp = requests.get(url, headers={"User-Agent": SEC_USER_AGENT}, timeout=SEC_TIMEOUT)
         resp.raise_for_status()
-        facts = resp.json().get("facts", {}).get("us-gaap", {})
-        for tag in REVENUE_TAGS:
-            entries = facts.get(tag, {}).get("units", {}).get("USD", [])
-            annual = [e for e in entries if e.get("form") in ANNUAL_REPORT_FORMS and e.get("fp") == "FY"]
-            if annual:
-                latest = max(annual, key=lambda e: e.get("end", ""))
-                return dict(sec_cik=cik, sec_revenue_usd=latest["val"],
-                           sec_revenue_fy=latest.get("fy"), sec_revenue_form=latest.get("form"),
-                           sec_ok=True)
+        all_facts = resp.json().get("facts", {})
+
+        for taxonomy, tags in [("us-gaap", REVENUE_TAGS), ("ifrs-full", IFRS_REVENUE_TAGS)]:
+            facts = all_facts.get(taxonomy, {})
+            for tag in tags:
+                entries = facts.get(tag, {}).get("units", {}).get("USD", [])
+                latest = _best_annual_entry(entries)
+                if latest:
+                    return dict(sec_cik=cik, sec_revenue_usd=latest["val"],
+                               sec_revenue_fy=latest.get("fy"), sec_revenue_form=latest.get("form"),
+                               sec_ok=True)
         return dict(sec_cik=cik, sec_revenue_usd=None, sec_revenue_fy=None, sec_revenue_form=None, sec_ok=True)
     except requests.exceptions.RequestException:
         return dict(sec_cik=cik, sec_revenue_usd=None, sec_revenue_fy=None, sec_revenue_form=None, sec_ok=False)

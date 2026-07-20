@@ -57,6 +57,18 @@ wastes an AE's morning; a P1 missed to P2 costs hours, not credibility.
 - P3 → marketing nurture list
 - DQ → suppression list; `injection_attempt` additionally → security log
 - Match agent "cannot resolve" → human review queue (bypasses scoring entirely)
+- **Unresolvable-company + competitor-typical persona/title → human review queue,
+  NOT auto-suppress** (2026-07-19 hand-audit finding, L0141). `labels.csv` ground truth
+  can say DQ/competitor because the simulation knows who the lead really is, but the
+  live pipeline can never confirm competitor status from a self-employed/personal-email
+  lead with no resolvable employer — auto-suppressing on an unverifiable inference risks
+  silently dropping a real prospect. This extends the same ambiguity discipline already
+  applied to company-name matching (§3: "must be allowed to say cannot resolve rather
+  than guess") to persona/competitor classification. Applies specifically to the subset
+  of the competitor bucket generated with `use_work_email=False` ("careful variant hides
+  employer") — track this distinctly from clear-cut competitor leads (resolved competitor
+  domain) in the Phase 5 error analysis, since conflating the two would understate how
+  often the pipeline is right to escalate rather than suppress.
 
 ---
 
@@ -115,3 +127,44 @@ Writing these down now so the error analysis has something honest to react to:
 3. At these weights, some wrong-persona leads at strong companies will land P2
    when labels say P3 — firmographics may be overweighted at 40. This is the
    first tuning-query candidate.
+   **CONFIRMED by hand-audit (2026-07-19)** — see §6 below.
+
+## 6. Hand-audit findings (2026-07-19) and rubric changes
+
+24 leads hand-audited (skewed toward BORDERLINE mid-fit cases, ghost-names-employer
+leads, and injection attempts). 5 of 24 tiers were overruled. Two systemic issues
+found, both fixed at the generator level rather than patched row-by-row:
+
+**Finding 1 — firmographics were capping tier even when persona+intent were strong.**
+Wayfair, Grab Holdings, and Illinois Tool Works were all corrected *upward* — each had
+a real buyer (champion/economic_buyer) with an active-evaluation or budget-approved
+message, but got capped by company size (`above_ceiling`, >5000 employees) or industry
+tier (ITW was `manufacturing_traditional` = weak). Confirms prediction #3.
+**Fix:** replaced ad-hoc per-bucket tier assignment (`gen_mid_fit` was literally
+`rng.choice(["P2","P3"])`) with a rubric-driven scorer that reads `scoring_weights.csv`
+directly — the same config Phase 3's SQL engine implements — so tier is computed the
+same way everywhere, not special-cased per bucket. Also reclassified
+`manufacturing_traditional` and `retail_brick_mortar` from weak → fit in `icp.yaml`
+(AP pain is largely industry-agnostic; see updated `companies_seed.csv`).
+
+**Finding 2 — general_research intent could still buy P2 through firmographics alone.**
+Teladoc was corrected *downward* (P2 → P3): a CFO with a "just learning about AP
+automation" message shouldn't get SDR-queue urgency no matter how strong their
+firmographics are. Verification after Finding 1's fix showed the literal tiering
+table (score ≥75 failing the P1 gate → P2) still let some general_research leads
+score into P2 (77–83 range) purely on persona+firmographics.
+**Fix:** added an explicit cap — `general_research` intent never exceeds P3, regardless
+of score. This is a refinement beyond what was explicitly requested; flagged here for
+visibility since it changes the tiering rule itself (§2 above no longer fully describes
+the implementation — the P2 band should be read as "score 55-74 AND intent ≠
+general_research").
+
+**Finding 3 — see routing note in §2 above (L0141).**
+
+**Net effect on the 400-lead dataset:** P1 86→120 (+34), P2 83→35 (−48),
+P3 92→98 (+6), DQ 139→147 (+8). The P1 rate (30%) is higher than a real inbound
+funnel would show — worth a tuning-query pass in Phase 5 to check whether the score
+threshold (currently 75) or persona/intent point values need adjusting once the SQL
+scorer is built, per the "deterministic where possible" design thesis: this is exactly
+the kind of drift that should be caught by evals, not assumed correct because the
+math is internally consistent.

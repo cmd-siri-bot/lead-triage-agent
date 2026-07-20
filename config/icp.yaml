@@ -24,17 +24,19 @@ firmographics:
       - healthcare_tech
       - logistics_supply_chain
       - education_tech
+      - manufacturing_traditional  # reclassified from weak, 2026-07-19 hand-audit:
+      - retail_brick_mortar        # AP pain is largely industry-agnostic; a strong
+                                    # buyer signal (economic_buyer/champion + active
+                                    # intent) shouldn't be capped by industry alone
     weak:
-      - manufacturing_traditional
-      - retail_brick_mortar
       - nonprofit
 
   employee_range:
     # ranges consumed as bands — enrichment gives estimates, never exact counts
     sweet_spot: [100, 1000]
     sellable:   [50, 5000]
-    below_floor: 1          # under this → likely too small, soft penalty
-    hard_floor: 1           # under this → DQ candidate
+    below_floor: 25          # under this → likely too small, soft penalty
+    hard_floor: 10           # under this → DQ candidate
 
   revenue_band_usd:
     sweet_spot: [20000000, 500000000]

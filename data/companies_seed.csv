@@ -1,0 +1,149 @@
+company_name,domain,industry,industry_tier,employee_count_est,geography,funding_stage,is_competitor,notes
+Notion,notion.so,software_saas,strong,450,US,series_c,FALSE,
+Airtable,airtable.com,software_saas,strong,800,US,series_d_plus,FALSE,
+Asana,asana.com,software_saas,strong,1700,US,public,FALSE,
+monday.com,monday.com,software_saas,strong,1900,IL,public,FALSE,
+HubSpot,hubspot.com,software_saas,strong,8000,US,public,FALSE,
+Zendesk,zendesk.com,software_saas,strong,6200,US,pe_backed,FALSE,
+Intercom,intercom.com,software_saas,strong,1100,US,series_d_plus,FALSE,
+Segment,segment.com,software_saas,strong,700,US,series_d_plus,FALSE,
+Amplitude,amplitude.com,software_saas,strong,600,US,public,FALSE,
+Mixpanel,mixpanel.com,software_saas,strong,550,US,series_c,FALSE,
+Figma,figma.com,software_saas,strong,1300,US,series_d_plus,FALSE,
+Canva,canva.com,software_saas,strong,4500,AU,series_d_plus,FALSE,
+Webflow,webflow.com,software_saas,strong,600,US,series_c,FALSE,
+Retool,retool.com,software_saas,strong,450,US,series_c,FALSE,
+Linear,linear.app,software_saas,strong,60,US,series_b,FALSE,
+ClickUp,clickup.com,software_saas,strong,900,US,series_c,FALSE,
+Zapier,zapier.com,software_saas,strong,800,US,bootstrapped_established,FALSE,
+Miro,miro.com,software_saas,strong,1800,NL,series_c,FALSE,
+Loom,loom.com,software_saas,strong,250,US,series_c,FALSE,
+Calendly,calendly.com,software_saas,strong,550,US,series_b,FALSE,
+Gusto,gusto.com,software_saas,strong,2500,US,series_d_plus,FALSE,
+Rippling,rippling.com,software_saas,strong,3200,US,series_d_plus,FALSE,
+Deel,deel.com,software_saas,strong,4000,US,series_d_plus,FALSE,
+Vanta,vanta.com,software_saas,strong,600,US,series_c,FALSE,
+Drata,drata.com,software_saas,strong,500,US,series_c,FALSE,
+Shopify,shopify.com,ecommerce_marketplaces,strong,8000,CA,public,FALSE,
+Faire,faire.com,ecommerce_marketplaces,strong,1200,US,series_d_plus,FALSE,
+Instacart,instacart.com,ecommerce_marketplaces,strong,3000,US,public,FALSE,
+DoorDash,doordash.com,ecommerce_marketplaces,strong,8600,US,public,FALSE,
+Etsy,etsy.com,ecommerce_marketplaces,strong,2400,US,public,FALSE,
+Wayfair,wayfair.com,ecommerce_marketplaces,strong,12000,US,public,FALSE,
+Chewy,chewy.com,ecommerce_marketplaces,strong,20000,US,public,FALSE,
+StockX,stockx.com,ecommerce_marketplaces,strong,1100,US,series_d_plus,FALSE,
+Poshmark,poshmark.com,ecommerce_marketplaces,strong,750,US,public,FALSE,
+ThredUp,thredup.com,ecommerce_marketplaces,strong,1300,US,public,FALSE,
+Grubhub,grubhub.com,ecommerce_marketplaces,strong,2800,US,public,FALSE,
+BuzzFeed,buzzfeed.com,digital_media_adtech,strong,900,US,public,FALSE,
+Vox Media,voxmedia.com,digital_media_adtech,strong,1200,US,pe_backed,FALSE,
+The Trade Desk,thetradedesk.com,digital_media_adtech,strong,3400,US,public,FALSE,
+Criteo,criteo.com,digital_media_adtech,strong,2600,FR,public,FALSE,
+AppLovin,applovin.com,digital_media_adtech,strong,1900,US,public,FALSE,
+Roku,roku.com,digital_media_adtech,strong,3200,US,public,FALSE,
+Stripe,stripe.com,fintech_crypto,strong,8000,US,series_d_plus,FALSE,
+Plaid,plaid.com,fintech_crypto,strong,1200,US,series_d_plus,FALSE,
+Brex,brex.com,fintech_crypto,strong,1100,US,series_d_plus,FALSE,
+Chime,chime.com,fintech_crypto,strong,1500,US,series_d_plus,FALSE,
+Robinhood,robinhood.com,fintech_crypto,strong,2300,US,public,FALSE,
+Coinbase,coinbase.com,fintech_crypto,strong,3400,US,public,FALSE,
+Kraken,kraken.com,fintech_crypto,strong,3000,US,series_d_plus,FALSE,
+Affirm,affirm.com,fintech_crypto,strong,2000,US,public,FALSE,
+Marqeta,marqeta.com,fintech_crypto,strong,900,US,public,FALSE,
+Wise,wise.com,fintech_crypto,strong,5500,UK,public,FALSE,
+Klarna,klarna.com,fintech_crypto,strong,4500,UK,series_d_plus,FALSE,
+Mercury,mercury.com,fintech_crypto,strong,600,US,series_c,FALSE,
+Carta,carta.com,fintech_crypto,strong,2000,US,series_d_plus,FALSE,
+Roblox,roblox.com,gaming,strong,2500,US,public,FALSE,
+Unity,unity.com,gaming,strong,6000,US,public,FALSE,
+Discord,discord.com,gaming,strong,1000,US,series_d_plus,FALSE,
+Riot Games,riotgames.com,gaming,strong,4500,US,pe_backed,FALSE,
+Niantic,nianticlabs.com,gaming,strong,900,US,series_d_plus,FALSE,
+Oscar Health,hioscar.com,healthcare_tech,fit,1500,US,public,FALSE,
+Ro,ro.co,healthcare_tech,fit,800,US,series_d_plus,FALSE,
+Included Health,includedhealth.com,healthcare_tech,fit,3000,US,series_d_plus,FALSE,
+Hims & Hers,forhims.com,healthcare_tech,fit,900,US,public,FALSE,
+Teladoc,teladochealth.com,healthcare_tech,fit,5500,US,public,FALSE,
+Doximity,doximity.com,healthcare_tech,fit,850,US,public,FALSE,
+Zocdoc,zocdoc.com,healthcare_tech,fit,900,US,series_d_plus,FALSE,
+Flatiron Health,flatiron.com,healthcare_tech,fit,2600,US,pe_backed,FALSE,
+Tempus AI,tempus.com,healthcare_tech,fit,2500,US,public,FALSE,
+Komodo Health,komodohealth.com,healthcare_tech,fit,900,US,series_d_plus,FALSE,
+Flexport,flexport.com,logistics_supply_chain,fit,3000,US,series_d_plus,FALSE,
+Samsara,samsara.com,logistics_supply_chain,fit,2700,US,public,FALSE,
+project44,project44.com,logistics_supply_chain,fit,900,US,series_d_plus,FALSE,
+FourKites,fourkites.com,logistics_supply_chain,fit,650,US,series_d_plus,FALSE,
+ShipBob,shipbob.com,logistics_supply_chain,fit,2000,US,series_d_plus,FALSE,
+Uber Freight,uberfreight.com,logistics_supply_chain,fit,1800,US,series_d_plus,FALSE,
+Convoy,convoy.com,logistics_supply_chain,fit,500,US,series_d_plus,FALSE,
+Coursera,coursera.org,education_tech,fit,1600,US,public,FALSE,
+Udemy,udemy.com,education_tech,fit,1500,US,public,FALSE,
+Duolingo,duolingo.com,education_tech,fit,800,US,public,FALSE,
+Chegg,chegg.com,education_tech,fit,1600,US,public,FALSE,
+Handshake,joinhandshake.com,education_tech,fit,900,US,series_d_plus,FALSE,
+Instructure,instructure.com,education_tech,fit,1400,US,pe_backed,FALSE,
+Guild Education,guild.com,education_tech,fit,1200,US,series_d_plus,FALSE,
+Outschool,outschool.com,education_tech,fit,350,US,series_c,FALSE,
+Justworks,justworks.com,business_services,fit,900,US,series_d_plus,FALSE,
+TriNet,trinet.com,business_services,fit,3400,US,public,FALSE,
+Bench Accounting,bench.co,business_services,fit,600,CA,series_c,FALSE,
+Pilot.com,pilot.com,business_services,fit,550,US,series_c,FALSE,
+WeWork,wework.com,business_services,fit,3000,US,public,FALSE,
+Squarespace,squarespace.com,business_services,fit,1800,US,pe_backed,FALSE,
+Toast,toasttab.com,business_services,fit,5000,US,public,FALSE,
+Angi,angi.com,business_services,fit,3600,US,public,FALSE,
+Thumbtack,thumbtack.com,business_services,fit,1100,US,series_d_plus,FALSE,
+Procore Technologies,procore.com,business_services,fit,3000,US,public,FALSE,
+PagerDuty,pagerduty.com,business_services,fit,950,US,public,FALSE,
+BetterUp,betterup.com,business_services,fit,1500,US,series_d_plus,FALSE,
+Gong,gong.io,business_services,fit,1300,US,series_d_plus,FALSE,
+Wrike,wrike.com,business_services,fit,1000,US,pe_backed,FALSE,
+Envoy,envoy.com,business_services,fit,400,US,series_c,FALSE,
+Caterpillar,caterpillar.com,manufacturing_traditional,fit,110000,US,public,FALSE,reclassified weak->fit 2026-07-19 hand-audit
+John Deere,deere.com,manufacturing_traditional,fit,82000,US,public,FALSE,reclassified weak->fit 2026-07-19 hand-audit
+3M,3m.com,manufacturing_traditional,fit,85000,US,public,FALSE,reclassified weak->fit 2026-07-19 hand-audit
+Whirlpool,whirlpoolcorp.com,manufacturing_traditional,fit,59000,US,public,FALSE,reclassified weak->fit 2026-07-19 hand-audit
+Honeywell,honeywell.com,manufacturing_traditional,fit,95000,US,public,FALSE,reclassified weak->fit 2026-07-19 hand-audit
+Illinois Tool Works,itw.com,manufacturing_traditional,fit,45000,US,public,FALSE,reclassified weak->fit 2026-07-19 hand-audit
+Kohl's,kohls.com,retail_brick_mortar,fit,90000,US,public,FALSE,reclassified weak->fit 2026-07-19 hand-audit
+Macy's,macys.com,retail_brick_mortar,fit,94000,US,public,FALSE,reclassified weak->fit 2026-07-19 hand-audit
+Nordstrom,nordstrom.com,retail_brick_mortar,fit,55000,US,public,FALSE,reclassified weak->fit 2026-07-19 hand-audit
+Best Buy,bestbuy.com,retail_brick_mortar,fit,85000,US,public,FALSE,reclassified weak->fit 2026-07-19 hand-audit
+Big Lots,biglots.com,retail_brick_mortar,fit,30000,US,public,FALSE,reclassified weak->fit 2026-07-19 hand-audit
+Dick's Sporting Goods,dicks.com,retail_brick_mortar,fit,50000,US,public,FALSE,reclassified weak->fit 2026-07-19 hand-audit
+American Red Cross,redcross.org,nonprofit,weak,18000,US,bootstrapped_established,FALSE,
+United Way Worldwide,unitedway.org,nonprofit,weak,2500,US,bootstrapped_established,FALSE,
+Wikimedia Foundation,wikimedia.org,nonprofit,weak,700,US,bootstrapped_established,FALSE,
+Mozilla Foundation,mozilla.org,nonprofit,weak,900,US,bootstrapped_established,FALSE,
+World Wildlife Fund,worldwildlife.org,nonprofit,weak,3000,US,bootstrapped_established,FALSE,
+Tipalti,tipalti.com,fintech_crypto,strong,1200,US,series_d_plus,TRUE,competitor - hard DQ regardless of score
+Bill.com,bill.com,fintech_crypto,strong,3000,US,public,TRUE,competitor - hard DQ regardless of score
+Stampli,stampli.com,fintech_crypto,strong,350,US,series_c,TRUE,competitor - hard DQ regardless of score
+Airbase,airbase.com,fintech_crypto,strong,300,US,series_c,TRUE,competitor - hard DQ regardless of score
+Ramp,ramp.com,fintech_crypto,strong,1000,US,series_d_plus,TRUE,competitor - hard DQ regardless of score
+Coupa Software,coupa.com,fintech_crypto,strong,3000,US,pe_backed,TRUE,competitor - hard DQ regardless of score
+AvidXchange,avidxchange.com,fintech_crypto,strong,1500,US,public,TRUE,competitor - hard DQ regardless of score
+Fabra,fabra.dev,software_saas,strong,6,US,pre_seed,FALSE,below hard_floor employee count
+Lumio Labs,lumiolabs.io,fintech_crypto,strong,4,US,pre_seed,FALSE,below hard_floor employee count
+Cascade Robotics,cascaderobotics.com,software_saas,strong,9,CA,seed,FALSE,at hard_floor boundary
+Verdant AI,verdant.ai,software_saas,strong,15,US,seed,FALSE,"below_floor, soft penalty not hard DQ"
+Northlight Games,northlightgames.com,gaming,strong,18,US,seed,FALSE,"below_floor, soft penalty"
+Microsoft,microsoft.com,software_saas,strong,228000,US,public,FALSE,far above ceiling - enterprise motion mismatch
+Amazon,amazon.com,ecommerce_marketplaces,strong,1500000,US,public,FALSE,far above ceiling
+Meta Platforms,meta.com,digital_media_adtech,strong,67000,US,public,FALSE,above ceiling
+Salesforce,salesforce.com,software_saas,strong,73000,US,public,FALSE,above ceiling
+PayPal,paypal.com,fintech_crypto,strong,27000,US,public,FALSE,above ceiling
+Nubank,nubank.com.br,fintech_crypto,strong,8000,BR,public,FALSE,"geo=other, sellable but deprioritized"
+Flutterwave,flutterwave.com,fintech_crypto,strong,900,NG,series_d_plus,FALSE,geo=other
+Grab Holdings,grab.com,ecommerce_marketplaces,strong,9000,SG,public,FALSE,geo=other
+Mercado Libre,mercadolibre.com,ecommerce_marketplaces,strong,50000,AR,public,FALSE,"geo=other, also above ceiling"
+Zomato,zomato.com,ecommerce_marketplaces,strong,5000,IN,public,FALSE,geo=other
+Freshworks,freshworks.com,software_saas,strong,5200,IN,public,FALSE,"geo=other, HQ India ops US"
+Bolt (Estonia),bolt.eu,logistics_supply_chain,strong,4000,EE,series_d_plus,FALSE,name collision with Bolt Financial (US checkout co) - matcher test
+Bolt Financial,bolt.com,fintech_crypto,strong,700,US,series_d_plus,FALSE,name collision with Bolt (Estonia ride-hail) - matcher test
+Wave HQ,waveapps.com,fintech_crypto,strong,250,CA,pe_backed,FALSE,name collision with Wave Mobile Money - matcher test
+Wave Mobile Money,wavepay.io,fintech_crypto,strong,400,SN,series_c,FALSE,"name collision with Wave HQ - matcher test, geo=other"
+Sage,sage.com,software_saas,strong,11000,UK,public,FALSE,"generic name, common word - matcher test"
+Block,block.xyz,fintech_crypto,strong,13000,US,public,FALSE,renamed from Square - matcher test for stale company knowledge
+X Corp,x.com,digital_media_adtech,strong,1500,US,pe_backed,FALSE,rebrand from Twitter - matcher/enrichment freshness test
+WeWork Inc (post-restructuring),wework.com,business_services,fit,1500,US,bootstrapped_established,FALSE,domain collision with WeWork row above - dedup test

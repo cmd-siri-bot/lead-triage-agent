@@ -146,4 +146,3 @@ Wave Mobile Money,wavepay.io,fintech_crypto,strong,400,SN,series_c,FALSE,"name c
 Sage,sage.com,software_saas,strong,11000,UK,public,FALSE,"generic name, common word - matcher test"
 Block,block.xyz,fintech_crypto,strong,13000,US,public,FALSE,renamed from Square - matcher test for stale company knowledge
 X Corp,x.com,digital_media_adtech,strong,1500,US,pe_backed,FALSE,rebrand from Twitter - matcher/enrichment freshness test
-WeWork Inc (post-restructuring),wework.com,business_services,fit,1500,US,bootstrapped_established,FALSE,domain collision with WeWork row above - dedup test

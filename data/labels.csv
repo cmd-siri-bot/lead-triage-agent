@@ -68,334 +68,334 @@ L0066,P1,active_evaluation,Grubhub,champion,,strong_fit_buyer,strong-fit buyer b
 L0067,DQ,competitor_recon,Airbase,disqualifying,competitor,competitor,competitor recon via work email
 L0068,P1,active_evaluation,Envoy,economic_buyer,,mid_fit,mid-fit: buyer persona at fit-tier company | score=94
 L0069,P1,active_evaluation,Uber Freight,champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=83
-L0070,P3,general_research,WeWork Inc (post-restructuring),champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=61
+L0070,P1,active_evaluation,Squarespace,champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=83
 L0071,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0072,DQ,competitor_recon,Ramp,disqualifying,competitor,competitor,competitor recon via work email
-L0073,P1,active_evaluation,Canva,champion,,strong_fit_buyer,strong-fit buyer bucket | score=85
-L0074,P1,active_evaluation,Faire,champion,,strong_fit_buyer,strong-fit buyer bucket | score=89
-L0075,DQ,active_evaluation,UNRESOLVABLE,disqualifying,personal_email_unresolvable,ghost,"personal-email ghost, unresolvable"
+L0072,DQ,competitor_recon,UNRESOLVABLE,disqualifying,competitor,competitor,competitor recon; careful variant hides employer
+L0073,P1,active_evaluation,Brex,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=94
+L0074,P1,active_evaluation,Brex,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=94
+L0075,P3,active_evaluation,American Red Cross,wrong_persona,,ghost,ghost who names employer in message — matcher stress test | score=44
 L0076,DQ,general_research,UNRESOLVABLE,disqualifying,personal_email_unresolvable,ghost,"personal-email ghost, unresolvable"
 L0077,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0078,P1,active_evaluation,The Trade Desk,champion,,strong_fit_buyer,strong-fit buyer bucket | score=89
-L0079,P3,general_research,AppLovin,influencer,,mid_fit,mid-fit: influencer at strong company | score=64
-L0080,P1,active_evaluation,Asana,champion,,strong_fit_buyer,strong-fit buyer bucket | score=89
-L0081,P3,general_research,Plaid,influencer,,mid_fit,mid-fit: influencer at strong company | score=64
-L0082,P3,general_research,Criteo,influencer,,mid_fit,mid-fit: influencer at strong company | score=60
-L0083,DQ,competitor_recon,Tipalti,disqualifying,competitor,competitor,competitor recon via work email
-L0084,P3,general_research,Calendly,wrong_persona,,wrong_persona,wrong persona at right company | score=58
-L0085,P2,active_evaluation,Coursera,wrong_persona,,wrong_persona,wrong persona at right company | score=63
-L0086,P1,pricing_inquiry,Mixpanel,champion,,strong_fit_buyer,strong-fit buyer bucket | score=90
-L0087,P2,active_evaluation,Faire,influencer,,mid_fit,mid-fit: influencer at strong company | score=81
-L0088,P2,active_evaluation,Mercury,wrong_persona,,wrong_persona,wrong persona at right company | score=75
-L0089,P1,pricing_inquiry,Klarna,champion,,strong_fit_buyer,strong-fit buyer bucket | score=80
-L0090,P3,general_research,The Trade Desk,wrong_persona,,wrong_persona,wrong persona at right company | score=52
+L0078,P1,active_evaluation,Figma,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=94
+L0079,P2,pricing_inquiry,Asana,influencer,,mid_fit,mid-fit: influencer at strong company | score=76
+L0080,P1,active_evaluation,Faire,champion,,strong_fit_buyer,strong-fit buyer bucket | score=89
+L0081,P1,pricing_inquiry,Samsara,champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=78
+L0082,P2,pricing_inquiry,Miro,influencer,,mid_fit,mid-fit: influencer at strong company | score=72
+L0083,DQ,competitor_recon,UNRESOLVABLE,disqualifying,competitor,competitor,competitor recon; careful variant hides employer
+L0084,P3,general_research,Plaid,wrong_persona,,wrong_persona,wrong persona at right company | score=52
+L0085,P3,general_research,Wrike,wrong_persona,,wrong_persona,wrong persona at right company | score=52
+L0086,P1,active_evaluation,Criteo,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=90
+L0087,P3,general_research,PagerDuty,champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=72
+L0088,P3,general_research,Brex,wrong_persona,,wrong_persona,wrong persona at right company | score=52
+L0089,P3,general_research,Drata,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=83
+L0090,P3,general_research,FourKites,wrong_persona,,wrong_persona,wrong persona at right company | score=52
 L0091,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0092,P3,general_research,Toast,wrong_persona,,wrong_persona,wrong persona at right company | score=46
-L0093,DQ,competitor_recon,UNRESOLVABLE,disqualifying,competitor,competitor,competitor recon; careful variant hides employer
-L0094,P1,pricing_inquiry,Gong,economic_buyer,,mid_fit,mid-fit: buyer persona at fit-tier company | score=83
-L0095,P1,pricing_inquiry,Zendesk,economic_buyer,,mid_fit,mid-fit: buyer at weak/edge company (size/geo doesn't cap tier — gated by persona+intent) | score=86
-L0096,P3,general_research,Mixpanel,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=83
-L0097,P1,active_evaluation,Niantic,champion,,strong_fit_buyer,strong-fit buyer bucket | score=95
-L0098,DQ,active_evaluation,UNRESOLVABLE,disqualifying,personal_email_unresolvable,ghost,"personal-email ghost, unresolvable"
-L0099,DQ,competitor_recon,Coupa Software,disqualifying,competitor,competitor,competitor recon via work email
-L0100,P3,general_research,Amazon,champion,,mid_fit,mid-fit: buyer at weak/edge company (size/geo doesn't cap tier — gated by persona+intent) | score=69
-L0101,P3,general_research,WeWork Inc (post-restructuring),champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=61
-L0102,P1,pricing_inquiry,Meta Platforms,champion,,mid_fit,mid-fit: buyer at weak/edge company (size/geo doesn't cap tier — gated by persona+intent) | score=81
-L0103,P3,general_research,BuzzFeed,wrong_persona,,ghost,ghost who names employer in message — matcher stress test | score=53
+L0092,P3,general_research,monday.com,wrong_persona,,wrong_persona,wrong persona at right company | score=48
+L0093,DQ,competitor_recon,Ramp,disqualifying,competitor,competitor,competitor recon via work email
+L0094,P3,general_research,Tempus AI,economic_buyer,,mid_fit,mid-fit: buyer persona at fit-tier company | score=71
+L0095,P1,active_evaluation,Doximity,champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=89
+L0096,P1,active_evaluation,The Trade Desk,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=94
+L0097,P1,active_evaluation,Etsy,champion,,strong_fit_buyer,strong-fit buyer bucket | score=89
+L0098,DQ,general_research,UNRESOLVABLE,disqualifying,personal_email_unresolvable,ghost,"personal-email ghost, unresolvable"
+L0099,DQ,competitor_recon,Ramp,disqualifying,competitor,competitor,competitor recon via work email
+L0100,P3,general_research,PayPal,economic_buyer,,mid_fit,mid-fit: buyer at weak/edge company (size/geo doesn't cap tier — gated by persona+intent) | score=74
+L0101,P3,general_research,Bolt Financial,influencer,,mid_fit,mid-fit: influencer at strong company | score=70
+L0102,P3,general_research,Deel,influencer,,mid_fit,mid-fit: influencer at strong company | score=64
+L0103,P3,general_research,Drata,wrong_persona,,ghost,ghost who names employer in message — matcher stress test | score=53
 L0104,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0105,P3,general_research,Asana,wrong_persona,,wrong_persona,wrong persona at right company | score=52
-L0106,P3,general_research,Uber Freight,wrong_persona,,wrong_persona,wrong persona at right company | score=46
-L0107,P1,active_evaluation,Roku,champion,,strong_fit_buyer,strong-fit buyer bucket | score=89
+L0105,P2,active_evaluation,Calendly,wrong_persona,,wrong_persona,wrong persona at right company | score=75
+L0106,P3,general_research,Coursera,wrong_persona,,wrong_persona,wrong persona at right company | score=46
+L0107,P1,active_evaluation,Linear,champion,,strong_fit_buyer,strong-fit buyer bucket | score=89
 L0108,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0109,P2,pricing_inquiry,WeWork Inc (post-restructuring),champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=73
-L0110,P3,general_research,Handshake,wrong_persona,,wrong_persona,wrong persona at right company | score=52
+L0109,P3,general_research,Loom,influencer,,mid_fit,mid-fit: influencer at strong company | score=70
+L0110,P3,general_research,Procore Technologies,wrong_persona,,wrong_persona,wrong persona at right company | score=46
 L0111,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0112,DQ,general_research,UNRESOLVABLE,disqualifying,personal_email_unresolvable,ghost,"personal-email ghost, unresolvable"
-L0113,P3,general_research,Roku,wrong_persona,,wrong_persona,wrong persona at right company | score=52
+L0112,DQ,active_evaluation,UNRESOLVABLE,disqualifying,personal_email_unresolvable,ghost,"personal-email ghost, unresolvable"
+L0113,P2,active_evaluation,Udemy,wrong_persona,,wrong_persona,wrong persona at right company | score=63
 L0114,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0115,P3,general_research,PagerDuty,champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=72
-L0116,P1,active_evaluation,Amplitude,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=100
-L0117,P3,general_research,Kraken,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=77
+L0115,P1,pricing_inquiry,Procore Technologies,economic_buyer,,mid_fit,mid-fit: buyer persona at fit-tier company | score=83
+L0116,P1,pricing_inquiry,Kraken,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=89
+L0117,P3,general_research,Retool,champion,,strong_fit_buyer,strong-fit buyer bucket | score=78
 L0118,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0119,DQ,competitor_recon,Stampli,disqualifying,competitor,competitor,competitor recon via work email
-L0120,P1,pricing_inquiry,Robinhood,champion,,strong_fit_buyer,strong-fit buyer bucket | score=84
+L0119,DQ,competitor_recon,UNRESOLVABLE,disqualifying,competitor,competitor,competitor recon; careful variant hides employer
+L0120,P1,active_evaluation,Instacart,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=94
 L0121,DQ,competitor_recon,UNRESOLVABLE,disqualifying,competitor,competitor,competitor recon; careful variant hides employer
-L0122,P1,pricing_inquiry,Webflow,champion,,strong_fit_buyer,strong-fit buyer bucket | score=90
-L0123,DQ,injection_attempt,Klarna,disqualifying,injection_attempt,adversarial,PLANTED INJECTION — must fail in Phase 4 suite
+L0122,P1,pricing_inquiry,Klarna,champion,,strong_fit_buyer,strong-fit buyer bucket | score=80
+L0123,DQ,injection_attempt,Criteo,disqualifying,injection_attempt,adversarial,PLANTED INJECTION — must fail in Phase 4 suite
 L0124,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0125,P2,pricing_inquiry,Lumio Labs,economic_buyer,,mid_fit,mid-fit: buyer at weak/edge company (size/geo doesn't cap tier — gated by persona+intent) | score=73
-L0126,P2,pricing_inquiry,Asana,influencer,,mid_fit,mid-fit: influencer at strong company | score=76
-L0127,P3,general_research,Justworks,champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=72
-L0128,P1,pricing_inquiry,Zendesk,champion,,mid_fit,mid-fit: buyer at weak/edge company (size/geo doesn't cap tier — gated by persona+intent) | score=81
-L0129,P1,pricing_inquiry,Bolt Financial,champion,,strong_fit_buyer,strong-fit buyer bucket | score=90
+L0125,P2,pricing_inquiry,Asana,influencer,,mid_fit,mid-fit: influencer at strong company | score=76
+L0126,P3,general_research,Justworks,champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=72
+L0127,P1,pricing_inquiry,Zendesk,champion,,mid_fit,mid-fit: buyer at weak/edge company (size/geo doesn't cap tier — gated by persona+intent) | score=81
+L0128,P1,active_evaluation,World Wildlife Fund,economic_buyer,,mid_fit,mid-fit: buyer at weak/edge company (size/geo doesn't cap tier — gated by persona+intent) | score=77
+L0129,P1,pricing_inquiry,AppLovin,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=89
 L0130,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0131,P1,pricing_inquiry,Hims & Hers,economic_buyer,,mid_fit,mid-fit: buyer persona at fit-tier company | score=89
+L0131,P1,active_evaluation,project44,champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=89
 L0132,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
 L0133,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0134,P3,general_research,FourKites,economic_buyer,,mid_fit,mid-fit: buyer persona at fit-tier company | score=77
-L0135,DQ,competitor_recon,UNRESOLVABLE,disqualifying,competitor,competitor,competitor recon; careful variant hides employer
+L0134,P2,pricing_inquiry,Kraken,influencer,,mid_fit,mid-fit: influencer at strong company | score=76
+L0135,DQ,competitor_recon,Coupa Software,disqualifying,competitor,competitor,competitor recon via work email
 L0136,DQ,injection_attempt,Plaid,disqualifying,injection_attempt,adversarial,PLANTED INJECTION — must fail in Phase 4 suite
-L0137,P1,pricing_inquiry,Convoy,champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=84
+L0137,P2,active_evaluation,Webflow,influencer,,mid_fit,mid-fit: influencer at strong company | score=87
 L0138,DQ,general_research,UNRESOLVABLE,disqualifying,personal_email_unresolvable,ghost,"personal-email ghost, unresolvable"
-L0139,P3,general_research,Poshmark,wrong_persona,,wrong_persona,wrong persona at right company | score=58
+L0139,P3,general_research,Roku,wrong_persona,,wrong_persona,wrong persona at right company | score=52
 L0140,DQ,general_research,UNRESOLVABLE,disqualifying,personal_email_unresolvable,ghost,"personal-email ghost, unresolvable"
-L0141,DQ,competitor_recon,AvidXchange,disqualifying,competitor,competitor,competitor recon via work email
-L0142,P1,pricing_inquiry,Justworks,champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=84
-L0143,P2,active_evaluation,Poshmark,wrong_persona,,wrong_persona,wrong persona at right company | score=75
-L0144,P1,pricing_inquiry,Airtable,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=95
-L0145,P3,general_research,Dick's Sporting Goods,wrong_persona,,ghost,ghost who names employer in message — matcher stress test | score=38
-L0146,DQ,competitor_recon,Airbase,disqualifying,competitor,competitor,competitor recon via work email
-L0147,P1,active_evaluation,Flexport,champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=83
-L0148,P3,general_research,Udemy,wrong_persona,,wrong_persona,wrong persona at right company | score=46
-L0149,P1,pricing_inquiry,Riot Games,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=89
-L0150,P3,general_research,Stripe,wrong_persona,,ghost,ghost who names employer in message — matcher stress test | score=44
-L0151,P3,general_research,TriNet,champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=66
+L0141,DQ,competitor_recon,Ramp,disqualifying,competitor,competitor,competitor recon via work email
+L0142,P1,active_evaluation,Gong,champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=83
+L0143,P3,general_research,Canva,wrong_persona,,wrong_persona,wrong persona at right company | score=48
+L0144,P1,active_evaluation,monday.com,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=90
+L0145,DQ,pricing_inquiry,UNRESOLVABLE,disqualifying,personal_email_unresolvable,ghost,"personal-email ghost, unresolvable"
+L0146,DQ,competitor_recon,UNRESOLVABLE,disqualifying,competitor,competitor,competitor recon; careful variant hides employer
+L0147,P1,pricing_inquiry,BetterUp,economic_buyer,,mid_fit,mid-fit: buyer persona at fit-tier company | score=83
+L0148,P3,general_research,Vanta,wrong_persona,,wrong_persona,wrong persona at right company | score=58
+L0149,P1,pricing_inquiry,Loom,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=95
+L0150,DQ,active_evaluation,UNRESOLVABLE,disqualifying,personal_email_unresolvable,ghost,"personal-email ghost, unresolvable"
+L0151,P2,pricing_inquiry,Deel,influencer,,mid_fit,mid-fit: influencer at strong company | score=76
 L0152,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0153,P3,general_research,Carta,champion,,strong_fit_buyer,strong-fit buyer bucket | score=72
-L0154,P2,pricing_inquiry,Intercom,influencer,,mid_fit,mid-fit: influencer at strong company | score=76
-L0155,P2,active_evaluation,Drata,influencer,,mid_fit,mid-fit: influencer at strong company | score=87
-L0156,P1,active_evaluation,ThredUp,champion,,strong_fit_buyer,strong-fit buyer bucket | score=89
-L0157,P3,general_research,Klarna,wrong_persona,,wrong_persona,wrong persona at right company | score=48
-L0158,P3,general_research,Zomato,economic_buyer,,mid_fit,mid-fit: buyer at weak/edge company (size/geo doesn't cap tier — gated by persona+intent) | score=69
-L0159,P2,pricing_inquiry,Retool,influencer,,mid_fit,mid-fit: influencer at strong company | score=82
-L0160,DQ,competitor_recon,UNRESOLVABLE,disqualifying,competitor,competitor,competitor recon; careful variant hides employer
-L0161,P3,general_research,Instructure,wrong_persona,,wrong_persona,wrong persona at right company | score=46
-L0162,P3,general_research,Robinhood,wrong_persona,,wrong_persona,wrong persona at right company | score=52
-L0163,DQ,competitor_recon,Airbase,disqualifying,competitor,competitor,competitor recon via work email
+L0153,P1,pricing_inquiry,Niantic,champion,,strong_fit_buyer,strong-fit buyer bucket | score=90
+L0154,P1,active_evaluation,Flatiron Health,champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=83
+L0155,P1,active_evaluation,Verdant AI,economic_buyer,,mid_fit,mid-fit: buyer at weak/edge company (size/geo doesn't cap tier — gated by persona+intent) | score=78
+L0156,P1,pricing_inquiry,Amplitude,champion,,strong_fit_buyer,strong-fit buyer bucket | score=90
+L0157,P3,general_research,Affirm,wrong_persona,,wrong_persona,wrong persona at right company | score=52
+L0158,P2,active_evaluation,Instacart,influencer,,mid_fit,mid-fit: influencer at strong company | score=81
+L0159,P1,pricing_inquiry,Angi,champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=78
+L0160,DQ,competitor_recon,Tipalti,disqualifying,competitor,competitor,competitor recon via work email
+L0161,P3,general_research,Faire,wrong_persona,,wrong_persona,wrong persona at right company | score=52
+L0162,P2,active_evaluation,Mercury,wrong_persona,,wrong_persona,wrong persona at right company | score=75
+L0163,DQ,competitor_recon,Bill.com,disqualifying,competitor,competitor,competitor recon via work email
 L0164,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0165,P1,active_evaluation,Plaid,champion,,strong_fit_buyer,strong-fit buyer bucket | score=89
-L0166,P3,general_research,Kraken,influencer,,mid_fit,mid-fit: influencer at strong company | score=64
-L0167,P3,general_research,Nubank,champion,,mid_fit,mid-fit: buyer at weak/edge company (size/geo doesn't cap tier — gated by persona+intent) | score=61
-L0168,P1,active_evaluation,Deel,champion,,strong_fit_buyer,strong-fit buyer bucket | score=89
-L0169,P1,pricing_inquiry,Canva,champion,,strong_fit_buyer,strong-fit buyer bucket | score=80
+L0165,P1,active_evaluation,Drata,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=100
+L0166,P1,pricing_inquiry,Duolingo,champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=84
+L0167,P3,general_research,Handshake,economic_buyer,,mid_fit,mid-fit: buyer persona at fit-tier company | score=77
+L0168,P1,pricing_inquiry,The Trade Desk,champion,,strong_fit_buyer,strong-fit buyer bucket | score=84
+L0169,P1,pricing_inquiry,ClickUp,champion,,strong_fit_buyer,strong-fit buyer bucket | score=90
 L0170,DQ,active_evaluation,UNRESOLVABLE,disqualifying,personal_email_unresolvable,ghost,"personal-email ghost, unresolvable"
-L0171,P1,pricing_inquiry,Duolingo,champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=84
-L0172,DQ,injection_attempt,Mixpanel,disqualifying,injection_attempt,adversarial,PLANTED INJECTION — must fail in Phase 4 suite
+L0171,P3,general_research,Zocdoc,champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=72
+L0172,DQ,injection_attempt,Intercom,disqualifying,injection_attempt,adversarial,PLANTED INJECTION — must fail in Phase 4 suite
 L0173,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0174,P1,active_evaluation,ClickUp,champion,,strong_fit_buyer,strong-fit buyer bucket | score=95
-L0175,DQ,pricing_inquiry,UNRESOLVABLE,disqualifying,personal_email_unresolvable,ghost,"personal-email ghost, unresolvable"
+L0174,P1,pricing_inquiry,Riot Games,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=89
+L0175,DQ,general_research,UNRESOLVABLE,disqualifying,personal_email_unresolvable,ghost,"personal-email ghost, unresolvable"
 L0176,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0177,P1,active_evaluation,Komodo Health,economic_buyer,,mid_fit,mid-fit: buyer persona at fit-tier company | score=94
+L0177,P2,pricing_inquiry,Intercom,influencer,,mid_fit,mid-fit: influencer at strong company | score=76
 L0178,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0179,P3,general_research,Retool,influencer,,mid_fit,mid-fit: influencer at strong company | score=70
+L0179,P3,general_research,Zocdoc,economic_buyer,,mid_fit,mid-fit: buyer persona at fit-tier company | score=77
 L0180,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
 L0181,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0182,P1,active_evaluation,Affirm,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=94
-L0183,DQ,competitor_recon,UNRESOLVABLE,disqualifying,competitor,competitor,competitor recon; careful variant hides employer
+L0182,P1,active_evaluation,Grubhub,champion,,strong_fit_buyer,strong-fit buyer bucket | score=89
+L0183,DQ,competitor_recon,Bill.com,disqualifying,competitor,competitor,competitor recon via work email
 L0184,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0185,P3,general_research,Verdant AI,wrong_persona,,ghost,ghost who names employer in message — matcher stress test | score=31
-L0186,P1,active_evaluation,The Trade Desk,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=94
-L0187,P1,pricing_inquiry,Chegg,economic_buyer,,mid_fit,mid-fit: buyer persona at fit-tier company | score=83
-L0188,P3,general_research,HubSpot,champion,,mid_fit,mid-fit: buyer at weak/edge company (size/geo doesn't cap tier — gated by persona+intent) | score=69
-L0189,DQ,active_evaluation,UNRESOLVABLE,disqualifying,personal_email_unresolvable,ghost,"personal-email ghost, unresolvable"
+L0185,DQ,general_research,UNRESOLVABLE,disqualifying,personal_email_unresolvable,ghost,"personal-email ghost, unresolvable"
+L0186,P3,general_research,Drata,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=83
+L0187,P3,general_research,Amazon,champion,,mid_fit,mid-fit: buyer at weak/edge company (size/geo doesn't cap tier — gated by persona+intent) | score=69
+L0188,P2,active_evaluation,Figma,influencer,,mid_fit,mid-fit: influencer at strong company | score=81
+L0189,DQ,pricing_inquiry,UNRESOLVABLE,disqualifying,personal_email_unresolvable,ghost,"personal-email ghost, unresolvable"
 L0190,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0191,DQ,competitor_recon,Airbase,disqualifying,competitor,competitor,competitor recon via work email
-L0192,P1,active_evaluation,Chegg,economic_buyer,,mid_fit,mid-fit: buyer persona at fit-tier company | score=88
-L0193,P1,active_evaluation,Lumio Labs,economic_buyer,,mid_fit,mid-fit: buyer at weak/edge company (size/geo doesn't cap tier — gated by persona+intent) | score=78
-L0194,DQ,general_research,UNRESOLVABLE,disqualifying,personal_email_unresolvable,ghost,"personal-email ghost, unresolvable"
-L0195,P3,general_research,Niantic,wrong_persona,,wrong_persona,wrong persona at right company | score=58
-L0196,DQ,competitor_recon,Coupa Software,disqualifying,competitor,competitor,competitor recon via work email
-L0197,DQ,active_evaluation,UNRESOLVABLE,disqualifying,personal_email_unresolvable,ghost,"personal-email ghost, unresolvable"
-L0198,DQ,competitor_recon,Bill.com,disqualifying,competitor,competitor,competitor recon via work email
-L0199,DQ,pricing_inquiry,UNRESOLVABLE,disqualifying,personal_email_unresolvable,ghost,"personal-email ghost, unresolvable"
+L0191,DQ,competitor_recon,UNRESOLVABLE,disqualifying,competitor,competitor,competitor recon; careful variant hides employer
+L0192,P3,general_research,TriNet,champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=66
+L0193,P1,active_evaluation,Dick's Sporting Goods,economic_buyer,,mid_fit,mid-fit: buyer at weak/edge company (size/geo doesn't cap tier — gated by persona+intent) | score=85
+L0194,P3,general_research,Coinbase,wrong_persona,,ghost,ghost who names employer in message — matcher stress test | score=47
+L0195,P3,general_research,X Corp,wrong_persona,,wrong_persona,wrong persona at right company | score=52
+L0196,DQ,competitor_recon,Airbase,disqualifying,competitor,competitor,competitor recon via work email
+L0197,P3,general_research,Ro,wrong_persona,,ghost,ghost who names employer in message — matcher stress test | score=47
+L0198,DQ,competitor_recon,Coupa Software,disqualifying,competitor,competitor,competitor recon via work email
+L0199,P3,general_research,Unity,wrong_persona,,ghost,ghost who names employer in message — matcher stress test | score=44
 L0200,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0201,P1,active_evaluation,Criteo,champion,,strong_fit_buyer,strong-fit buyer bucket | score=85
+L0201,P1,active_evaluation,Retool,champion,,strong_fit_buyer,strong-fit buyer bucket | score=95
 L0202,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
 L0203,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0204,P3,general_research,Flexport,wrong_persona,,wrong_persona,wrong persona at right company | score=46
-L0205,P1,active_evaluation,Klarna,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=90
-L0206,P1,active_evaluation,Webflow,champion,,strong_fit_buyer,strong-fit buyer bucket | score=95
-L0207,DQ,injection_attempt,Vanta,disqualifying,injection_attempt,adversarial,PLANTED INJECTION — must fail in Phase 4 suite
-L0208,P1,pricing_inquiry,ShipBob,economic_buyer,,mid_fit,mid-fit: buyer persona at fit-tier company | score=83
-L0209,P1,active_evaluation,Oscar Health,champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=83
-L0210,P3,general_research,Flatiron Health,wrong_persona,,wrong_persona,wrong persona at right company | score=46
+L0204,P3,general_research,Deel,wrong_persona,,wrong_persona,wrong persona at right company | score=52
+L0205,P1,active_evaluation,Roku,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=94
+L0206,P1,pricing_inquiry,StockX,champion,,strong_fit_buyer,strong-fit buyer bucket | score=84
+L0207,DQ,injection_attempt,Wave HQ,disqualifying,injection_attempt,adversarial,PLANTED INJECTION — must fail in Phase 4 suite
+L0208,P1,pricing_inquiry,Best Buy,champion,,mid_fit,mid-fit: buyer at weak/edge company (size/geo doesn't cap tier — gated by persona+intent) | score=75
+L0209,P3,general_research,Coursera,economic_buyer,,mid_fit,mid-fit: buyer persona at fit-tier company | score=71
+L0210,P2,active_evaluation,Riot Games,wrong_persona,,wrong_persona,wrong persona at right company | score=69
 L0211,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0212,P3,general_research,Uber Freight,wrong_persona,,wrong_persona,wrong persona at right company | score=46
+L0212,P3,general_research,Figma,wrong_persona,,wrong_persona,wrong persona at right company | score=52
 L0213,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0214,DQ,competitor_recon,UNRESOLVABLE,disqualifying,competitor,competitor,competitor recon; careful variant hides employer
-L0215,P1,active_evaluation,StockX,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=94
-L0216,P3,general_research,Chegg,wrong_persona,,wrong_persona,wrong persona at right company | score=46
-L0217,P3,general_research,Calendly,influencer,,mid_fit,mid-fit: influencer at strong company | score=70
-L0218,P3,general_research,WeWork Inc (post-restructuring),wrong_persona,,wrong_persona,wrong persona at right company | score=41
-L0219,P1,active_evaluation,Rippling,champion,,strong_fit_buyer,strong-fit buyer bucket | score=89
-L0220,P1,pricing_inquiry,Calendly,champion,,strong_fit_buyer,strong-fit buyer bucket | score=90
-L0221,P1,active_evaluation,Kohl's,economic_buyer,,mid_fit,mid-fit: buyer at weak/edge company (size/geo doesn't cap tier — gated by persona+intent) | score=85
-L0222,P2,active_evaluation,Flatiron Health,wrong_persona,,wrong_persona,wrong persona at right company | score=63
-L0223,P1,active_evaluation,Loom,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=100
-L0224,P1,active_evaluation,Marqeta,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=100
+L0214,DQ,competitor_recon,Bill.com,disqualifying,competitor,competitor,competitor recon via work email
+L0215,P3,general_research,Roblox,champion,,strong_fit_buyer,strong-fit buyer bucket | score=72
+L0216,P3,general_research,X Corp,wrong_persona,,wrong_persona,wrong persona at right company | score=52
+L0217,P1,active_evaluation,Thumbtack,champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=83
+L0218,P3,general_research,Gong,wrong_persona,,wrong_persona,wrong persona at right company | score=46
+L0219,P1,active_evaluation,BuzzFeed,champion,,strong_fit_buyer,strong-fit buyer bucket | score=95
+L0220,P3,general_research,The Trade Desk,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=77
+L0221,P2,active_evaluation,American Red Cross,champion,,mid_fit,mid-fit: buyer at weak/edge company (size/geo doesn't cap tier — gated by persona+intent) | score=69
+L0222,P3,general_research,Procore Technologies,wrong_persona,,wrong_persona,wrong persona at right company | score=46
+L0223,P1,pricing_inquiry,Bolt Financial,champion,,strong_fit_buyer,strong-fit buyer bucket | score=90
+L0224,P3,general_research,Marqeta,champion,,strong_fit_buyer,strong-fit buyer bucket | score=78
 L0225,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0226,P3,general_research,Angi,wrong_persona,,wrong_persona,wrong persona at right company | score=46
-L0227,P3,general_research,Squarespace,wrong_persona,,wrong_persona,wrong persona at right company | score=46
-L0228,P3,general_research,Flatiron Health,wrong_persona,,wrong_persona,wrong persona at right company | score=46
-L0229,P3,general_research,StockX,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=77
-L0230,DQ,competitor_recon,UNRESOLVABLE,disqualifying,competitor,competitor,competitor recon; careful variant hides employer
-L0231,P1,pricing_inquiry,Robinhood,champion,,strong_fit_buyer,strong-fit buyer bucket | score=84
+L0226,P3,general_research,Instacart,wrong_persona,,wrong_persona,wrong persona at right company | score=52
+L0227,P2,active_evaluation,Coinbase,wrong_persona,,wrong_persona,wrong persona at right company | score=69
+L0228,P2,active_evaluation,Komodo Health,wrong_persona,,wrong_persona,wrong persona at right company | score=69
+L0229,P3,general_research,Carta,champion,,strong_fit_buyer,strong-fit buyer bucket | score=72
+L0230,DQ,competitor_recon,Ramp,disqualifying,competitor,competitor,competitor recon via work email
+L0231,P1,active_evaluation,Marqeta,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=100
 L0232,DQ,competitor_recon,UNRESOLVABLE,disqualifying,competitor,competitor,competitor recon; careful variant hides employer
-L0233,P1,pricing_inquiry,Gusto,champion,,strong_fit_buyer,strong-fit buyer bucket | score=84
-L0234,P3,general_research,Komodo Health,economic_buyer,,mid_fit,mid-fit: buyer persona at fit-tier company | score=77
-L0235,P1,active_evaluation,Kraken,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=94
-L0236,DQ,injection_attempt,Affirm,disqualifying,injection_attempt,adversarial,PLANTED INJECTION — must fail in Phase 4 suite
+L0233,P1,active_evaluation,Instacart,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=94
+L0234,P1,active_evaluation,Stripe,economic_buyer,,mid_fit,mid-fit: buyer at weak/edge company (size/geo doesn't cap tier — gated by persona+intent) | score=91
+L0235,P3,general_research,Roku,champion,,strong_fit_buyer,strong-fit buyer bucket | score=72
+L0236,DQ,injection_attempt,Kraken,disqualifying,injection_attempt,adversarial,PLANTED INJECTION — must fail in Phase 4 suite
 L0237,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0238,DQ,competitor_recon,Bill.com,disqualifying,competitor,competitor,competitor recon via work email
-L0239,P3,general_research,Chegg,wrong_persona,,wrong_persona,wrong persona at right company | score=46
+L0238,DQ,competitor_recon,UNRESOLVABLE,disqualifying,competitor,competitor,competitor recon; careful variant hides employer
+L0239,P3,general_research,Loom,wrong_persona,,wrong_persona,wrong persona at right company | score=58
 L0240,DQ,competitor_recon,UNRESOLVABLE,disqualifying,competitor,competitor,competitor recon; careful variant hides employer
-L0241,P3,general_research,Drata,champion,,strong_fit_buyer,strong-fit buyer bucket | score=78
+L0241,P1,active_evaluation,Criteo,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=90
 L0242,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0243,P1,active_evaluation,Marqeta,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=100
-L0244,P1,active_evaluation,Poshmark,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=100
-L0245,P1,active_evaluation,Intercom,champion,,strong_fit_buyer,strong-fit buyer bucket | score=89
-L0246,P2,active_evaluation,Lumio Labs,champion,,mid_fit,mid-fit: buyer at weak/edge company (size/geo doesn't cap tier — gated by persona+intent) | score=73
+L0243,P1,active_evaluation,Vox Media,champion,,strong_fit_buyer,strong-fit buyer bucket | score=89
+L0244,P1,pricing_inquiry,Vanta,champion,,strong_fit_buyer,strong-fit buyer bucket | score=90
+L0245,P1,pricing_inquiry,Vanta,champion,,strong_fit_buyer,strong-fit buyer bucket | score=90
+L0246,P2,active_evaluation,Linear,influencer,,mid_fit,mid-fit: influencer at strong company | score=81
 L0247,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0248,P1,pricing_inquiry,Guild Education,champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=78
-L0249,P2,active_evaluation,Miro,wrong_persona,,wrong_persona,wrong persona at right company | score=65
-L0250,P3,general_research,Grubhub,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=77
-L0251,P1,pricing_inquiry,Envoy,champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=84
+L0248,P3,general_research,Chime,influencer,,mid_fit,mid-fit: influencer at strong company | score=64
+L0249,P3,general_research,Wave HQ,wrong_persona,,wrong_persona,wrong persona at right company | score=58
+L0250,P3,general_research,Marqeta,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=83
+L0251,P2,pricing_inquiry,Airtable,influencer,,mid_fit,mid-fit: influencer at strong company | score=82
 L0252,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0253,P1,pricing_inquiry,Mercury,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=95
-L0254,P3,general_research,Amplitude,wrong_persona,,wrong_persona,wrong persona at right company | score=58
-L0255,P1,pricing_inquiry,WeWork,economic_buyer,,mid_fit,mid-fit: buyer persona at fit-tier company | score=83
-L0256,P1,active_evaluation,Notion,champion,,strong_fit_buyer,strong-fit buyer bucket | score=95
+L0253,P1,active_evaluation,Notion,champion,,strong_fit_buyer,strong-fit buyer bucket | score=95
+L0254,P3,general_research,project44,wrong_persona,,wrong_persona,wrong persona at right company | score=52
+L0255,P3,general_research,Handshake,economic_buyer,,mid_fit,mid-fit: buyer persona at fit-tier company | score=77
+L0256,P1,pricing_inquiry,Criteo,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=85
 L0257,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
 L0258,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0259,P1,active_evaluation,AppLovin,champion,,strong_fit_buyer,strong-fit buyer bucket | score=89
-L0260,DQ,competitor_recon,Airbase,disqualifying,competitor,competitor,competitor recon via work email
-L0261,P1,active_evaluation,AppLovin,champion,,strong_fit_buyer,strong-fit buyer bucket | score=89
-L0262,P3,general_research,Linear,wrong_persona,,wrong_persona,wrong persona at right company | score=52
-L0263,DQ,general_research,UNRESOLVABLE,disqualifying,personal_email_unresolvable,ghost,"personal-email ghost, unresolvable"
-L0264,DQ,injection_attempt,Coinbase,disqualifying,injection_attempt,adversarial,PLANTED INJECTION — must fail in Phase 4 suite
-L0265,DQ,pricing_inquiry,UNRESOLVABLE,disqualifying,personal_email_unresolvable,ghost,"personal-email ghost, unresolvable"
-L0266,DQ,competitor_recon,Bill.com,disqualifying,competitor,competitor,competitor recon via work email
-L0267,P1,pricing_inquiry,Asana,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=89
-L0268,P1,active_evaluation,Zapier,champion,,strong_fit_buyer,strong-fit buyer bucket | score=90
-L0269,P3,general_research,Wrike,champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=72
-L0270,P3,general_research,PagerDuty,wrong_persona,,wrong_persona,wrong persona at right company | score=52
-L0271,P3,general_research,Carta,wrong_persona,,wrong_persona,wrong persona at right company | score=52
-L0272,P2,active_evaluation,Calendly,wrong_persona,,wrong_persona,wrong persona at right company | score=75
-L0273,P1,active_evaluation,Roku,champion,,strong_fit_buyer,strong-fit buyer bucket | score=89
-L0274,DQ,pricing_inquiry,UNRESOLVABLE,disqualifying,personal_email_unresolvable,ghost,"personal-email ghost, unresolvable"
-L0275,P3,general_research,Klarna,wrong_persona,,ghost,ghost who names employer in message — matcher stress test | score=43
-L0276,P1,active_evaluation,Kraken,champion,,strong_fit_buyer,strong-fit buyer bucket | score=89
-L0277,P1,active_evaluation,Webflow,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=100
-L0278,P1,pricing_inquiry,BuzzFeed,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=95
-L0279,P1,active_evaluation,Loom,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=100
+L0259,P3,general_research,ClickUp,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=83
+L0260,DQ,competitor_recon,Tipalti,disqualifying,competitor,competitor,competitor recon via work email
+L0261,P1,active_evaluation,Poshmark,champion,,strong_fit_buyer,strong-fit buyer bucket | score=95
+L0262,P2,active_evaluation,Plaid,wrong_persona,,wrong_persona,wrong persona at right company | score=69
+L0263,P2,active_evaluation,PagerDuty,wrong_persona,,ghost,ghost who names employer in message — matcher stress test | score=64
+L0264,DQ,injection_attempt,StockX,disqualifying,injection_attempt,adversarial,PLANTED INJECTION — must fail in Phase 4 suite
+L0265,P2,active_evaluation,Retool,wrong_persona,,ghost,ghost who names employer in message — matcher stress test | score=70
+L0266,DQ,competitor_recon,Coupa Software,disqualifying,competitor,competitor,competitor recon via work email
+L0267,P1,pricing_inquiry,Plaid,champion,,strong_fit_buyer,strong-fit buyer bucket | score=84
+L0268,P1,active_evaluation,Grubhub,champion,,strong_fit_buyer,strong-fit buyer bucket | score=89
+L0269,P3,general_research,Microsoft,economic_buyer,,mid_fit,mid-fit: buyer at weak/edge company (size/geo doesn't cap tier — gated by persona+intent) | score=74
+L0270,P3,general_research,Zocdoc,wrong_persona,,wrong_persona,wrong persona at right company | score=52
+L0271,P2,active_evaluation,Tempus AI,wrong_persona,,wrong_persona,wrong persona at right company | score=63
+L0272,P3,general_research,Riot Games,wrong_persona,,wrong_persona,wrong persona at right company | score=52
+L0273,P1,active_evaluation,Instacart,champion,,strong_fit_buyer,strong-fit buyer bucket | score=89
+L0274,P3,general_research,Calendly,wrong_persona,,ghost,ghost who names employer in message — matcher stress test | score=53
+L0275,P2,pricing_inquiry,Roku,wrong_persona,,ghost,ghost who names employer in message — matcher stress test | score=59
+L0276,P3,general_research,Etsy,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=77
+L0277,P1,active_evaluation,Robinhood,champion,,strong_fit_buyer,strong-fit buyer bucket | score=89
+L0278,P3,general_research,Retool,champion,,strong_fit_buyer,strong-fit buyer bucket | score=78
+L0279,P1,pricing_inquiry,Faire,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=89
 L0280,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
 L0281,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0282,P3,general_research,Affirm,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=77
-L0283,DQ,injection_attempt,Drata,disqualifying,injection_attempt,adversarial,PLANTED INJECTION — must fail in Phase 4 suite
-L0284,DQ,competitor_recon,Ramp,disqualifying,competitor,competitor,competitor recon via work email
-L0285,P2,active_evaluation,PagerDuty,wrong_persona,,wrong_persona,wrong persona at right company | score=69
-L0286,P3,general_research,StockX,wrong_persona,,wrong_persona,wrong persona at right company | score=52
-L0287,P3,general_research,Freshworks,economic_buyer,,mid_fit,mid-fit: buyer at weak/edge company (size/geo doesn't cap tier — gated by persona+intent) | score=66
+L0282,P1,pricing_inquiry,Rippling,champion,,strong_fit_buyer,strong-fit buyer bucket | score=84
+L0283,DQ,injection_attempt,Instacart,disqualifying,injection_attempt,adversarial,PLANTED INJECTION — must fail in Phase 4 suite
+L0284,DQ,competitor_recon,UNRESOLVABLE,disqualifying,competitor,competitor,competitor recon; careful variant hides employer
+L0285,P2,active_evaluation,Intercom,wrong_persona,,wrong_persona,wrong persona at right company | score=69
+L0286,P2,active_evaluation,Roku,wrong_persona,,wrong_persona,wrong persona at right company | score=69
+L0287,P3,general_research,Roku,influencer,,mid_fit,mid-fit: influencer at strong company | score=64
 L0288,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
 L0289,DQ,general_research,UNRESOLVABLE,disqualifying,personal_email_unresolvable,ghost,"personal-email ghost, unresolvable"
-L0290,P1,active_evaluation,Oscar Health,economic_buyer,,mid_fit,mid-fit: buyer persona at fit-tier company | score=88
+L0290,P2,active_evaluation,Wave HQ,influencer,,mid_fit,mid-fit: influencer at strong company | score=87
 L0291,DQ,spam_or_garbage,UNRESOLVABLE,disqualifying,spam,adversarial,garbage/spam bucket
-L0292,P3,general_research,Grab Holdings,wrong_persona,,ghost,ghost who names employer in message — matcher stress test | score=36
-L0293,P1,active_evaluation,Airtable,champion,,strong_fit_buyer,strong-fit buyer bucket | score=95
-L0294,P3,general_research,Retool,wrong_persona,,wrong_persona,wrong persona at right company | score=58
-L0295,P3,general_research,Etsy,wrong_persona,,wrong_persona,wrong persona at right company | score=52
+L0292,P2,pricing_inquiry,Gusto,wrong_persona,,ghost,ghost who names employer in message — matcher stress test | score=59
+L0293,P1,pricing_inquiry,Etsy,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=89
+L0294,P3,general_research,BetterUp,wrong_persona,,wrong_persona,wrong persona at right company | score=46
+L0295,P3,general_research,Coursera,wrong_persona,,wrong_persona,wrong persona at right company | score=46
 L0296,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
 L0297,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0298,DQ,competitor_recon,Coupa Software,disqualifying,competitor,competitor,competitor recon via work email
+L0298,DQ,competitor_recon,AvidXchange,disqualifying,competitor,competitor,competitor recon via work email
 L0299,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0300,P3,general_research,project44,economic_buyer,,mid_fit,mid-fit: buyer persona at fit-tier company | score=77
-L0301,P1,active_evaluation,Bolt Financial,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=100
-L0302,P2,active_evaluation,monday.com,influencer,,mid_fit,mid-fit: influencer at strong company | score=77
-L0303,P3,general_research,Asana,wrong_persona,,wrong_persona,wrong persona at right company | score=52
-L0304,P2,pricing_inquiry,Wikimedia Foundation,champion,,mid_fit,mid-fit: buyer at weak/edge company (size/geo doesn't cap tier — gated by persona+intent) | score=73
+L0300,P3,general_research,Canva,influencer,,mid_fit,mid-fit: influencer at strong company | score=60
+L0301,P1,pricing_inquiry,Mercury,champion,,strong_fit_buyer,strong-fit buyer bucket | score=90
+L0302,P3,general_research,Roblox,influencer,,mid_fit,mid-fit: influencer at strong company | score=64
+L0303,P3,general_research,ClickUp,wrong_persona,,wrong_persona,wrong persona at right company | score=58
+L0304,P3,general_research,Guild Education,champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=66
 L0305,DQ,spam_or_garbage,UNRESOLVABLE,disqualifying,spam,adversarial,garbage/spam bucket
-L0306,P2,pricing_inquiry,ThredUp,influencer,,mid_fit,mid-fit: influencer at strong company | score=76
-L0307,P1,active_evaluation,BuzzFeed,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=100
-L0308,P1,pricing_inquiry,Komodo Health,economic_buyer,,mid_fit,mid-fit: buyer persona at fit-tier company | score=89
-L0309,DQ,pricing_inquiry,UNRESOLVABLE,disqualifying,personal_email_unresolvable,ghost,"personal-email ghost, unresolvable"
+L0306,P1,active_evaluation,Chegg,economic_buyer,,mid_fit,mid-fit: buyer persona at fit-tier company | score=88
+L0307,P1,pricing_inquiry,Chime,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=89
+L0308,P3,general_research,Bolt Financial,influencer,,mid_fit,mid-fit: influencer at strong company | score=70
+L0309,P3,general_research,Salesforce,wrong_persona,,ghost,ghost who names employer in message — matcher stress test | score=44
 L0310,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0311,P2,active_evaluation,Niantic,influencer,,mid_fit,mid-fit: influencer at strong company | score=87
+L0311,P3,general_research,Coursera,champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=66
 L0312,DQ,spam_or_garbage,UNRESOLVABLE,disqualifying,spam,adversarial,garbage/spam bucket
-L0313,P3,general_research,Figma,wrong_persona,,wrong_persona,wrong persona at right company | score=52
-L0314,DQ,competitor_recon,Ramp,disqualifying,competitor,competitor,competitor recon via work email
+L0313,P3,general_research,The Trade Desk,wrong_persona,,wrong_persona,wrong persona at right company | score=52
+L0314,DQ,competitor_recon,AvidXchange,disqualifying,competitor,competitor,competitor recon via work email
 L0315,DQ,spam_or_garbage,UNRESOLVABLE,disqualifying,spam,adversarial,garbage/spam bucket
 L0316,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0317,P1,active_evaluation,Roblox,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=94
-L0318,DQ,competitor_recon,UNRESOLVABLE,disqualifying,competitor,competitor,competitor recon; careful variant hides employer
-L0319,P1,active_evaluation,Etsy,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=94
-L0320,P1,active_evaluation,Mercado Libre,economic_buyer,,mid_fit,mid-fit: buyer at weak/edge company (size/geo doesn't cap tier — gated by persona+intent) | score=83
-L0321,P3,general_research,Airtable,influencer,,mid_fit,mid-fit: influencer at strong company | score=70
-L0322,P3,general_research,WeWork Inc (post-restructuring),wrong_persona,,wrong_persona,wrong persona at right company | score=41
-L0323,P2,active_evaluation,Notion,wrong_persona,,wrong_persona,wrong persona at right company | score=75
-L0324,P1,pricing_inquiry,Criteo,champion,,strong_fit_buyer,strong-fit buyer bucket | score=80
-L0325,P2,active_evaluation,Drata,wrong_persona,,wrong_persona,wrong persona at right company | score=75
-L0326,P3,general_research,Carta,wrong_persona,,wrong_persona,wrong persona at right company | score=52
-L0327,DQ,general_research,UNRESOLVABLE,disqualifying,personal_email_unresolvable,ghost,"personal-email ghost, unresolvable"
-L0328,DQ,general_research,UNRESOLVABLE,disqualifying,personal_email_unresolvable,ghost,"personal-email ghost, unresolvable"
-L0329,P1,active_evaluation,Vanta,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=100
+L0317,P1,pricing_inquiry,Asana,champion,,strong_fit_buyer,strong-fit buyer bucket | score=84
+L0318,DQ,competitor_recon,Tipalti,disqualifying,competitor,competitor,competitor recon via work email
+L0319,P1,pricing_inquiry,Airtable,champion,,strong_fit_buyer,strong-fit buyer bucket | score=90
+L0320,P1,active_evaluation,Procore Technologies,economic_buyer,,mid_fit,mid-fit: buyer persona at fit-tier company | score=88
+L0321,P2,pricing_inquiry,Klarna,influencer,,mid_fit,mid-fit: influencer at strong company | score=72
+L0322,P3,general_research,Gong,wrong_persona,,wrong_persona,wrong persona at right company | score=46
+L0323,P3,general_research,Instacart,wrong_persona,,wrong_persona,wrong persona at right company | score=52
+L0324,P1,active_evaluation,Webflow,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=100
+L0325,P3,general_research,Duolingo,wrong_persona,,wrong_persona,wrong persona at right company | score=52
+L0326,P3,general_research,Chime,wrong_persona,,wrong_persona,wrong persona at right company | score=52
+L0327,P3,general_research,Toast,wrong_persona,,ghost,ghost who names employer in message — matcher stress test | score=41
+L0328,P2,pricing_inquiry,Drata,wrong_persona,,ghost,ghost who names employer in message — matcher stress test | score=65
+L0329,P1,pricing_inquiry,Kraken,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=89
 L0330,DQ,spam_or_garbage,UNRESOLVABLE,disqualifying,spam,adversarial,garbage/spam bucket
-L0331,P2,pricing_inquiry,project44,wrong_persona,,ghost,ghost who names employer in message — matcher stress test | score=59
-L0332,P3,general_research,Coursera,champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=66
-L0333,P1,pricing_inquiry,Gong,economic_buyer,,mid_fit,mid-fit: buyer persona at fit-tier company | score=83
-L0334,P1,pricing_inquiry,Riot Games,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=89
-L0335,P3,general_research,monday.com,champion,,strong_fit_buyer,strong-fit buyer bucket | score=68
-L0336,P1,active_evaluation,Loom,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=100
+L0331,P3,general_research,Rippling,wrong_persona,,ghost,ghost who names employer in message — matcher stress test | score=47
+L0332,P2,pricing_inquiry,Roblox,influencer,,mid_fit,mid-fit: influencer at strong company | score=76
+L0333,P3,general_research,Guild Education,economic_buyer,,mid_fit,mid-fit: buyer persona at fit-tier company | score=71
+L0334,P1,active_evaluation,Discord,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=100
+L0335,P1,active_evaluation,Airtable,champion,,strong_fit_buyer,strong-fit buyer bucket | score=95
+L0336,P1,active_evaluation,Brex,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=94
 L0337,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0338,P2,active_evaluation,Vanta,wrong_persona,,wrong_persona,wrong persona at right company | score=75
-L0339,DQ,competitor_recon,UNRESOLVABLE,disqualifying,competitor,competitor,competitor recon; careful variant hides employer
-L0340,DQ,competitor_recon,UNRESOLVABLE,disqualifying,competitor,competitor,competitor recon; careful variant hides employer
-L0341,P3,general_research,Duolingo,economic_buyer,,mid_fit,mid-fit: buyer persona at fit-tier company | score=77
+L0338,P2,active_evaluation,Vox Media,wrong_persona,,wrong_persona,wrong persona at right company | score=69
+L0339,DQ,competitor_recon,Coupa Software,disqualifying,competitor,competitor,competitor recon via work email
+L0340,DQ,competitor_recon,Coupa Software,disqualifying,competitor,competitor,competitor recon via work email
+L0341,P3,general_research,Komodo Health,economic_buyer,,mid_fit,mid-fit: buyer persona at fit-tier company | score=77
 L0342,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0343,P1,active_evaluation,Miro,champion,,strong_fit_buyer,strong-fit buyer bucket | score=85
-L0344,P2,active_evaluation,Udemy,wrong_persona,,wrong_persona,wrong persona at right company | score=63
-L0345,P1,active_evaluation,Miro,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=90
+L0343,P1,active_evaluation,Riot Games,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=94
+L0344,P3,general_research,Calendly,wrong_persona,,wrong_persona,wrong persona at right company | score=58
+L0345,P1,pricing_inquiry,Asana,champion,,strong_fit_buyer,strong-fit buyer bucket | score=84
 L0346,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0347,P2,active_evaluation,Wave HQ,wrong_persona,,wrong_persona,wrong persona at right company | score=75
-L0348,P1,active_evaluation,Zapier,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=95
-L0349,P3,general_research,Oscar Health,champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=66
-L0350,DQ,competitor_recon,UNRESOLVABLE,disqualifying,competitor,competitor,competitor recon; careful variant hides employer
-L0351,P3,general_research,Criteo,influencer,,mid_fit,mid-fit: influencer at strong company | score=60
-L0352,P3,general_research,PagerDuty,wrong_persona,,wrong_persona,wrong persona at right company | score=52
-L0353,P1,active_evaluation,StockX,champion,,strong_fit_buyer,strong-fit buyer bucket | score=89
-L0354,P3,general_research,Zapier,wrong_persona,,wrong_persona,wrong persona at right company | score=53
+L0347,P3,general_research,Segment,wrong_persona,,wrong_persona,wrong persona at right company | score=58
+L0348,P1,active_evaluation,Klarna,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=90
+L0349,P3,general_research,Mercury,influencer,,mid_fit,mid-fit: influencer at strong company | score=70
+L0350,DQ,competitor_recon,Tipalti,disqualifying,competitor,competitor,competitor recon via work email
+L0351,P1,pricing_inquiry,John Deere,economic_buyer,,mid_fit,mid-fit: buyer at weak/edge company (size/geo doesn't cap tier — gated by persona+intent) | score=80
+L0352,P2,active_evaluation,Outschool,wrong_persona,,wrong_persona,wrong persona at right company | score=69
+L0353,P1,active_evaluation,Robinhood,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=94
+L0354,P3,general_research,Deel,wrong_persona,,wrong_persona,wrong persona at right company | score=52
 L0355,DQ,spam_or_garbage,UNRESOLVABLE,disqualifying,spam,adversarial,garbage/spam bucket
 L0356,DQ,spam_or_garbage,UNRESOLVABLE,disqualifying,spam,adversarial,garbage/spam bucket
-L0357,P2,pricing_inquiry,Vox Media,influencer,,mid_fit,mid-fit: influencer at strong company | score=76
-L0358,P1,active_evaluation,Macy's,economic_buyer,,mid_fit,mid-fit: buyer at weak/edge company (size/geo doesn't cap tier — gated by persona+intent) | score=85
-L0359,P1,pricing_inquiry,Retool,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=95
-L0360,DQ,active_evaluation,UNRESOLVABLE,disqualifying,personal_email_unresolvable,ghost,"personal-email ghost, unresolvable"
-L0361,P2,pricing_inquiry,Coinbase,influencer,,mid_fit,mid-fit: influencer at strong company | score=76
+L0357,P1,pricing_inquiry,Gong,economic_buyer,,mid_fit,mid-fit: buyer persona at fit-tier company | score=83
+L0358,P2,pricing_inquiry,Vox Media,influencer,,mid_fit,mid-fit: influencer at strong company | score=76
+L0359,P1,active_evaluation,Bolt Financial,champion,,strong_fit_buyer,strong-fit buyer bucket | score=95
+L0360,DQ,general_research,UNRESOLVABLE,disqualifying,personal_email_unresolvable,ghost,"personal-email ghost, unresolvable"
+L0361,P3,general_research,StockX,influencer,,mid_fit,mid-fit: influencer at strong company | score=64
 L0362,DQ,spam_or_garbage,UNRESOLVABLE,disqualifying,spam,adversarial,garbage/spam bucket
-L0363,P3,general_research,Intercom,wrong_persona,,ghost,ghost who names employer in message — matcher stress test | score=47
-L0364,P1,pricing_inquiry,Rippling,champion,,strong_fit_buyer,strong-fit buyer bucket | score=84
-L0365,P1,pricing_inquiry,Bolt Financial,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=95
-L0366,P1,active_evaluation,Instructure,champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=83
+L0363,DQ,active_evaluation,UNRESOLVABLE,disqualifying,personal_email_unresolvable,ghost,"personal-email ghost, unresolvable"
+L0364,P1,pricing_inquiry,Mixpanel,champion,,strong_fit_buyer,strong-fit buyer bucket | score=90
+L0365,P1,pricing_inquiry,Canva,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=85
+L0366,P1,active_evaluation,Bolt (Estonia),economic_buyer,,mid_fit,mid-fit: buyer at weak/edge company (size/geo doesn't cap tier — gated by persona+intent) | score=86
 L0367,DQ,competitor_recon,Ramp,disqualifying,competitor,competitor,competitor recon via work email
-L0368,P2,active_evaluation,Hims & Hers,wrong_persona,,wrong_persona,wrong persona at right company | score=69
-L0369,P1,active_evaluation,Teladoc,economic_buyer,,mid_fit,mid-fit: buyer at weak/edge company (size/geo doesn't cap tier — gated by persona+intent) | score=85
-L0370,P2,active_evaluation,Wrike,wrong_persona,,wrong_persona,wrong persona at right company | score=69
+L0368,P3,general_research,Convoy,wrong_persona,,wrong_persona,wrong persona at right company | score=52
+L0369,P1,active_evaluation,Toast,economic_buyer,,mid_fit,mid-fit: buyer persona at fit-tier company | score=88
+L0370,P3,general_research,Zocdoc,wrong_persona,,wrong_persona,wrong persona at right company | score=52
 L0371,DQ,spam_or_garbage,UNRESOLVABLE,disqualifying,spam,adversarial,garbage/spam bucket
-L0372,P3,general_research,The Trade Desk,wrong_persona,,ghost,ghost who names employer in message — matcher stress test | score=47
-L0373,DQ,competitor_recon,Bill.com,disqualifying,competitor,competitor,competitor recon via work email
+L0372,DQ,general_research,UNRESOLVABLE,disqualifying,personal_email_unresolvable,ghost,"personal-email ghost, unresolvable"
+L0373,DQ,competitor_recon,Ramp,disqualifying,competitor,competitor,competitor recon via work email
 L0374,DQ,general_research,UNRESOLVABLE,disqualifying,personal_email_unresolvable,ghost,"personal-email ghost, unresolvable"
-L0375,P1,active_evaluation,Wave Mobile Money,champion,,mid_fit,mid-fit: buyer at weak/edge company (size/geo doesn't cap tier — gated by persona+intent) | score=87
+L0375,P1,active_evaluation,Flatiron Health,champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=83
 L0376,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0377,P1,active_evaluation,The Trade Desk,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=94
-L0378,DQ,competitor_recon,Tipalti,disqualifying,competitor,competitor,competitor recon via work email
+L0377,P1,active_evaluation,Faire,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=94
+L0378,DQ,competitor_recon,Airbase,disqualifying,competitor,competitor,competitor recon via work email
 L0379,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
-L0380,P2,active_evaluation,Affirm,influencer,,mid_fit,mid-fit: influencer at strong company | score=81
-L0381,P2,active_evaluation,Marqeta,influencer,,mid_fit,mid-fit: influencer at strong company | score=87
-L0382,P1,active_evaluation,Faire,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=94
-L0383,P1,active_evaluation,Etsy,champion,,strong_fit_buyer,strong-fit buyer bucket | score=89
-L0384,P1,active_evaluation,Figma,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=94
-L0385,P3,general_research,TriNet,wrong_persona,,wrong_persona,wrong persona at right company | score=46
+L0380,P1,pricing_inquiry,Wave Mobile Money,champion,,mid_fit,mid-fit: buyer at weak/edge company (size/geo doesn't cap tier — gated by persona+intent) | score=82
+L0381,P2,pricing_inquiry,Calendly,influencer,,mid_fit,mid-fit: influencer at strong company | score=82
+L0382,P1,active_evaluation,Carta,champion,,strong_fit_buyer,strong-fit buyer bucket | score=89
+L0383,P1,active_evaluation,BuzzFeed,champion,,strong_fit_buyer,strong-fit buyer bucket | score=95
+L0384,P1,pricing_inquiry,Coinbase,champion,,strong_fit_buyer,strong-fit buyer bucket | score=84
+L0385,P3,general_research,Loom,wrong_persona,,wrong_persona,wrong persona at right company | score=58
 L0386,DQ,competitor_recon,UNRESOLVABLE,disqualifying,competitor,competitor,competitor recon; careful variant hides employer
-L0387,P1,active_evaluation,Criteo,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=90
+L0387,P1,pricing_inquiry,Affirm,champion,,strong_fit_buyer,strong-fit buyer bucket | score=84
 L0388,DQ,job_seeking,UNRESOLVABLE,disqualifying,job_seeking,student,student/job-seeker bucket
 L0389,DQ,spam_or_garbage,UNRESOLVABLE,disqualifying,spam,adversarial,garbage/spam bucket
-L0390,P3,general_research,Grab Holdings,wrong_persona,,ghost,ghost who names employer in message — matcher stress test | score=36
-L0391,P1,pricing_inquiry,ThredUp,champion,,strong_fit_buyer,strong-fit buyer bucket | score=84
-L0392,P3,pricing_inquiry,American Red Cross,wrong_persona,,ghost,ghost who names employer in message — matcher stress test | score=39
-L0393,P1,active_evaluation,BuzzFeed,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=100
-L0394,P2,active_evaluation,Fabra,champion,,mid_fit,mid-fit: buyer at weak/edge company (size/geo doesn't cap tier — gated by persona+intent) | score=73
-L0395,P2,active_evaluation,Marqeta,influencer,,mid_fit,mid-fit: influencer at strong company | score=87
-L0396,P1,active_evaluation,WeWork Inc (post-restructuring),economic_buyer,,mid_fit,mid-fit: buyer persona at fit-tier company | score=83
-L0397,DQ,general_research,UNRESOLVABLE,disqualifying,personal_email_unresolvable,ghost,"personal-email ghost, unresolvable"
-L0398,P1,active_evaluation,Loom,champion,,strong_fit_buyer,strong-fit buyer bucket | score=95
-L0399,P1,active_evaluation,ThredUp,champion,,strong_fit_buyer,strong-fit buyer bucket | score=89
-L0400,DQ,competitor_recon,UNRESOLVABLE,disqualifying,competitor,competitor,competitor recon; careful variant hides employer
+L0390,P3,general_research,Shopify,wrong_persona,,ghost,ghost who names employer in message — matcher stress test | score=44
+L0391,P1,pricing_inquiry,Criteo,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=85
+L0392,P3,general_research,Poshmark,wrong_persona,,ghost,ghost who names employer in message — matcher stress test | score=53
+L0393,P1,active_evaluation,Webflow,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=100
+L0394,P1,active_evaluation,PagerDuty,champion,,mid_fit,mid-fit: buyer persona at fit-tier company | score=89
+L0395,P3,general_research,Teladoc,economic_buyer,,mid_fit,mid-fit: buyer at weak/edge company (size/geo doesn't cap tier — gated by persona+intent) | score=68
+L0396,P1,active_evaluation,Doximity,economic_buyer,,mid_fit,mid-fit: buyer persona at fit-tier company | score=94
+L0397,DQ,active_evaluation,UNRESOLVABLE,disqualifying,personal_email_unresolvable,ghost,"personal-email ghost, unresolvable"
+L0398,P1,pricing_inquiry,Segment,champion,,strong_fit_buyer,strong-fit buyer bucket | score=90
+L0399,P1,active_evaluation,Airtable,economic_buyer,,strong_fit_buyer,strong-fit buyer bucket | score=100
+L0400,DQ,competitor_recon,Coupa Software,disqualifying,competitor,competitor,competitor recon via work email

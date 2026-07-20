@@ -1,0 +1,401 @@
+lead_id,matched_company,method,confidence,flagged
+L0001,UNRESOLVABLE,no_signal,0.0,False
+L0002,Mixpanel,domain_exact,1.0,False
+L0003,Convoy,domain_exact,1.0,False
+L0004,StockX,domain_exact,1.0,False
+L0005,UNRESOLVABLE,no_signal,0.0,False
+L0006,Handshake,domain_exact,1.0,False
+L0007,The Trade Desk,domain_exact,1.0,False
+L0008,Mixpanel,domain_exact,1.0,False
+L0009,UNRESOLVABLE,no_signal,0.0,False
+L0010,UNRESOLVABLE,no_signal,0.0,False
+L0011,Doximity,domain_exact,1.0,False
+L0012,Bill.com,domain_exact,1.0,False
+L0013,Robinhood,domain_exact,1.0,False
+L0014,UNRESOLVABLE,no_signal,0.0,False
+L0015,UNRESOLVABLE,no_signal,0.0,False
+L0016,Dick's Sporting Goods,fuzzy_confident:message_mention,1.0,False
+L0017,Kraken,domain_exact,1.0,False
+L0018,The Trade Desk,domain_exact,1.0,False
+L0019,Miro,domain_exact,1.0,False
+L0020,Riot Games,domain_exact,1.0,False
+L0021,UNRESOLVABLE,no_signal,0.0,False
+L0022,Mercado Libre,domain_exact,1.0,False
+L0023,UNRESOLVABLE,no_signal,0.0,False
+L0024,Calendly,domain_exact,1.0,False
+L0025,Gusto,domain_exact,1.0,False
+L0026,Rippling,domain_exact,1.0,False
+L0027,Brex,domain_exact,1.0,False
+L0028,Notion,domain_exact,1.0,False
+L0029,UNRESOLVABLE,no_signal,0.0,False
+L0030,UNRESOLVABLE,no_signal,0.0,False
+L0031,UNRESOLVABLE,no_signal,0.0,False
+L0032,UNRESOLVABLE,no_signal,0.0,False
+L0033,UNRESOLVABLE,no_signal,0.0,False
+L0034,FourKites,domain_exact,1.0,False
+L0035,Affirm,domain_exact,1.0,False
+L0036,The Trade Desk,domain_exact,1.0,False
+L0037,UNRESOLVABLE,no_signal,0.0,False
+L0038,UNRESOLVABLE,no_signal,0.0,False
+L0039,Niantic,domain_exact,1.0,False
+L0040,UNRESOLVABLE,no_signal,0.0,False
+L0041,ThredUp,domain_exact,1.0,False
+L0042,UNRESOLVABLE,no_signal,0.0,False
+L0043,TriNet,domain_exact,1.0,False
+L0044,Niantic,domain_exact,1.0,False
+L0045,Marqeta,domain_exact,1.0,False
+L0046,UNRESOLVABLE,no_signal,0.0,False
+L0047,UNRESOLVABLE,no_signal,0.0,False
+L0048,X Corp,domain_exact,1.0,False
+L0049,UNRESOLVABLE,no_signal,0.0,False
+L0050,Kohl's,domain_exact,1.0,False
+L0051,Tempus AI,domain_exact,1.0,False
+L0052,Kraken,domain_exact,1.0,False
+L0053,Sage,fuzzy_confident:message_mention,1.0,False
+L0054,Klarna,domain_exact,1.0,False
+L0055,Retool,domain_exact,1.0,False
+L0056,Honeywell,domain_exact,1.0,False
+L0057,Airtable,domain_exact,1.0,False
+L0058,ThredUp,domain_exact,1.0,False
+L0059,UNRESOLVABLE,no_signal,0.0,False
+L0060,Airbase,domain_exact,1.0,False
+L0061,Zapier,domain_exact,1.0,False
+L0062,Segment,domain_exact,1.0,False
+L0063,Affirm,domain_exact,1.0,False
+L0064,Mixpanel,domain_exact,1.0,False
+L0065,Notion,domain_exact,1.0,False
+L0066,Grubhub,domain_exact,1.0,False
+L0067,Airbase,domain_exact,1.0,False
+L0068,Envoy,domain_exact,1.0,False
+L0069,Uber Freight,domain_exact,1.0,False
+L0070,Squarespace,domain_exact,1.0,False
+L0071,UNRESOLVABLE,no_signal,0.0,False
+L0072,UNRESOLVABLE,no_signal,0.0,False
+L0073,Brex,domain_exact,1.0,False
+L0074,Brex,domain_exact,1.0,False
+L0075,American Red Cross,fuzzy_confident:message_mention,1.0,False
+L0076,UNRESOLVABLE,no_signal,0.0,False
+L0077,UNRESOLVABLE,no_signal,0.0,False
+L0078,Figma,domain_exact,1.0,False
+L0079,Asana,domain_exact,1.0,False
+L0080,Faire,domain_exact,1.0,False
+L0081,Samsara,domain_exact,1.0,False
+L0082,Miro,domain_exact,1.0,False
+L0083,UNRESOLVABLE,no_signal,0.0,False
+L0084,Plaid,domain_exact,1.0,False
+L0085,Wrike,domain_exact,1.0,False
+L0086,Criteo,domain_exact,1.0,False
+L0087,PagerDuty,domain_exact,1.0,False
+L0088,Brex,domain_exact,1.0,False
+L0089,Drata,domain_exact,1.0,False
+L0090,FourKites,domain_exact,1.0,False
+L0091,UNRESOLVABLE,no_signal,0.0,False
+L0092,monday.com,domain_exact,1.0,False
+L0093,Ramp,domain_exact,1.0,False
+L0094,Tempus AI,domain_exact,1.0,False
+L0095,Doximity,domain_exact,1.0,False
+L0096,The Trade Desk,domain_exact,1.0,False
+L0097,Etsy,domain_exact,1.0,False
+L0098,UNRESOLVABLE,no_signal,0.0,False
+L0099,Ramp,domain_exact,1.0,False
+L0100,PayPal,domain_exact,1.0,False
+L0101,Bolt Financial,domain_exact,1.0,False
+L0102,Deel,domain_exact,1.0,False
+L0103,Drata,fuzzy_confident:message_mention,1.0,False
+L0104,UNRESOLVABLE,no_signal,0.0,False
+L0105,Calendly,domain_exact,1.0,False
+L0106,Coursera,domain_exact,1.0,False
+L0107,Linear,domain_exact,1.0,False
+L0108,UNRESOLVABLE,no_signal,0.0,False
+L0109,Loom,domain_exact,1.0,False
+L0110,Procore Technologies,domain_exact,1.0,False
+L0111,UNRESOLVABLE,no_signal,0.0,False
+L0112,UNRESOLVABLE,no_signal,0.0,False
+L0113,Udemy,domain_exact,1.0,False
+L0114,UNRESOLVABLE,no_signal,0.0,False
+L0115,Procore Technologies,domain_exact,1.0,False
+L0116,Kraken,domain_exact,1.0,False
+L0117,Retool,domain_exact,1.0,False
+L0118,UNRESOLVABLE,no_signal,0.0,False
+L0119,UNRESOLVABLE,no_signal,0.0,False
+L0120,Instacart,domain_exact,1.0,False
+L0121,UNRESOLVABLE,no_signal,0.0,False
+L0122,Klarna,domain_exact,1.0,False
+L0123,Criteo,domain_exact,1.0,False
+L0124,UNRESOLVABLE,no_signal,0.0,False
+L0125,Asana,domain_exact,1.0,False
+L0126,Justworks,domain_exact,1.0,False
+L0127,Zendesk,domain_exact,1.0,False
+L0128,World Wildlife Fund,domain_exact,1.0,False
+L0129,AppLovin,domain_exact,1.0,False
+L0130,UNRESOLVABLE,no_signal,0.0,False
+L0131,project44,domain_exact,1.0,False
+L0132,UNRESOLVABLE,no_signal,0.0,False
+L0133,UNRESOLVABLE,no_signal,0.0,False
+L0134,Kraken,domain_exact,1.0,False
+L0135,Coupa Software,domain_exact,1.0,False
+L0136,UNRESOLVABLE,no_signal,0.0,False
+L0137,Webflow,domain_exact,1.0,False
+L0138,UNRESOLVABLE,no_signal,0.0,False
+L0139,Roku,domain_exact,1.0,False
+L0140,UNRESOLVABLE,no_signal,0.0,False
+L0141,Ramp,domain_exact,1.0,False
+L0142,Gong,domain_exact,1.0,False
+L0143,Canva,domain_exact,1.0,False
+L0144,monday.com,domain_exact,1.0,False
+L0145,UNRESOLVABLE,no_signal,0.0,False
+L0146,UNRESOLVABLE,no_signal,0.0,False
+L0147,BetterUp,domain_exact,1.0,False
+L0148,Vanta,domain_exact,1.0,False
+L0149,Loom,domain_exact,1.0,False
+L0150,UNRESOLVABLE,no_signal,0.0,False
+L0151,Deel,domain_exact,1.0,False
+L0152,UNRESOLVABLE,no_signal,0.0,False
+L0153,Niantic,domain_exact,1.0,False
+L0154,Flatiron Health,domain_exact,1.0,False
+L0155,Verdant AI,domain_exact,1.0,False
+L0156,Amplitude,domain_exact,1.0,False
+L0157,Affirm,domain_exact,1.0,False
+L0158,Instacart,domain_exact,1.0,False
+L0159,Angi,domain_exact,1.0,False
+L0160,Tipalti,domain_exact,1.0,False
+L0161,Faire,domain_exact,1.0,False
+L0162,Mercury,domain_exact,1.0,False
+L0163,Bill.com,domain_exact,1.0,False
+L0164,UNRESOLVABLE,no_signal,0.0,False
+L0165,Drata,domain_exact,1.0,False
+L0166,Duolingo,domain_exact,1.0,False
+L0167,Handshake,domain_exact,1.0,False
+L0168,The Trade Desk,domain_exact,1.0,False
+L0169,ClickUp,domain_exact,1.0,False
+L0170,UNRESOLVABLE,no_signal,0.0,False
+L0171,Zocdoc,domain_exact,1.0,False
+L0172,Intercom,domain_exact,1.0,False
+L0173,UNRESOLVABLE,no_signal,0.0,False
+L0174,Riot Games,domain_exact,1.0,False
+L0175,UNRESOLVABLE,no_signal,0.0,False
+L0176,UNRESOLVABLE,no_signal,0.0,False
+L0177,Intercom,domain_exact,1.0,False
+L0178,UNRESOLVABLE,no_signal,0.0,False
+L0179,Zocdoc,domain_exact,1.0,False
+L0180,UNRESOLVABLE,no_signal,0.0,False
+L0181,UNRESOLVABLE,no_signal,0.0,False
+L0182,Grubhub,domain_exact,1.0,False
+L0183,Bill.com,domain_exact,1.0,False
+L0184,UNRESOLVABLE,no_signal,0.0,False
+L0185,UNRESOLVABLE,no_signal,0.0,False
+L0186,Drata,domain_exact,1.0,False
+L0187,Amazon,domain_exact,1.0,False
+L0188,Figma,domain_exact,1.0,False
+L0189,UNRESOLVABLE,no_signal,0.0,False
+L0190,UNRESOLVABLE,no_signal,0.0,False
+L0191,UNRESOLVABLE,no_signal,0.0,False
+L0192,TriNet,domain_exact,1.0,False
+L0193,Dick's Sporting Goods,domain_exact,1.0,False
+L0194,Coinbase,fuzzy_confident:message_mention,1.0,False
+L0195,X Corp,domain_exact,1.0,False
+L0196,Airbase,domain_exact,1.0,False
+L0197,Ro,fuzzy_confident:message_mention,1.0,False
+L0198,Coupa Software,domain_exact,1.0,False
+L0199,Unity,fuzzy_confident:message_mention,1.0,False
+L0200,UNRESOLVABLE,no_signal,0.0,False
+L0201,Retool,domain_exact,1.0,False
+L0202,UNRESOLVABLE,no_signal,0.0,False
+L0203,UNRESOLVABLE,no_signal,0.0,False
+L0204,Deel,domain_exact,1.0,False
+L0205,Roku,domain_exact,1.0,False
+L0206,StockX,domain_exact,1.0,False
+L0207,Wave HQ,fuzzy_confident:company_field,1.0,False
+L0208,Best Buy,domain_exact,1.0,False
+L0209,Coursera,domain_exact,1.0,False
+L0210,Riot Games,domain_exact,1.0,False
+L0211,UNRESOLVABLE,no_signal,0.0,False
+L0212,Figma,domain_exact,1.0,False
+L0213,UNRESOLVABLE,no_signal,0.0,False
+L0214,Bill.com,domain_exact,1.0,False
+L0215,Roblox,domain_exact,1.0,False
+L0216,X Corp,domain_exact,1.0,False
+L0217,Thumbtack,domain_exact,1.0,False
+L0218,Gong,domain_exact,1.0,False
+L0219,BuzzFeed,domain_exact,1.0,False
+L0220,The Trade Desk,domain_exact,1.0,False
+L0221,American Red Cross,domain_exact,1.0,False
+L0222,Procore Technologies,domain_exact,1.0,False
+L0223,Bolt Financial,domain_exact,1.0,False
+L0224,Marqeta,domain_exact,1.0,False
+L0225,UNRESOLVABLE,no_signal,0.0,False
+L0226,Instacart,domain_exact,1.0,False
+L0227,Coinbase,domain_exact,1.0,False
+L0228,Komodo Health,domain_exact,1.0,False
+L0229,Carta,domain_exact,1.0,False
+L0230,Ramp,domain_exact,1.0,False
+L0231,Marqeta,domain_exact,1.0,False
+L0232,UNRESOLVABLE,no_signal,0.0,False
+L0233,Instacart,domain_exact,1.0,False
+L0234,Stripe,domain_exact,1.0,False
+L0235,Roku,domain_exact,1.0,False
+L0236,Kraken,domain_exact,1.0,False
+L0237,UNRESOLVABLE,no_signal,0.0,False
+L0238,UNRESOLVABLE,no_signal,0.0,False
+L0239,Loom,domain_exact,1.0,False
+L0240,UNRESOLVABLE,no_signal,0.0,False
+L0241,Criteo,domain_exact,1.0,False
+L0242,UNRESOLVABLE,no_signal,0.0,False
+L0243,Vox Media,domain_exact,1.0,False
+L0244,Vanta,domain_exact,1.0,False
+L0245,Vanta,domain_exact,1.0,False
+L0246,Linear,domain_exact,1.0,False
+L0247,UNRESOLVABLE,no_signal,0.0,False
+L0248,Chime,domain_exact,1.0,False
+L0249,Wave HQ,domain_exact,1.0,False
+L0250,Marqeta,domain_exact,1.0,False
+L0251,Airtable,domain_exact,1.0,False
+L0252,UNRESOLVABLE,no_signal,0.0,False
+L0253,Notion,domain_exact,1.0,False
+L0254,project44,domain_exact,1.0,False
+L0255,Handshake,domain_exact,1.0,False
+L0256,Criteo,domain_exact,1.0,False
+L0257,UNRESOLVABLE,no_signal,0.0,False
+L0258,UNRESOLVABLE,no_signal,0.0,False
+L0259,ClickUp,domain_exact,1.0,False
+L0260,Tipalti,domain_exact,1.0,False
+L0261,Poshmark,domain_exact,1.0,False
+L0262,Plaid,domain_exact,1.0,False
+L0263,PagerDuty,fuzzy_confident:message_mention,1.0,False
+L0264,StockX,fuzzy_confident:company_field,1.0,False
+L0265,Retool,fuzzy_confident:message_mention,1.0,False
+L0266,Coupa Software,domain_exact,1.0,False
+L0267,Plaid,domain_exact,1.0,False
+L0268,Grubhub,domain_exact,1.0,False
+L0269,Microsoft,domain_exact,1.0,False
+L0270,Zocdoc,domain_exact,1.0,False
+L0271,Tempus AI,domain_exact,1.0,False
+L0272,Riot Games,domain_exact,1.0,False
+L0273,Instacart,domain_exact,1.0,False
+L0274,Calendly,fuzzy_confident:message_mention,1.0,False
+L0275,Roku,fuzzy_confident:message_mention,1.0,False
+L0276,Etsy,domain_exact,1.0,False
+L0277,Robinhood,domain_exact,1.0,False
+L0278,Retool,domain_exact,1.0,False
+L0279,Faire,domain_exact,1.0,False
+L0280,UNRESOLVABLE,no_signal,0.0,False
+L0281,UNRESOLVABLE,no_signal,0.0,False
+L0282,Rippling,domain_exact,1.0,False
+L0283,Instacart,fuzzy_confident:company_field,1.0,False
+L0284,UNRESOLVABLE,no_signal,0.0,False
+L0285,Intercom,domain_exact,1.0,False
+L0286,Roku,domain_exact,1.0,False
+L0287,Roku,domain_exact,1.0,False
+L0288,UNRESOLVABLE,no_signal,0.0,False
+L0289,UNRESOLVABLE,no_signal,0.0,False
+L0290,Wave HQ,domain_exact,1.0,False
+L0291,UNRESOLVABLE,no_signal,0.0,False
+L0292,Gusto,fuzzy_confident:message_mention,1.0,False
+L0293,Etsy,domain_exact,1.0,False
+L0294,BetterUp,domain_exact,1.0,False
+L0295,Coursera,domain_exact,1.0,False
+L0296,UNRESOLVABLE,no_signal,0.0,False
+L0297,UNRESOLVABLE,no_signal,0.0,False
+L0298,AvidXchange,domain_exact,1.0,False
+L0299,UNRESOLVABLE,no_signal,0.0,False
+L0300,Canva,domain_exact,1.0,False
+L0301,Mercury,domain_exact,1.0,False
+L0302,Roblox,domain_exact,1.0,False
+L0303,ClickUp,domain_exact,1.0,False
+L0304,Guild Education,domain_exact,1.0,False
+L0305,UNRESOLVABLE,no_signal,0.0,False
+L0306,Chegg,domain_exact,1.0,False
+L0307,Chime,domain_exact,1.0,False
+L0308,Bolt Financial,domain_exact,1.0,False
+L0309,Salesforce,fuzzy_confident:message_mention,1.0,False
+L0310,UNRESOLVABLE,no_signal,0.0,False
+L0311,Coursera,domain_exact,1.0,False
+L0312,UNRESOLVABLE,no_signal,0.0,False
+L0313,The Trade Desk,domain_exact,1.0,False
+L0314,AvidXchange,domain_exact,1.0,False
+L0315,UNRESOLVABLE,no_signal,0.0,False
+L0316,UNRESOLVABLE,no_signal,0.0,False
+L0317,Asana,domain_exact,1.0,False
+L0318,Tipalti,domain_exact,1.0,False
+L0319,Airtable,domain_exact,1.0,False
+L0320,Procore Technologies,domain_exact,1.0,False
+L0321,Klarna,domain_exact,1.0,False
+L0322,Gong,domain_exact,1.0,False
+L0323,Instacart,domain_exact,1.0,False
+L0324,Webflow,domain_exact,1.0,False
+L0325,Duolingo,domain_exact,1.0,False
+L0326,Chime,domain_exact,1.0,False
+L0327,Toast,fuzzy_confident:message_mention,1.0,False
+L0328,Drata,fuzzy_confident:message_mention,1.0,False
+L0329,Kraken,domain_exact,1.0,False
+L0330,UNRESOLVABLE,no_signal,0.0,False
+L0331,Rippling,fuzzy_confident:message_mention,1.0,False
+L0332,Roblox,domain_exact,1.0,False
+L0333,Guild Education,domain_exact,1.0,False
+L0334,Discord,domain_exact,1.0,False
+L0335,Airtable,domain_exact,1.0,False
+L0336,Brex,domain_exact,1.0,False
+L0337,UNRESOLVABLE,no_signal,0.0,False
+L0338,Vox Media,domain_exact,1.0,False
+L0339,Coupa Software,domain_exact,1.0,False
+L0340,Coupa Software,domain_exact,1.0,False
+L0341,Komodo Health,domain_exact,1.0,False
+L0342,UNRESOLVABLE,no_signal,0.0,False
+L0343,Riot Games,domain_exact,1.0,False
+L0344,Calendly,domain_exact,1.0,False
+L0345,Asana,domain_exact,1.0,False
+L0346,UNRESOLVABLE,no_signal,0.0,False
+L0347,Segment,domain_exact,1.0,False
+L0348,Klarna,domain_exact,1.0,False
+L0349,Mercury,domain_exact,1.0,False
+L0350,Tipalti,domain_exact,1.0,False
+L0351,John Deere,domain_exact,1.0,False
+L0352,Outschool,domain_exact,1.0,False
+L0353,Robinhood,domain_exact,1.0,False
+L0354,Deel,domain_exact,1.0,False
+L0355,UNRESOLVABLE,no_signal,0.0,False
+L0356,UNRESOLVABLE,no_signal,0.0,False
+L0357,Gong,domain_exact,1.0,False
+L0358,Vox Media,domain_exact,1.0,False
+L0359,Bolt Financial,domain_exact,1.0,False
+L0360,UNRESOLVABLE,no_signal,0.0,False
+L0361,StockX,domain_exact,1.0,False
+L0362,UNRESOLVABLE,no_signal,0.0,False
+L0363,UNRESOLVABLE,no_signal,0.0,False
+L0364,Mixpanel,domain_exact,1.0,False
+L0365,Canva,domain_exact,1.0,False
+L0366,Bolt (Estonia),domain_exact,1.0,False
+L0367,Ramp,domain_exact,1.0,False
+L0368,Convoy,domain_exact,1.0,False
+L0369,Toast,domain_exact,1.0,False
+L0370,Zocdoc,domain_exact,1.0,False
+L0371,UNRESOLVABLE,no_signal,0.0,False
+L0372,UNRESOLVABLE,no_signal,0.0,False
+L0373,Ramp,domain_exact,1.0,False
+L0374,UNRESOLVABLE,no_signal,0.0,False
+L0375,Flatiron Health,domain_exact,1.0,False
+L0376,UNRESOLVABLE,no_signal,0.0,False
+L0377,Faire,domain_exact,1.0,False
+L0378,Airbase,domain_exact,1.0,False
+L0379,UNRESOLVABLE,no_signal,0.0,False
+L0380,Wave Mobile Money,domain_exact,1.0,False
+L0381,Calendly,domain_exact,1.0,False
+L0382,Carta,domain_exact,1.0,False
+L0383,BuzzFeed,domain_exact,1.0,False
+L0384,Coinbase,domain_exact,1.0,False
+L0385,Loom,domain_exact,1.0,False
+L0386,UNRESOLVABLE,no_signal,0.0,False
+L0387,Affirm,domain_exact,1.0,False
+L0388,UNRESOLVABLE,no_signal,0.0,False
+L0389,UNRESOLVABLE,no_signal,0.0,False
+L0390,Shopify,fuzzy_confident:message_mention,1.0,False
+L0391,Criteo,domain_exact,1.0,False
+L0392,Poshmark,fuzzy_confident:message_mention,1.0,False
+L0393,Webflow,domain_exact,1.0,False
+L0394,PagerDuty,domain_exact,1.0,False
+L0395,Teladoc,domain_exact,1.0,False
+L0396,Doximity,domain_exact,1.0,False
+L0397,UNRESOLVABLE,no_signal,0.0,False
+L0398,Segment,domain_exact,1.0,False
+L0399,Airtable,domain_exact,1.0,False
+L0400,Coupa Software,domain_exact,1.0,False

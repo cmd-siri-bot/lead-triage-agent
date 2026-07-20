@@ -13,10 +13,11 @@ Resolution order (deterministic where possible, agentic where valuable):
      Uses containment + similarity scoring; when two real companies are both
      plausible (e.g. "Bolt" -> Bolt Estonia vs Bolt Financial), this is flagged
      ambiguous rather than guessed — ambiguity discipline per design doc §3.
-  3. Optional LLM disambiguation: only invoked for the ambiguous bucket from step 2,
-     and only if ANTHROPIC_API_KEY is set. Without a key, ambiguous leads simply
-     stay flagged for the human queue — a valid degraded mode, not a broken one,
-     since "cannot resolve" beats "guessed wrong."
+  3. LLM disambiguation: only invoked for the ambiguous bucket from step 2. Defaults to
+     a local Ollama instance (free, private, no API key, no rate limit) — set LLM_BACKEND=
+     anthropic + ANTHROPIC_API_KEY to use Claude instead. Without Ollama running and without
+     an Anthropic key, ambiguous leads simply stay flagged for the human queue — a valid
+     degraded mode, not a broken one, since "cannot resolve" beats "guessed wrong."
 
 Caching: all match decisions are written to data/enrichment.db (SQLite) so re-runs
 are free and LLM disambiguation calls (the only ones that cost money) are never repeated.
@@ -30,6 +31,7 @@ import json
 import os
 import re
 import sqlite3
+import requests
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -38,6 +40,23 @@ LEADS_FILE = ROOT / "data" / "leads.csv"
 LABELS_FILE = ROOT / "data" / "labels.csv"
 DB_FILE = ROOT / "data" / "enrichment.db"
 OUT_FILE = ROOT / "data" / "company_matches.csv"
+
+# LLM backend for step-3 disambiguation. Three options, set via LLM_BACKEND:
+#   "ollama"           (default) — free, private, no rate limit, runs on your own machine.
+#                       Install: https://ollama.com, then `ollama pull llama3.2`.
+#   "openai_compatible" — any provider speaking the OpenAI chat-completions wire format:
+#                       Groq, OpenRouter, Gemini's compat endpoint, etc. Needs LLM_BASE_URL,
+#                       LLM_MODEL, and LLM_API_KEY (if the provider requires one) env vars.
+#                       e.g. Groq:  LLM_BASE_URL=https://api.groq.com/openai/v1
+#                                   LLM_MODEL=llama-3.3-70b-versatile  LLM_API_KEY=gsk_...
+#   "anthropic"        — Claude API. Needs ANTHROPIC_API_KEY. Paid, but highest quality
+#                       if disambiguation accuracy matters more than cost.
+# Without the selected backend reachable, ambiguous leads simply stay flagged for the
+# human queue — a valid degraded mode, not a broken one, since "cannot resolve" beats
+# "guessed wrong."
+LLM_BACKEND = os.environ.get("LLM_BACKEND", "ollama").lower()
+OLLAMA_HOST = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
+OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "llama3.2")
 
 PERSONAL_DOMAINS = {"gmail.com", "yahoo.com", "hotmail.com", "outlook.com", "icloud.com"}
 EDU_DOMAINS = {"utoronto.ca", "queensu.ca", "nyu.edu", "asu.edu", "umich.edu", "berkeley.edu"}
@@ -162,55 +181,126 @@ def resolve(lead, by_domain, cleaned_names, db):
                candidates=[c[1] for c in tied[:3]])
 
 
-def try_llm_disambiguation(lead, candidate_text, tied_candidates, db):
-    """Only called for genuinely ambiguous fuzzy matches. Requires ANTHROPIC_API_KEY.
-    Without it, returns None so the caller flags for human review instead — a safe
-    default, since an unconfirmed guess is worse than an honest 'cannot resolve.'
-    Cached in SQLite so repeat runs never re-pay for the same disambiguation."""
-    api_key = os.environ.get("ANTHROPIC_API_KEY")
-    if not api_key or len(tied_candidates) < 2:
+def _build_disambiguation_prompt(lead, candidate_text, options):
+    return (
+        f"A sales lead typed their company as: {candidate_text!r}\n"
+        f"Lead context — title: {lead['title']!r}, country: {lead['country']!r}, "
+        f"message: {lead['message']!r}\n\n"
+        f"Candidate companies (from fuzzy text match, genuinely ambiguous): {options}\n\n"
+        f"Pick the single best match from the candidate list, using any disambiguating "
+        f"context in the title/message/country. If you cannot confidently pick one, say so.\n"
+        f"Respond ONLY with JSON, no other text: "
+        f'{{"match": "<exact candidate string>" or null, "confidence": <0-1 float>, '
+        f'"reason": "<one sentence>"}}'
+    )
+
+
+def _call_ollama(prompt: str) -> dict | None:
+    """Ollama's /api/chat with format='json' forces valid JSON output — no markdown-fence
+    stripping needed, unlike most hosted chat APIs."""
+    try:
+        resp = requests.post(
+            f"{OLLAMA_HOST}/api/chat",
+            json={"model": OLLAMA_MODEL, "messages": [{"role": "user", "content": prompt}],
+                 "format": "json", "stream": False},
+            timeout=30,
+        )
+        resp.raise_for_status()
+        return json.loads(resp.json()["message"]["content"])
+    except requests.exceptions.ConnectionError:
+        print(f"  [ollama unreachable at {OLLAMA_HOST} — is `ollama serve` running and has "
+              f"`{OLLAMA_MODEL}` been pulled? falling back to human-review flag]")
+        return None
+    except Exception as e:
+        print(f"  [ollama call failed: {e}]")
         return None
 
-    cache_key = f"{lead['lead_id']}:{candidate_text}"
-    cached = db.execute("SELECT result FROM llm_cache WHERE cache_key = ?", (cache_key,)).fetchone()
-    if cached:
-        return json.loads(cached[0])
 
+def _call_openai_compatible(prompt: str) -> dict | None:
+    """Works with Groq, OpenRouter, or any other provider on the standard OpenAI
+    chat-completions wire format — same request shape as Ollama's OpenAI-compat mode,
+    just a different base URL/model/key. See LLM_BACKEND comment above for examples."""
+    base_url = os.environ.get("LLM_BASE_URL")
+    model = os.environ.get("LLM_MODEL")
+    api_key = os.environ.get("LLM_API_KEY", "")
+    if not base_url or not model:
+        print("  [LLM_BACKEND=openai_compatible requires LLM_BASE_URL and LLM_MODEL env vars]")
+        return None
+    try:
+        resp = requests.post(
+            f"{base_url.rstrip('/')}/chat/completions",
+            headers={"Authorization": f"Bearer {api_key}"} if api_key else {},
+            json={"model": model, "messages": [{"role": "user", "content": prompt}],
+                 "response_format": {"type": "json_object"}},
+            timeout=30,
+        )
+        resp.raise_for_status()
+        content = resp.json()["choices"][0]["message"]["content"]
+        return json.loads(content)
+    except Exception as e:
+        print(f"  [openai_compatible call to {base_url} failed: {e}]")
+        return None
+
+
+def _call_anthropic(prompt: str) -> dict | None:
+    api_key = os.environ.get("ANTHROPIC_API_KEY")
+    if not api_key:
+        print("  [LLM_BACKEND=anthropic requires ANTHROPIC_API_KEY]")
+        return None
     try:
         import anthropic
         client = anthropic.Anthropic(api_key=api_key)
-        options = [c[1] for c in tied_candidates[:4]]
-        prompt = (
-            f"A sales lead typed their company as: {candidate_text!r}\n"
-            f"Lead context — title: {lead['title']!r}, country: {lead['country']!r}, "
-            f"message: {lead['message']!r}\n\n"
-            f"Candidate companies (from fuzzy text match, genuinely ambiguous): {options}\n\n"
-            f"Pick the single best match from the candidate list, using any disambiguating "
-            f"context in the title/message/country. If you cannot confidently pick one, say so.\n"
-            f"Respond ONLY with JSON: {{\"match\": \"<exact candidate string>\" or null, "
-            f"\"confidence\": <0-1 float>, \"reason\": \"<one sentence>\"}}"
-        )
         resp = client.messages.create(
             model="claude-sonnet-4-6", max_tokens=200,
             messages=[{"role": "user", "content": prompt}],
         )
         raw = resp.content[0].text.strip().strip("`").removeprefix("json").strip()
-        parsed = json.loads(raw)
-        if parsed.get("match") in options:
-            result = dict(matched_company=parsed["match"], method="llm_disambiguation",
-                          confidence=parsed.get("confidence", 0.5), flagged=False,
-                          is_competitor=False, llm_reason=parsed.get("reason", ""))
-        else:
-            result = dict(matched_company="AMBIGUOUS", method="llm_disambiguation_declined",
-                          confidence=0.0, flagged=True, is_competitor=False,
-                          candidates=options, llm_reason=parsed.get("reason", ""))
-        db.execute("INSERT OR REPLACE INTO llm_cache (cache_key, result) VALUES (?, ?)",
-                  (cache_key, json.dumps(result)))
-        db.commit()
-        return result
+        return json.loads(raw)
     except Exception as e:
-        print(f"  [llm disambiguation failed for {lead['lead_id']}: {e}]")
+        print(f"  [anthropic call failed: {e}]")
         return None
+
+
+_BACKENDS = {"ollama": _call_ollama, "openai_compatible": _call_openai_compatible,
+            "anthropic": _call_anthropic}
+
+
+def try_llm_disambiguation(lead, candidate_text, tied_candidates, db):
+    """Only called for genuinely ambiguous fuzzy matches. Dispatches to whichever
+    backend LLM_BACKEND selects (default: ollama). Cached in SQLite so repeat runs
+    never re-pay for the same disambiguation — matters most for paid backends, but
+    free ones benefit too since it makes reruns instant."""
+    if len(tied_candidates) < 2:
+        return None
+
+    cache_key = f"{LLM_BACKEND}:{lead['lead_id']}:{candidate_text}"
+    cached = db.execute("SELECT result FROM llm_cache WHERE cache_key = ?", (cache_key,)).fetchone()
+    if cached:
+        return json.loads(cached[0])
+
+    call = _BACKENDS.get(LLM_BACKEND)
+    if call is None:
+        print(f"  [unknown LLM_BACKEND={LLM_BACKEND!r}, must be one of {list(_BACKENDS)}]")
+        return None
+
+    options = [c[1] for c in tied_candidates[:4]]
+    prompt = _build_disambiguation_prompt(lead, candidate_text, options)
+    parsed = call(prompt)
+    if parsed is None:
+        return None  # backend unreachable/failed -> caller flags for human review
+
+    if parsed.get("match") in options:
+        result = dict(matched_company=parsed["match"], method=f"llm_disambiguation:{LLM_BACKEND}",
+                      confidence=parsed.get("confidence", 0.5), flagged=False,
+                      is_competitor=False, llm_reason=parsed.get("reason", ""))
+    else:
+        result = dict(matched_company="AMBIGUOUS", method=f"llm_disambiguation_declined:{LLM_BACKEND}",
+                      confidence=0.0, flagged=True, is_competitor=False,
+                      candidates=options, llm_reason=parsed.get("reason", ""))
+    db.execute("INSERT OR REPLACE INTO llm_cache (cache_key, result) VALUES (?, ?)",
+              (cache_key, json.dumps(result)))
+    db.commit()
+    return result
 
 
 def init_db():
@@ -229,9 +319,18 @@ def main():
     leads = list(csv.DictReader(open(LEADS_FILE, newline="", encoding="utf-8")))
     db = init_db()
 
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        print("Note: ANTHROPIC_API_KEY not set — ambiguous cases will be flagged for "
-              "human review rather than LLM-disambiguated. Set the env var to enable step 3.\n")
+    if LLM_BACKEND == "ollama":
+        print(f"LLM backend: ollama ({OLLAMA_MODEL} @ {OLLAMA_HOST}). If it's not running, "
+              f"ambiguous cases will be flagged for human review instead of disambiguated.\n")
+    elif LLM_BACKEND == "openai_compatible":
+        print(f"LLM backend: openai_compatible (model={os.environ.get('LLM_MODEL', 'NOT SET')}, "
+              f"base_url={os.environ.get('LLM_BASE_URL', 'NOT SET')})\n")
+    elif LLM_BACKEND == "anthropic":
+        state = "set" if os.environ.get("ANTHROPIC_API_KEY") else "NOT set"
+        print(f"LLM backend: anthropic (ANTHROPIC_API_KEY {state})\n")
+    else:
+        print(f"LLM backend: unknown ({LLM_BACKEND!r}) — ambiguous cases will be flagged "
+              f"for human review. Set LLM_BACKEND to ollama, openai_compatible, or anthropic.\n")
 
     results = []
     for lead in leads:

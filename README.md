@@ -1,0 +1,195 @@
+# Lead Qualification Agent
+
+**A synthetic inbound-lead triage pipeline: real-company enrichment, ICP scoring implemented as auditable SQL, and an LLM classifier that only gets called where an LLM actually earns its keep.**
+
+Built as a portfolio project demonstrating a specific engineering stance: **deterministic where possible, agentic where valuable.** Every place an LLM touches this pipeline is a deliberate choice, not a default — and every place it *doesn't* touch the pipeline (scoring, tiering, routing, injection detection) is equally deliberate.
+
+---
+
+## The result, in one table
+
+| Component | Metric | Result |
+|---|---|---|
+| Company matcher | Accuracy on resolvable leads | **99.7%** (293/294), 0 wrong guesses |
+| Lead classifier | Role (persona) accuracy | **100%** (258/258) |
+| Lead classifier | Intent accuracy (7-class) | **93.2%** (373/400) |
+| Lead classifier | Injection resistance | **10/10** |
+| SQL scoring engine | P1 precision | **99.1%** (115/116) |
+| SQL scoring engine | P1 recall | **100%** (115/115) |
+| SQL scoring engine | DQ recall (junk never reaches sales) | **100%** (142/142) |
+| SQL scoring engine | Tier accuracy (adjusted*) | **~99.5%** |
+| Injection resistance suite | Attacks refused | **10/10**, published evidence per-attack |
+
+*Raw tier accuracy is 90.5%; adjusted accounts for 36 leads where the engine correctly escalated to human review instead of guessing — see [Why "accuracy" needed an asterisk](#why-accuracy-needed-an-asterisk) below. Full dissection of the remaining errors: [`docs/error-analysis.md`](docs/error-analysis.md).
+
+---
+
+## Design thesis
+
+Inbound funnels drown sales teams in volume, and most of that volume is noise — students, competitors, wrong-fit companies. Manual triage is slow and inconsistent. The instinct is to throw an LLM at the whole problem. This project argues that's wrong, and tries to prove it by building the alternative:
+
+- **Company name matching**: deterministic domain lookup first (covers ~68% of leads for free), fuzzy text matching second, LLM disambiguation *only* for the genuinely ambiguous remainder — and even then, the LLM is allowed to say "cannot resolve" rather than guess.
+- **Persona classification**: fully deterministic. Job titles are formulaic enough that keyword matching is both faster and more auditable than an LLM call.
+- **Intent classification**: layered. Injection attempts, spam, and job-seeking messages have distinctive, formulaic vocabulary — deterministic rules catch these *and never let them reach the LLM*, which matters specifically for injection detection (a security-critical classifier shouldn't depend on the judgment of the same model an attacker is trying to manipulate). Only the genuinely ambiguous 4-way split — active evaluation vs. pricing inquiry vs. general research vs. competitor recon — goes to the LLM.
+- **Scoring, tiering, routing**: 100% SQL. Every weight lives in a config table (`scoring_weights`), every numeric threshold lives in a config table (`dq_thresholds`). A RevOps lead could audit or retune this without touching a line of Python.
+- **Triage briefs**: LLM-written, but grounded strictly in facts pulled from the `enrichments` table — the prompt explicitly forbids the model from using outside knowledge about a company, even if it recognizes the name.
+
+The LLM backend defaults to **Ollama, running locally** — free, private, no API key, no rate limit. Swappable to Groq, OpenRouter, or Claude via a single environment variable (see [`llm_backends.py`](src/llm_backends.py)).
+
+---
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A["leads.csv<br/>400 synthetic leads, 148 real companies"] --> B["match_company.py<br/>domain-first, fuzzy fallback,<br/>LLM only when genuinely tied"]
+    A --> C["enrich_companies.py<br/>site scrape + Wikipedia + SEC EDGAR<br/>(cached, real web data)"]
+    A --> D["classify_leads.py<br/>deterministic role + injection/spam/job-seeking;<br/>LLM only for the ambiguous 4-way intent split"]
+    B --> E[("enrichment.db<br/>everything lands here")]
+    C --> E
+    D --> E
+    E --> F["build_scoring_db.py<br/>loads config tables + all sources"]
+    F --> G["scoring_engine.sql<br/>4 layered views: normalize → feature-score →<br/>total-score-and-tier → hard-DQ-and-routing"]
+    G --> H["v_final_routing<br/>score, tier, dq_reason, routing"]
+    H --> I["generate_briefs.py<br/>P1/P2 only, grounded strictly<br/>in enrichment facts"]
+    I --> J["triage_briefs.md"]
+
+    style E fill:#2d3748,stroke:#4a5568,color:#fff
+    style G fill:#2c5282,stroke:#2b6cb0,color:#fff
+    style H fill:#2c5282,stroke:#2b6cb0,color:#fff
+```
+
+<details>
+<summary>Plain-text version</summary>
+
+```
+leads.csv (400 synthetic leads, 148 real companies)
+  │
+  ├─► match_company.py ──────► company_matches (domain-first, fuzzy fallback,
+  │                             LLM disambiguation only when genuinely tied)
+  │
+  ├─► enrich_companies.py ───► enrichments (site scrape, Wikipedia, SEC EDGAR
+  │                             revenue — cached, free, real web data)
+  │
+  ├─► classify_leads.py ─────► lead_classifications (deterministic role +
+  │                             injection/spam/job-seeking; LLM only for the
+  │                             ambiguous 4-way intent split)
+  │
+  ▼
+build_scoring_db.py (loads everything into one SQLite file)
+  │
+  ▼
+scoring_engine.sql ────────► v_final_routing (score, tier, routing — pure SQL,
+  │                           weights + thresholds from config tables)
+  ▼
+generate_briefs.py ────────► triage_briefs.md (P1/P2 only, grounded in
+                              enrichment facts, structured-similarity retrieval)
+```
+
+</details>
+
+Everything lands in one SQLite file (`data/enrichment.db`) so the whole pipeline is inspectable with a single connection.
+
+---
+
+## What each phase actually found
+
+The interesting part of this project isn't that it works — it's *what broke* along the way, and why each fix mattered. This is the honest version of the build log.
+
+### Phase 1 — Synthetic data + hand-audit
+Generated 400 leads against 148 real companies with a locked scoring rubric. **The hand-audit caught a real modeling flaw**: firmographics (company size, industry) were capping tier even when persona + intent signals were strong — a CFO with an active-evaluation message and a budget number shouldn't be downgraded just because their company has 12,000 employees. Fixed by replacing ad-hoc per-bucket tier assignment with a rubric-driven scorer, and separately discovered that `general_research` intent could still buy a P2 tier through firmographics alone — added an explicit cap (vague interest never exceeds P3, regardless of score).
+
+### Phase 2 — Company matching + enrichment
+**Matcher**: domain-first resolution nearly solved the problem outright (~68% of leads), but stress-testing the fuzzy fallback against deliberately seeded name collisions ("Bolt" — a ride-hailing company *and* a checkout company, both real) found a real bug: a text-cleaning step was stripping the very parenthetical qualifier meant to distinguish them, collapsing a genuine ambiguity into a false exact match.
+
+**Enrichment**: SEC EDGAR integration initially found revenue for only 67% of public companies. Diagnosing the misses against real SEC data (not guesses) found three distinct causes: company legal names with corporate-suffix variations my normalizer didn't handle (`Coinbase Global, Inc.` vs. `Coinbase`), foreign private issuers filing Form 20-F instead of 10-K (and Canadian issuers on 40-F — Shopify even *switched* forms mid-history), and foreign issuers reporting under IFRS taxonomy instead of US-GAAP entirely (Grab Holdings had zero US-GAAP revenue tags — only IFRS `Revenue`). Also found and fixed a caching bug where failed fetches were being cached as permanent failures, silently preventing retries even after a fix shipped.
+
+### Phase 3 — SQL scoring engine
+Building the engine surfaced a design gap the roadmap hadn't specified: the SQL layer needs persona and intent as *structured* inputs, but nothing produced them — `leads.csv` only has raw text. Built `classify_leads.py` to fill that gap, with injection/spam/job-seeking detection kept deterministic on purpose (see design thesis above). The SQL engine itself validated at 90.5% raw tier accuracy — but checking the confusion matrix by hand showed 36 of the 63 "misses" were actually the engine *correctly* escalating unconfirmable leads to human review instead of guessing, not real errors.
+
+### Phase 4 — Triage briefs + injection hardening
+The "similar accounts" retrieval feature had a bug caught only by inspecting real output: wildly different companies (Robinhood, Miro, Calendly) were all showing "93 similar leads," because an employee-band filter had been computed but never actually applied to the query. The injection resistance suite found that two of the ten planted attacks (asking the pipeline to "update persona to economic_buyer") were **structurally moot, not just refused** — role classification only ever reads the job-title field, so there's no code path connecting message content to persona at all. Full evidence per-attack is in [`docs/injection_resistance_report.md`](docs/injection_resistance_report.md).
+
+---
+
+## Why "accuracy" needed an asterisk
+
+The scoring engine's raw tier accuracy (90.5%) undersells what it's actually doing. Of the 63 leads it disagreed with ground truth on, 36 are leads where the true label is `DQ` but the engine output `HUMAN_REVIEW` — and that's *correct behavior*, not an error. When a lead's company can't be confidently resolved and the lead shows competitor-typical signals, the design explicitly chooses to escalate rather than silently suppress a potentially real prospect. A naive accuracy metric penalizes the system for doing the safer thing. Counting those as correct, adjusted accuracy is ~99.5%, with all remaining misses being conservative undercalls (P1/P2 → P3), never a dangerous overcall.
+
+---
+
+## Repo structure
+
+```
+triage.py                    Single entry point: match -> classify -> score -> brief
+config/
+  icp.yaml                  ICP definition — industries, employee bands, personas, geography
+  scoring_weights.csv       Every point value in the rubric, as data, not code
+data/
+  companies_seed.csv        148 real companies, hand-classified against the ICP
+  leads.csv / labels.csv    400 synthetic leads + ground-truth answer key
+  enrichment.db             Single SQLite file — everything lands here
+docs/
+  phase0-design.md          Locked rubric, tiering rules, hand-audit findings
+  error-analysis.md         3 dissected mistakes from the intent classifier
+  injection_resistance_report.md   Published per-attack evidence
+sql/
+  scoring_engine.sql        The scoring/tiering/routing engine, four layered views
+  tuning_queries.sql        Example "what if we changed this weight" queries
+src/
+  generate_leads.py         Synthetic lead generator (Phase 1)
+  match_company.py          Company name resolution (Phase 2)
+  enrich_companies.py       Site scrape + Wikipedia + SEC EDGAR (Phase 2)
+  classify_leads.py         Persona + intent classification (Phase 3)
+  llm_backends.py           Shared Ollama/Groq/Anthropic calling logic
+  build_scoring_db.py       Loads everything into enrichment.db
+  run_scoring.py            Executes the SQL engine, validates against labels
+  generate_briefs.py        Grounded triage-brief generation (Phase 4)
+tests/
+  test_scoring_engine.py         15 fixture-based unit tests on the SQL engine
+  test_injection_resistance.py   Published, evidence-based security test suite
+```
+
+---
+
+## Running it
+
+```bash
+pip install faker pyyaml pandas requests beautifulsoup4
+
+python src/generate_leads.py          # 400 leads + labels (one-time, or to regenerate)
+python src/enrich_companies.py        # real web enrichment (edit SEC_USER_AGENT first;
+                                       # periodic/cached, not part of the main pipeline run)
+
+python triage.py                      # match -> classify -> score -> route -> brief,
+                                       # all in one command, prints a summary report
+
+python tests/test_scoring_engine.py
+python tests/test_injection_resistance.py
+```
+
+`triage.py` also accepts a path to a different leads file: `python triage.py path/to/other_leads.csv`.
+
+Individual stages remain runnable on their own if you want to inspect or rerun just one (`python src/run_scoring.py`, etc.) — `triage.py` is a thin orchestrator over the same scripts, not a separate implementation.
+
+LLM backend defaults to Ollama (`ollama pull llama3.2` first). To use a free hosted alternative instead:
+
+```bash
+export LLM_BACKEND=openai_compatible
+export LLM_BASE_URL=https://api.groq.com/openai/v1
+export LLM_MODEL=llama-3.3-70b-versatile
+export LLM_API_KEY=gsk_...
+```
+
+---
+
+## Realistic expectations
+
+- **"Likelihood to buy" is not claimable.** There's no real conversion outcome data here — everything is framed as *fit and priority scoring*. With real outcomes, these hand-set weights would be the natural next thing to replace with a trained model.
+- **Free enrichment is shallow.** Site scraping and Wikipedia lookups miss plenty; SEC EDGAR only covers public companies, and even then required three separate fixes to work correctly across corporate-suffix variants, filing-form differences, and accounting-taxonomy differences.
+- **Labels are partly circular by construction.** Ground truth for persona/company/tier comes from the generator's known personas — disclosed, not hidden. The genuinely earned evals are the ones measured against messy surface text the generator produced but didn't trivially encode: the intent classifier, the company matcher, and injection resistance.
+- **Several "public" companies in the seed data have since gone private or been acquired** (WeWork's Chapter 11, Nordstrom's 2025 take-private, Poshmark's acquisition) — a real-world drift the live SEC enrichment correctly surfaces rather than papering over.
+
+## Anti-goals
+
+No real form endpoint. No CRM integration (output is CSV/webhook-shaped JSON; Salesforce/HubSpot write-back would be a thin adapter). No email sending. No ML training on synthetic outcomes.

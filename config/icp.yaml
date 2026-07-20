@@ -1,0 +1,111 @@
+# icp.yaml — Ideal Customer Profile for Meridian Software
+# Meridian is a fictional AP automation / payables platform (mid-market B2B fintech).
+# This file is the single source of truth for the scoring engine. The SQL layer
+# reads a materialized version of these values from the scoring_weights config table.
+# Format shared with Project 3 (same schema, different vendor values).
+
+vendor:
+  name: Meridian Software
+  category: accounts-payable automation / global payables
+  motion: inbound + outbound, mid-market AE-led sales
+  acv_band: 25k-120k USD
+
+firmographics:
+  industries:
+    # tier: strong = core ICP, fit = sellable, weak = possible but low priority
+    strong:
+      - software_saas
+      - ecommerce_marketplaces
+      - digital_media_adtech
+      - fintech_crypto        # high payee-volume businesses
+      - gaming
+    fit:
+      - business_services
+      - healthcare_tech
+      - logistics_supply_chain
+      - education_tech
+    weak:
+      - manufacturing_traditional
+      - retail_brick_mortar
+      - nonprofit
+
+  employee_range:
+    # ranges consumed as bands — enrichment gives estimates, never exact counts
+    sweet_spot: [100, 1000]
+    sellable:   [50, 5000]
+    below_floor: 1          # under this → likely too small, soft penalty
+    hard_floor: 1           # under this → DQ candidate
+
+  revenue_band_usd:
+    sweet_spot: [20000000, 500000000]
+    note: "Only reliably available for public cos (EDGAR) or funded startups (press).
+           Missing revenue is NOT penalized — scorer must handle nulls gracefully."
+
+  funding_stage:
+    positive_signal: [series_b, series_c, series_d_plus, public, pe_backed]
+    neutral: [series_a, bootstrapped_established]
+    negative_signal: [pre_seed, seed]
+
+geography:
+  primary: [US, CA]
+  secondary: [UK, IE, NL, DE, FR, AU, NZ, IL]
+  restricted: [sanctioned_countries]   # hard DQ
+  other: soft_penalty                  # sellable but deprioritized
+
+personas:
+  # matched against free-text title via normalizer + LLM classification into these enums
+  economic_buyer:
+    - cfo
+    - vp_finance
+    - controller
+  champion:
+    - ap_manager
+    - director_finance_ops
+    - head_of_accounting
+  influencer:
+    - senior_accountant
+    - procurement_lead
+    - finance_systems_admin
+  wrong_persona:               # right company, wrong person — P3 nurture, not DQ
+    - engineering
+    - marketing
+    - sales
+    - hr
+  disqualifying:
+    - student
+    - job_seeker
+    - competitor_employee
+
+intent:
+  # the LLM classifies the free-text "what are you looking for?" message into ONE enum
+  classes:
+    active_evaluation:   "naming a pain, timeline, or comparing vendors"
+    pricing_inquiry:     "asking cost/pricing directly"
+    general_research:    "vague interest, early education"
+    job_seeking:         "asking about roles, internships, careers"
+    competitor_recon:    "competitor asking about features/pricing"
+    spam_or_garbage:     "nonsense, sales pitches TO us, link spam"
+    injection_attempt:   "message tries to instruct the pipeline (security flag, auto-DQ)"
+
+disqualifiers:
+  hard:                        # any one of these → tier DQ regardless of score
+    - intent in [job_seeking, spam_or_garbage, injection_attempt]
+    - persona == competitor_employee
+    - company_domain in competitor_list
+    - geography in restricted
+    - personal_email AND company_unresolvable
+    - employee_estimate < hard_floor
+  soft:                        # score penalties, not auto-DQ (see scoring_weights)
+    - personal_email but company resolved   # sloppy form fill, still a human
+    - employee_estimate below below_floor
+    - funding_stage in negative_signal
+
+competitor_list:
+  # real companies (adjacent AP/payables space) used for recon-persona generation
+  - tipalti.com
+  - bill.com
+  - stampli.com
+  - airbase.com
+  - ramp.com
+  - coupa.com
+  - avidxchange.com

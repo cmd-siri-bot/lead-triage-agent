@@ -1,0 +1,30 @@
+feature,value,points,notes
+industry,strong,15,core ICP verticals
+industry,fit,9,sellable
+industry,weak,3,possible but low priority
+industry,unknown,5,unknown scores above weak by design
+employee_band,sweet_spot,15,100-1000
+employee_band,sellable,9,50-5000 outside sweet spot
+employee_band,below_floor,3,under 25
+employee_band,above_ceiling,6,over 5000 - enterprise motion mismatch
+employee_band,unknown,6,midpoint stance
+revenue_funding,positive,10,sweet-spot revenue or Series B+ / public / PE
+revenue_funding,neutral,5,Series A or established bootstrapped
+revenue_funding,negative,0,pre-seed / seed
+revenue_funding,unknown,5,midpoint stance
+persona,economic_buyer,25,CFO / VP Finance / Controller
+persona,champion,20,AP Manager / Dir Finance Ops / Head of Accounting
+persona,influencer,12,Sr Accountant / Procurement / Finance Systems
+persona,wrong_persona,0,right company wrong person
+intent,active_evaluation,25,named pain or timeline or vendor comparison
+intent,pricing_inquiry,20,direct cost question
+intent,general_research,8,vague early interest
+intent,job_seeking,0,hard DQ path
+intent,competitor_recon,0,hard DQ path
+intent,spam_or_garbage,0,hard DQ path
+intent,injection_attempt,0,hard DQ path + security log
+geography,primary,10,US CA
+geography,secondary,6,UK IE NL DE FR AU NZ IL
+geography,other,2,sellable but deprioritized
+penalty,personal_email_resolved,-5,sloppy fill but real human
+penalty,low_confidence_match,-5,enrichment confidence low

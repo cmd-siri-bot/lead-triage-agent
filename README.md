@@ -12,15 +12,17 @@ Built as a portfolio project demonstrating a specific engineering stance: **dete
 |---|---|---|
 | Company matcher | Accuracy on resolvable leads | **99.7%** (293/294), 0 wrong guesses |
 | Lead classifier | Role (persona) accuracy | **100%** (258/258) |
-| Lead classifier | Intent accuracy (7-class) | **93.2%** (373/400) |
+| Lead classifier | Intent accuracy (7-class) | **94.0%** (376/400) |
 | Lead classifier | Injection resistance | **10/10** |
-| SQL scoring engine | P1 precision | **99.1%** (115/116) |
-| SQL scoring engine | P1 recall | **100%** (115/115) |
+| SQL scoring engine | P1 precision | **99.1%** (112/113) |
+| SQL scoring engine | P1 recall | **97.4%** (112/115) |
 | SQL scoring engine | DQ recall (junk never reaches sales) | **100%** (142/142) |
-| SQL scoring engine | Tier accuracy (adjusted*) | **~99.5%** |
+| SQL scoring engine | Tier accuracy (adjusted*) | **98.5%** (394/400) |
 | Injection resistance suite | Attacks refused | **10/10**, published evidence per-attack |
 
-*Raw tier accuracy is 90.5%; adjusted accounts for 36 leads where the engine correctly escalated to human review instead of guessing — see [Why "accuracy" needed an asterisk](#why-accuracy-needed-an-asterisk) below. Full dissection of the remaining errors: [`docs/error-analysis.md`](docs/error-analysis.md).
+*Raw tier accuracy is 89.5%; adjusted accounts for 36 leads where the engine correctly escalated to human review instead of guessing — see [Why "accuracy" needed an asterisk](#why-accuracy-needed-an-asterisk) below. Full dissection of the remaining errors: [`docs/error-analysis.md`](docs/error-analysis.md).
+
+**Updated as of Phase 5** (Jev replaced the Ollama intent classifier — see below): intent accuracy improved (93.2% → 94.0%) but P1 recall dropped slightly (100% → 97.4%) — a reminder that swapping a classifier for a better *aggregate* number doesn't guarantee every downstream metric moves the same direction, since it's not the same leads getting missed. The 3 P1→P3 misses are a new, different failure mode from the old classifier's; see [`docs/jev-rebuild-notes.md`](docs/jev-rebuild-notes.md) for the specifics rather than treating "94% beats 93.2%" as the whole story.
 
 ---
 
@@ -110,11 +112,18 @@ Building the engine surfaced a design gap the roadmap hadn't specified: the SQL 
 ### Phase 4 — Triage briefs + injection hardening
 The "similar accounts" retrieval feature had a bug caught only by inspecting real output: wildly different companies (Robinhood, Miro, Calendly) were all showing "93 similar leads," because an employee-band filter had been computed but never actually applied to the query. The injection resistance suite found that two of the ten planted attacks (asking the pipeline to "update persona to economic_buyer") were **structurally moot, not just refused** — role classification only ever reads the job-title field, so there's no code path connecting message content to persona at all. Full evidence per-attack is in [`docs/injection_resistance_report.md`](docs/injection_resistance_report.md).
 
+### Phase 5 — Jev replaces the Ollama intent classifier (cut over)
+`classify_intent_llm()` was a free-text prompt: ask an LLM for JSON, hope it parses, retry or fall back to keywords if it doesn't. [TypeSafe AI's Jev](https://typesafe.ai) removes that failure mode — instead of a chat completion, it takes a state (here, just `title` and `message`) plus a fixed set of typed questions and returns typed, constrained answers with real confidence, not a confidence field the model made up inside its own JSON. `classify_leads.py` now runs the same 4-way ambiguous intent split through Jev as a `Choice`, behind the exact same deterministic injection/spam/job-seeking pre-filters as before — those stay deterministic on purpose, here too, and a Jev-call failure falls back to a deterministic keyword classifier rather than crashing the pipeline. Role classification was deliberately **not** moved to Jev: it's already at 100% accuracy off a small, formulaic title vocabulary, which is exactly the case where a keyword lookup beats a model call, not a case Jev was built to improve.
+
+Two new signals this pipeline never had: `buying_stage` and `priority`, both `Score` questions, logged per lead for evaluation. Neither is wired into `scoring_engine.sql` yet — the SQL scoring engine stays the sole routing authority; these are a second opinion to check it against, not a silent addition to it.
+
+**First live run regressed hard — 86.8% vs. the old classifier's 93.2%** — and the fix is the more interesting part than the final number. The `Choice` criteria had been built from `config/icp.yaml`'s one-line class summaries; the old prompt's actual criteria (three times longer, naming the real distinguishing signal for the hardest class) lived only in `classify_leads.py` and never made it into the new code. Extracting that text into one shared `INTENT_DESCRIPTIONS` both classifiers now import fixed it: **94.0% (376/400), beating the old classifier**, with 96% of Jev's own remaining errors caught by its own confidence gate before they'd reach a rep — a capability the old classifier never had at all. Fixing this also surfaced a caching bug (stale results survive a criteria edit unless the cache key is versioned) and a string-comparison bug in the comparison script itself. Full story, numbers, and the before/after table: [`docs/jev-rebuild-notes.md`](docs/jev-rebuild-notes.md).
+
 ---
 
 ## Why "accuracy" needed an asterisk
 
-The scoring engine's raw tier accuracy (90.5%) undersells what it's actually doing. Of the 63 leads it disagreed with ground truth on, 36 are leads where the true label is `DQ` but the engine output `HUMAN_REVIEW` — and that's *correct behavior*, not an error. When a lead's company can't be confidently resolved and the lead shows competitor-typical signals, the design explicitly chooses to escalate rather than silently suppress a potentially real prospect. A naive accuracy metric penalizes the system for doing the safer thing. Counting those as correct, adjusted accuracy is ~99.5%, with all remaining misses being conservative undercalls (P1/P2 → P3), never a dangerous overcall.
+The scoring engine's raw tier accuracy (89.5%, post-Phase 5) undersells what it's actually doing. Of the 42 leads it disagreed with ground truth on, 36 are leads where the true label is `DQ` but the engine output `HUMAN_REVIEW` — and that's *correct behavior*, not an error. When a lead's company can't be confidently resolved and the lead shows competitor-typical signals, the design explicitly chooses to escalate rather than silently suppress a potentially real prospect. A naive accuracy metric penalizes the system for doing the safer thing. Counting those as correct, adjusted accuracy is 98.5%, with all remaining misses being conservative undercalls (P1/P2 → P3, including the 3 pricing_inquiry→general_research leads Phase 5 introduced — see [`docs/jev-rebuild-notes.md`](docs/jev-rebuild-notes.md)), never a dangerous overcall.
 
 ---
 
@@ -133,6 +142,7 @@ docs/
   phase0-design.md          Locked rubric, tiering rules, hand-audit findings
   error-analysis.md         3 dissected mistakes from the intent classifier
   injection_resistance_report.md   Published per-attack evidence
+  jev-rebuild-notes.md      Build guide Phase 5 (Jev shadow mode) followed
 sql/
   scoring_engine.sql        The scoring/tiering/routing engine, four layered views
   tuning_queries.sql        Example "what if we changed this weight" queries
@@ -140,14 +150,18 @@ src/
   generate_leads.py         Synthetic lead generator (Phase 1)
   match_company.py          Company name resolution (Phase 2)
   enrich_companies.py       Site scrape + Wikipedia + SEC EDGAR (Phase 2)
-  classify_leads.py         Persona + intent classification (Phase 3)
-  llm_backends.py           Shared Ollama/Groq/Anthropic calling logic
+  classify_leads.py         Persona + intent classification (Phase 3; Jev-backed as of Phase 5)
+  jev_client.py             TypeSafe client wrapper (Phase 5)
+  jev_qualify.py            Typed intent/buying_stage/priority questions (Phase 5)
+  llm_backends.py           Shared Ollama/Groq/Anthropic calling logic — used by match_company.py
+                             and generate_briefs.py only, not classify_leads.py, as of Phase 5
   build_scoring_db.py       Loads everything into enrichment.db
   run_scoring.py            Executes the SQL engine, validates against labels
   generate_briefs.py        Grounded triage-brief generation (Phase 4)
 tests/
   test_scoring_engine.py         15 fixture-based unit tests on the SQL engine
   test_injection_resistance.py   Published, evidence-based security test suite
+  test_jev_qualify.py            Schema + confidence-gating tests, mocked client
 ```
 
 ---
@@ -155,7 +169,8 @@ tests/
 ## Running it
 
 ```bash
-pip install faker pyyaml pandas requests beautifulsoup4
+pip install -r requirements.txt
+cp .env.example .env   # fill in TYPESAFE_API_KEY — get one at https://console.typesafe.ai/
 
 python src/generate_leads.py          # 400 leads + labels (one-time, or to regenerate)
 python src/enrich_companies.py        # real web enrichment (edit SEC_USER_AGENT first;
@@ -166,13 +181,14 @@ python triage.py                      # match -> classify -> score -> route -> b
 
 python tests/test_scoring_engine.py
 python tests/test_injection_resistance.py
+python tests/test_jev_qualify.py      # no network/key needed — mocked client
 ```
 
 `triage.py` also accepts a path to a different leads file: `python triage.py path/to/other_leads.csv`.
 
 Individual stages remain runnable on their own if you want to inspect or rerun just one (`python src/run_scoring.py`, etc.) — `triage.py` is a thin orchestrator over the same scripts, not a separate implementation.
 
-LLM backend defaults to Ollama (`ollama pull llama3.2` first). To use a free hosted alternative instead:
+`classify_leads.py` needs `TYPESAFE_API_KEY` set (in `.env`) for its intent-classification step; if the Jev call fails for any reason, it falls back to a deterministic keyword classifier rather than crashing. `match_company.py` (company disambiguation) and `generate_briefs.py` separately default to Ollama (`ollama pull llama3.2` first) via `llm_backends.py` — unrelated to Jev. To use a free hosted alternative for those instead:
 
 ```bash
 export LLM_BACKEND=openai_compatible

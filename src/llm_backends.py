@@ -1,8 +1,12 @@
 """
 llm_backends.py — shared multi-backend LLM calling logic.
 
-Used by match_company.py (company disambiguation) and classify_leads.py (intent
-classification). Three backends, selected via LLM_BACKEND env var:
+Used by match_company.py (company disambiguation) and generate_briefs.py
+(triage-brief generation). classify_leads.py used this for intent
+classification through Phase 4; as of Phase 5 it calls TypeSafe AI's Jev
+instead (see jev_client.py / jev_qualify.py) and no longer imports this
+module — see docs/jev-rebuild-notes.md. Three backends, selected via
+LLM_BACKEND env var:
   "ollama"           (default) — free, private, local. `ollama pull llama3.2` first.
   "openai_compatible" — Groq, OpenRouter, or anything on the standard chat-completions
                        wire format. Needs LLM_BASE_URL, LLM_MODEL, LLM_API_KEY.

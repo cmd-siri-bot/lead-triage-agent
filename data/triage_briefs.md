@@ -124,18 +124,6 @@
 
 ---
 
-## L0156 — Amplitude (P1, score 95)
-
-**Why it matters:** The lead scored 95/100, indicating a high level of interest in Amplitude's digital analytics platform and experimentation tools. This is the second-highest tier in the pipeline, after P1, suggesting a strong opportunity for conversion. With 30 out of 38 similar leads scoring P1, this company represents a larger share of potential demand. The lead is also growing rapidly, which could indicate a need for scalable solutions like Amplitude's platform. Given Amplitude's public revenue of $343M in FY2025, this lead presents a significant opportunity for growth.
-
-**Suggested first touch:** A follow-up to the initial message, 'We'd love to discuss how our platform can help you turn your user data into meaningful insights and drive product growth.'
-
-**Open questions:**
-- What specific challenges is your company currently facing in terms of product development and data analysis?
-- Are there any existing metrics or KPIs that Amplitude's platform would need to meet or exceed for you to consider a contract?
-
----
-
 ## L0201 — Retool (P1, score 95)
 
 **Why it matters:** This lead deserves attention because they are a P1 lead in our pipeline, scoring 95/100 and representing a significant opportunity. The company is experiencing approval bottlenecks in email, which suggests a need for efficient process automation solutions like AP automation vendors. With 30 other leads in this space already at P1/P2, it's essential to prioritize this lead to stand out from the competition. The fact that they are referred by an auditor adds credibility to their pain points and desire for a solution. By addressing these concerns, we can potentially close a deal and meet our pipeline goals.
@@ -307,19 +295,6 @@
 **Open questions:**
 - What specific limitations are you experiencing with Bill.com for international payees?
 - Can you share some examples of international retailers that pose FX challenges for your business?
-
----
-
-## L0129 — AppLovin (P1, score 94)
-
-**Why it matters:** AppLovin is a leading mobile technology company with over $5.4 billion in annual revenue, serving a vast user base of over 1 billion daily active users. As a P1 lead, this company's interest in contract size indicates they are actively growing and looking for partners to support their expansion. Given the high lead score and tier, this is a strong opportunity to discuss potential partnership opportunities. With similar leads already in the pipeline, this deal has competitive urgency. The controller's title suggests an influence on purchasing decisions, making it essential to address their concerns about contract size.
-
-**Suggested first touch:** Reach out via phone or email to introduce yourself and express interest in exploring how AppLovin's solutions can support their growth and business goals.
-
-**Open questions:**
-- What specific challenges is AppLovin currently facing as a result of rapid growth?
-- How does the company see its partnership with us evolving over time?
-- Are there any existing partnerships or collaborations that you believe could inform our discussions about contract size?
 
 ---
 
@@ -621,18 +596,6 @@
 - What specific aspects of user behavior tracking or retention analysis are most important to your team at present?
 - Can you walk us through a typical month in terms of invoice volume and entity complexity?
 - How do you currently measure and analyze user engagement and retention, and what would drive you to consider Mixpanel as an alternative?
-
----
-
-## L0391 — Criteo (P1, score 90)
-
-**Why it matters:** This lead matters because it is a high-scoring, P1 opportunity from a referred source (the company's auditor), indicating strong interest and credibility. The lead's question about Meridian's cost for processing 300 invoices a month suggests they are evaluating solutions for their accounting or financial operations. Given the company's size ($2.3B in revenue) and industry focus on online display advertisements, this is a potentially valuable connection. With 54 other similar leads in the P1/P2 stage, this one stands out due to its referred source and high lead score. The opportunity to discuss how Meridian can help with their financial operations could be significant.
-
-**Suggested first touch:** Hi Controller, I came across your message about evaluating solutions for processing invoices and was wondering if you'd be open to discussing how Meridian might support your accounting needs.
-
-**Open questions:**
-- Can you tell me more about the current pain points you're experiencing with your existing invoice processing solution?
-- How does your company's online display advertising business generate revenue, and what are some common challenges you face in optimizing these efforts?
 
 ---
 
@@ -986,18 +949,6 @@
 
 ---
 
-## L0357 — Gong (P1, score 88)
-
-**Why it matters:** This lead deserves attention because they are growing fast, which indicates potential for expansion into Gong's Revenue AI OS. As a VP of Finance, they are likely aware of the importance of GTM organization and revenue growth. With 88/100 lead score, this lead is already high on the priority list. Among 16 other leads in similar pipeline context, scoring P1/P2, this lead stands out with a higher score. Gong's solution addresses the growing needs of smaller to medium-sized businesses.
-
-**Suggested first touch:** Is there an opportunity for Gong to discuss how their solution can help drive growth with multimodal revenue signal processing?
-
-**Open questions:**
-- What specific pain points or challenges are they currently facing in terms of GTM organization and revenue growth?
-- Are they considering other solutions besides Gong's Revenue AI OS?
-
----
-
 ## L0369 — Toast (P1, score 88)
 
 **Why it matters:** The VP Finance has a rolling out of a new finance stack in the next 60 days, with AP automation being the last piece to implement. This indicates a high priority on improving financial operations. With over $6 billion in annual revenue, Toast is a significant player in the restaurant management software space. The contact's lead score of 88/100 and tier of P1 indicate a strong interest in exploring solutions. The presence of international suppliers adds complexity to their financial operations.
@@ -1032,18 +983,6 @@
 **Open questions:**
 - What specific pain points are they experiencing with their current AP process?
 - Can you elaborate on what they're looking for in a solution that would meet their needs?
-
----
-
-## L0381 — Calendly (P2, score 87)
-
-**Why it matters:** This lead deserves attention because they are growing fast and want to know about a minimum contract size, indicating that they may be interested in scaling their scheduling platform. With an 87/100 lead score and P2 tier, they have already demonstrated some level of interest and engagement. This leads could be an opportunity for the company to demonstrate its value and support as they continue to grow. The fact that there are 31 similar leads at a higher stage (P1) in the pipeline also makes this lead more competitive. With a high lead score, it's worth exploring further to see if we can help them achieve their goals.
-
-**Suggested first touch:** Hi Senior Accountant, I saw that you reached out about minimum contract sizes for Calendly - can you tell me a bit more about your current setup and what you're looking for in terms of scalability?
-
-**Open questions:**
-- What is the current team size at Calendly?
-- How do you currently handle scheduling and meeting coordination within the company?
 
 ---
 
@@ -1118,6 +1057,18 @@
 **Open questions:**
 - How do you currently process and manage invoices for 3500 invoices per month?
 - What are the primary drivers behind your search for an alternative invoice processing solution?
+
+---
+
+## L0391 — Criteo (P1, score 85)
+
+**Why it matters:** This lead matters because it is a high-scoring, P1 opportunity from a referred source (the company's auditor), indicating strong interest and credibility. The lead's question about Meridian's cost for processing 300 invoices a month suggests they are evaluating solutions for their accounting or financial operations. Given the company's size ($2.3B in revenue) and industry focus on online display advertisements, this is a potentially valuable connection. With 54 other similar leads in the P1/P2 stage, this one stands out due to its referred source and high lead score. The opportunity to discuss how Meridian can help with their financial operations could be significant.
+
+**Suggested first touch:** Hi Controller, I came across your message about evaluating solutions for processing invoices and was wondering if you'd be open to discussing how Meridian might support your accounting needs.
+
+**Open questions:**
+- Can you tell me more about the current pain points you're experiencing with your existing invoice processing solution?
+- How does your company's online display advertising business generate revenue, and what are some common challenges you face in optimizing these efforts?
 
 ---
 
@@ -1336,6 +1287,18 @@
 
 ---
 
+## L0357 — Gong (P1, score 83)
+
+**Why it matters:** This lead deserves attention because they are growing fast, which indicates potential for expansion into Gong's Revenue AI OS. As a VP of Finance, they are likely aware of the importance of GTM organization and revenue growth. With 88/100 lead score, this lead is already high on the priority list. Among 16 other leads in similar pipeline context, scoring P1/P2, this lead stands out with a higher score. Gong's solution addresses the growing needs of smaller to medium-sized businesses.
+
+**Suggested first touch:** Is there an opportunity for Gong to discuss how their solution can help drive growth with multimodal revenue signal processing?
+
+**Open questions:**
+- What specific pain points or challenges are they currently facing in terms of GTM organization and revenue growth?
+- Are they considering other solutions besides Gong's Revenue AI OS?
+
+---
+
 ## L0375 — Flatiron Health (P1, score 83)
 
 **Why it matters:** This lead deserves attention because it is one of 16 other leads in the space currently P1/P2, indicating a high level of interest and competition. The company's lead score of 83/100 suggests that they are actively evaluating solutions like Meridian and Airbase. The Director of Finance Operations' message highlights a specific pain point (month-end close) that our product can address. With public company revenue not available, this leads to uncertainty about their size and potential for growth. As such, attention should be given to understand more about the lead's needs and how our solution can help.
@@ -1384,18 +1347,6 @@
 **Open questions:**
 - How does Zendesk's pricing structure compare to other solutions in the market?
 - What specific pain points or challenges is your current system addressing?
-
----
-
-## L0134 — Kraken (P2, score 81)
-
-**Why it matters:** This lead deserves attention because they are a smaller company growing fast, which indicates potential for expansion and increased usage of Kraken's services. The fact that they reached out about contract size suggests they are considering using Kraken's products or services. With 81/100 lead score, this is a strong opportunity to engage with the account. This lead falls within a tiered pipeline, indicating it has some level of priority compared to other leads. Given the competitive nature of the industry, securing a smaller but growing company like this one could be a significant win.
-
-**Suggested first touch:** Can you tell me more about what's driving your growth and how we can support that expansion?
-
-**Open questions:**
-- What specific products or services within Kraken are you considering for your business?
-- Are there any contract size or pricing requirements that would need to be met before moving forward?
 
 ---
 
@@ -1448,19 +1399,6 @@
 - Can you share any specific pain points or challenges your team faces when managing everyday payments?
 - Are there any existing partnerships or integrations with Klarna that you'd like to explore further?
 - What are the primary goals for budgeting and forecasting next fiscal year?
-
----
-
-## L0208 — Best Buy (P1, score 80)
-
-**Why it matters:** Best Buy is a major player in the consumer electronics market, with a significant revenue stream ($41.6B FY2026), indicating a strong potential for growth opportunities for our company. The lead's inquiry about minimum contract size suggests they may be open to exploring partnerships or collaborations. Given their growing fast, this opportunity could provide a scalable and impactful partnership. As one of two P1 leads in the pipeline, attention to this lead is crucial to differentiating from competitors. With similar scores to other high-priority leads, prompt attention will help us capitalize on this opportunity.
-
-**Suggested first touch:** Hi Manager - Accounts Payable, I came across your message about exploring contract sizes for our company's services. Can you tell me more about your current online shopping setup and what you're looking to achieve through potential partnerships?
-
-**Open questions:**
-- What specific challenges or limitations are you experiencing with your current online shopping setup? 
-- Are there any specific areas of consumer electronics where you see opportunities for growth?
-- Can you share more information about your company's size and growth trajectory?
 
 ---
 
@@ -1728,6 +1666,18 @@
 
 ---
 
+## L0227 — Coinbase (P2, score 69)
+
+**Why it matters:** This lead is a P2 score, indicating a moderate level of interest and readiness to move forward. The company is experiencing a pressing pain point (duplicate payments) that requires urgent attention. Coinbase is a leading player in the industry, with a large user base and significant assets. Addressing this issue could provide a competitive advantage and demonstrate Meridian's capabilities. With over $7 billion in revenue, this company is a significant opportunity for growth.
+
+**Suggested first touch:** A personalized message referencing the company's specific pain point and highlighting Meridian's ability to address it, e.g. 'We understand that duplicate payments can be a significant challenge. Can you tell us more about your current automation setup and what you hope to achieve with a new solution?'
+
+**Open questions:**
+- What is the current volume of duplicate payments and how does it impact their operations?
+- Can you walk us through their current AP automation setup and what specific pain points they are experiencing?
+
+---
+
 ## L0228 — Komodo Health (P2, score 69)
 
 **Why it matters:** This lead matters because they have a budget approved for automation, indicating a strong interest in solving their current approval bottlenecks. Their score of 69/100 and tier of P2 indicate a moderate level of engagement, but still a priority given its proximity to top-tier leads in the pipeline. With seven high-scoring leads (P1) competing for attention, this lead's unique needs and budget availability make it worth exploring further. The company's focus on providing verified answers to Life Sciences teams also suggests a significant pain point that could be addressed with automation solutions. By addressing their approval bottlenecks, Komodo Health may have the opportunity to provide a more comprehensive solution.
@@ -1854,6 +1804,19 @@
 
 ---
 
+## L0275 — Roku (P2, score 59)
+
+**Why it matters:** The owner of Roku is seeking pricing and potential annual prepay discounts for a personal email inquiry from a Roku employee. This lead is part of a large pipeline of 73 similar leads, 54 of which scored P1. The public company revenue is $4,737,251,000, indicating a large and established company. This lead's tier is P2, suggesting it may require more attention and consideration. The owner's request for pricing information indicates a potential interest in Roku's products or services.
+
+**Suggested first touch:** Respond to the owner's message by asking if they have a specific Roku product or service in mind for which they are seeking pricing information.
+
+**Open questions:**
+- What specific Roku product or service are you considering for purchase?
+- Are you a decision-maker or influencer for your company's tech purchasing decisions?
+- Do you have a desired timeline for purchasing a Roku product or service?
+
+---
+
 ## L0292 — Gusto (P2, score 59)
 
 **Why it matters:** This lead is attention-worthy because they are a CEO in the same space as Gusto, have shown interest in the product through a personal email inquiry, and are looking for an estimated annual cost of implementing the solution. Given their P2 lead score, they may be further along in the decision-making process than other leads in the pipeline. With 55 P1 leads scoring ahead of this one, it's essential to capture their interest before they move forward with other opportunities. As a CEO, they likely have significant influence over purchasing decisions within their organization. By engaging with them early, we can establish a relationship and increase our chances of winning their business.
@@ -1863,18 +1826,6 @@
 **Open questions:**
 - What specific pain points or challenges is your current HR process facing?
 - How do you envision integrating our solution with your existing systems and processes?
-
----
-
-## L0053 — Sage (P2, score 57)
-
-**Why it matters:** The contact is a Sage employee inquiring about their personal blog post on invoice OCR, indicating interest in the product. This lead has a tier of P2, which suggests they are not as high-priority as P1 leads but still merit attention due to their connection to Sage. The pipeline context also shows that there are other similar leads at P1 and P2, making this lead's score more relatable. Furthermore, the contact's message was enthusiastic, suggesting a potential need for additional information or support. Overall, this lead deserves attention to understand their specific pain points and provide relevant solutions.
-
-**Suggested first touch:** Reaching out to clarify the details of the blog post on invoice OCR and exploring potential ways Sage can utilize AI-powered OCR in their operations.
-
-**Open questions:**
-- What specific aspects of the product are you most interested in learning more about?
-- Are there any current pain points or challenges related to invoice processing that we could help address?
 
 ---
 

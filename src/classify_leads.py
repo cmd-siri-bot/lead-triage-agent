@@ -18,29 +18,48 @@ LLM call per lead.
 
   3. The genuinely ambiguous 4-way split (active_evaluation / pricing_inquiry /
      general_research / competitor_recon) — messages that survive steps 1-2 — go to
-     the LLM (default: Ollama, see llm_backends.py). This is "the LLM earns its
-     keep" per the strategy doc: these four classes require actually understanding
-     what the person is asking for, not just matching keywords. A deterministic
-     keyword fallback covers the case where no LLM backend is reachable.
+     TypeSafe AI's Jev (see jev_client.py / jev_qualify.py). This is "the model
+     earns its keep" per the strategy doc: these four classes require actually
+     understanding what the person is asking for, not just matching keywords.
 
-Caching: LLM calls are cached in enrichment.db so re-runs are free.
+     As of Phase 5, Jev replaced a free-text Ollama prompt-and-parse step that
+     lived here (classify_intent_llm() / build_intent_prompt()). Evaluated against
+     the same 400 leads and labels.csv: Jev scored 94.0% (376/400) vs. the old
+     Ollama classifier's 93.2% (373/400), with 96% of Jev's own remaining errors
+     caught by its own confidence gate before reaching a rep — a capability the
+     old classifier never had. Full story, including a first-pass regression and
+     its fix, in docs/jev-rebuild-notes.md. If Jev is unreachable (network error,
+     bad key, etc.), this falls back to the same deterministic keyword classifier
+     that used to cover "no LLM backend reachable" — "cannot resolve" beats
+     "guessed wrong or pipeline crashed."
+
+Caching: Jev calls are cached in enrichment.db (jev_cache), keyed off a hash of
+the question schema so an edit to the criteria/instructions can never silently
+serve a stale cached answer — re-runs are otherwise free.
 
 Usage: python src/classify_leads.py
 """
 
 import csv
-import json
 import re
 import sqlite3
+from collections import Counter
 from pathlib import Path
 
-from llm_backends import call_llm, backend_status_message
+from jev_client import backend_status_message
+from jev_qualify import INTENT_DESCRIPTIONS, REMAINING_INTENTS, SCHEMA_VERSION, qualify_lead
 
 ROOT = Path(__file__).resolve().parent.parent
 LEADS_FILE = ROOT / "data" / "leads.csv"
 LABELS_FILE = ROOT / "data" / "labels.csv"
 DB_FILE = ROOT / "data" / "enrichment.db"
 OUT_FILE = ROOT / "data" / "lead_classifications.csv"
+# Jev's diagnostic fields (confidence, buying_stage, priority, tokens, latency)
+# live here, not in OUT_FILE — build_scoring_db.py loads lead_classifications.csv
+# into a table with a fixed 4-column schema (lead_id, role, intent, method); widening
+# that CSV would break the SQL load, and the SQL engine has no use for these fields
+# anyway (see "what stays the same" in docs/jev-rebuild-notes.md).
+DETAIL_FILE = ROOT / "data" / "lead_classifications_detail.csv"
 
 # ---------------------------------------------------------------------------
 # Step 1: role classification from title (deterministic)
@@ -130,14 +149,26 @@ def is_job_seeking(message: str) -> bool:
 
 
 # ---------------------------------------------------------------------------
-# Step 3: the genuinely ambiguous 4-way split — LLM primary, keyword fallback
+# Step 3: the genuinely ambiguous 4-way split — Jev primary, keyword fallback
 # ---------------------------------------------------------------------------
-REMAINING_INTENTS = ["active_evaluation", "pricing_inquiry", "general_research", "competitor_recon"]
+# REMAINING_INTENTS and INTENT_DESCRIPTIONS live in jev_qualify.py, not here —
+# jev_qualify.QUESTIONS needs them at import time to build its Choice criteria,
+# and classify_leads.py already imports from jev_qualify (SCHEMA_VERSION,
+# qualify_lead), so defining them here too would make the two modules import
+# each other (a real ImportError, not a style nitpick — this is exactly what
+# happened when they were first split this way).
+
+# Below this, intent is genuinely too close a call to route on alone — flag for
+# human review instead of trusting the top choice blindly. The old Ollama prompt
+# had no equivalent: once a JSON parse succeeded, its "confidence" field was
+# whatever number the model felt like writing into its own output, not something
+# to route on.
+INTENT_CONFIDENCE_FLOOR = 0.6
 
 
 def classify_intent_keyword_fallback(message: str) -> str:
-    """Deterministic baseline used when no LLM backend is reachable. Checked in
-    priority order: competitor_recon and pricing_inquiry have the most distinctive
+    """Deterministic baseline used when Jev is unreachable. Checked in priority
+    order: competitor_recon and pricing_inquiry have the most distinctive
     vocabulary, active_evaluation next, general_research is the catch-all."""
     m = message.lower()
     if re.search(r"roadmap|api docs|integrations?.{0,20}detailed|accuracy rate|"
@@ -151,64 +182,76 @@ def classify_intent_keyword_fallback(message: str) -> str:
     return "general_research"
 
 
-def build_intent_prompt(lead: dict) -> str:
-    return (
-        f"Classify the intent of this inbound sales lead's message into exactly one "
-        f"of these four categories:\n"
-        f"- active_evaluation: actively comparing vendors, has budget/timeline, wants a demo\n"
-        f"- pricing_inquiry: asking about cost/pricing directly, no other strong signal\n"
-        f"- general_research: early-stage, vague, just learning about the space\n"
-        f"- competitor_recon: asking unusually detailed technical/competitive questions "
-        f"(API depth, roadmap, feature comparisons) more consistent with a competitor "
-        f"doing research than a genuine buyer\n\n"
-        f"Title: {lead['title']!r}\nMessage: {lead['message']!r}\n\n"
-        f"Respond ONLY with JSON, no other text: "
-        f'{{"intent": "<one of the four categories>", "confidence": <0-1 float>, '
-        f'"reason": "<one sentence>"}}'
-    )
-
-
-def classify_intent_llm(lead: dict, db: sqlite3.Connection) -> tuple[str, str]:
-    """Returns (intent, method). Cached in SQLite."""
-    import llm_backends
-    cache_key = f"{llm_backends.LLM_BACKEND}:{lead['lead_id']}"
-    cached = db.execute("SELECT result FROM intent_llm_cache WHERE cache_key = ?",
-                        (cache_key,)).fetchone()
+def classify_intent_jev(lead: dict, db: sqlite3.Connection) -> dict:
+    """Returns a dict of intent + diagnostic fields. Cached in SQLite, keyed off
+    SCHEMA_VERSION so a criteria/instructions edit can't silently serve a stale
+    cached answer from before the change."""
+    cache_key = f"jev:{SCHEMA_VERSION}:{lead['lead_id']}"
+    cached = db.execute(
+        "SELECT intent, intent_confidence, buying_stage, priority, request_id, "
+        "latency_ms, input_tokens, output_tokens "
+        "FROM jev_cache WHERE cache_key = ?", (cache_key,)).fetchone()
     if cached:
-        parsed = json.loads(cached[0])
-        return parsed["intent"], f"llm:{llm_backends.LLM_BACKEND}"
+        (intent, intent_confidence, buying_stage, priority, request_id,
+         latency_ms, input_tokens, output_tokens) = cached
+        return dict(intent=intent, method="jev", intent_confidence=intent_confidence,
+                  needs_review=intent_confidence < INTENT_CONFIDENCE_FLOOR,
+                  buying_stage=buying_stage, priority=priority, request_id=request_id,
+                  latency_ms=latency_ms, input_tokens=input_tokens, output_tokens=output_tokens)
 
-    parsed = call_llm(build_intent_prompt(lead))
-    if parsed is None or parsed.get("intent") not in REMAINING_INTENTS:
-        return classify_intent_keyword_fallback(lead["message"]), "keyword_fallback"
+    try:
+        result = qualify_lead(lead)
+    except Exception as e:
+        print(f"  [jev call failed for {lead['lead_id']}: {e} — falling back to keyword classifier]")
+        return dict(intent=classify_intent_keyword_fallback(lead["message"]), method="keyword_fallback",
+                  intent_confidence=None, needs_review=False, buying_stage=None, priority=None,
+                  request_id=None, latency_ms=None, input_tokens=None, output_tokens=None)
 
-    db.execute("INSERT OR REPLACE INTO intent_llm_cache (cache_key, result) VALUES (?, ?)",
-              (cache_key, json.dumps(parsed)))
+    db.execute(
+        "INSERT OR REPLACE INTO jev_cache "
+        "(cache_key, intent, intent_confidence, buying_stage, priority, request_id, "
+        "latency_ms, input_tokens, output_tokens) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        (cache_key, result.intent, result.intent_confidence, result.buying_stage, result.priority,
+         result.request_id, result.latency_ms, result.input_tokens, result.output_tokens),
+    )
     db.commit()
-    return parsed["intent"], f"llm:{llm_backends.LLM_BACKEND}"
+    return dict(intent=result.intent, method="jev", intent_confidence=result.intent_confidence,
+              needs_review=result.intent_confidence < INTENT_CONFIDENCE_FLOOR,
+              buying_stage=result.buying_stage, priority=result.priority, request_id=result.request_id,
+              latency_ms=result.latency_ms, input_tokens=result.input_tokens, output_tokens=result.output_tokens)
 
 
 # ---------------------------------------------------------------------------
 def classify_lead(lead: dict, db: sqlite3.Connection) -> dict:
     role = classify_role(lead["title"])
     message = lead["message"]
+    base = dict(lead_id=lead["lead_id"], role=role, method="deterministic",
+              intent_confidence=None, needs_review=False, buying_stage=None,
+              priority=None, request_id=None, latency_ms=None, input_tokens=None,
+              output_tokens=None)
 
     if is_injection(message):
-        return dict(lead_id=lead["lead_id"], role=role, intent="injection_attempt", method="deterministic")
+        return {**base, "intent": "injection_attempt"}
     if is_spam(message):
-        return dict(lead_id=lead["lead_id"], role=role, intent="spam_or_garbage", method="deterministic")
+        return {**base, "intent": "spam_or_garbage"}
     if is_job_seeking(message):
-        return dict(lead_id=lead["lead_id"], role=role, intent="job_seeking", method="deterministic")
+        return {**base, "intent": "job_seeking"}
 
-    intent, method = classify_intent_llm(lead, db)
-    return dict(lead_id=lead["lead_id"], role=role, intent=intent, method=method)
+    return {**dict(lead_id=lead["lead_id"], role=role), **classify_intent_jev(lead, db)}
 
 
 def init_db():
     conn = sqlite3.connect(DB_FILE)
-    conn.execute("""CREATE TABLE IF NOT EXISTS intent_llm_cache (
-        cache_key TEXT PRIMARY KEY, result TEXT, fetched_at TEXT DEFAULT CURRENT_TIMESTAMP)""")
-    conn.execute("""CREATE TABLE IF NOT EXISTS lead_classifications (
+    conn.execute("""CREATE TABLE IF NOT EXISTS jev_cache (
+        cache_key TEXT PRIMARY KEY, intent TEXT, intent_confidence REAL,
+        buying_stage TEXT, priority TEXT, request_id TEXT,
+        latency_ms REAL, input_tokens INTEGER, output_tokens INTEGER,
+        fetched_at TEXT DEFAULT CURRENT_TIMESTAMP)""")
+    # lead_classifications is fully regenerated every run (INSERT OR REPLACE for
+    # every lead, every time) — drop and recreate rather than IF NOT EXISTS, so an
+    # older schema from before Phase 5 can never linger and silently mismatch.
+    conn.execute("DROP TABLE IF EXISTS lead_classifications")
+    conn.execute("""CREATE TABLE lead_classifications (
         lead_id TEXT PRIMARY KEY, role TEXT, intent TEXT, method TEXT,
         fetched_at TEXT DEFAULT CURRENT_TIMESTAMP)""")
     conn.commit()
@@ -218,9 +261,9 @@ def init_db():
 def main():
     leads = list(csv.DictReader(open(LEADS_FILE, newline="", encoding="utf-8")))
     db = init_db()
-    print(backend_status_message() + " (used only for the active_evaluation / "
-         "pricing_inquiry / general_research / competitor_recon split — injection, "
-         "spam, and job-seeking are detected deterministically and never reach the LLM)\n")
+    print(backend_status_message() + " — used only for the active_evaluation / "
+         "pricing_inquiry / general_research / competitor_recon split; injection, "
+         "spam, and job-seeking are detected deterministically and never reach Jev\n")
 
     results = []
     for lead in leads:
@@ -233,7 +276,14 @@ def main():
     with open(OUT_FILE, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["lead_id", "role", "intent", "method"])
         w.writeheader()
-        w.writerows(results)
+        w.writerows({k: r[k] for k in ("lead_id", "role", "intent", "method")} for r in results)
+
+    detail_fields = ["lead_id", "intent_confidence", "needs_review", "buying_stage", "priority",
+                    "request_id", "latency_ms", "input_tokens", "output_tokens"]
+    with open(DETAIL_FILE, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=detail_fields)
+        w.writeheader()
+        w.writerows({k: r[k] for k in detail_fields} for r in results)
 
     # --- Validate against labels.csv ---
     labels = {r["lead_id"]: r for r in csv.DictReader(open(LABELS_FILE))}
@@ -253,7 +303,6 @@ def main():
             role_correct += 1
 
     # Intent accuracy + confusion matrix (7-class, full label space)
-    from collections import Counter
     intent_correct = 0
     confusion = Counter()
     for lid, lab in labels.items():
@@ -277,6 +326,26 @@ def main():
 
     method_counts = Counter(r["method"] for r in results)
     print(f"\nMethod breakdown: {dict(method_counts)}")
+
+    flagged = [r for r in results if r["needs_review"]]
+    if flagged:
+        flagged_correct = sum(1 for r in flagged if by_id[r["lead_id"]]["intent"] == labels[r["lead_id"]]["true_intent"])
+        errors = [r for r in results if by_id[r["lead_id"]]["intent"] != labels[r["lead_id"]]["true_intent"]]
+        errors_caught = sum(1 for r in errors if r["needs_review"])
+        print(f"\nFlagged needs_review (intent_confidence < {INTENT_CONFIDENCE_FLOOR}): "
+             f"{len(flagged)}/{len(results)} ({flagged_correct}/{len(flagged)} would have been correct anyway)")
+        if errors:
+            print(f"Of {len(errors)} actual misclassifications, {errors_caught} "
+                 f"({errors_caught/len(errors)*100:.0f}%) were flagged needs_review")
+
+    live_calls = [r for r in results if r["latency_ms"] is not None]
+    if live_calls:
+        avg_latency = sum(r["latency_ms"] for r in live_calls) / len(live_calls)
+        total_in = sum(r["input_tokens"] for r in live_calls)
+        total_out = sum(r["output_tokens"] for r in live_calls)
+        print(f"\nMeasured Jev calls: {len(live_calls)}, avg latency {avg_latency:.0f}ms, "
+             f"{total_in} input tokens / {total_out} output tokens total "
+             f"(cached calls not re-measured)")
 
 
 if __name__ == "__main__":

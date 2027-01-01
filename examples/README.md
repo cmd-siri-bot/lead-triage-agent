@@ -33,5 +33,5 @@ $0.15 to $0.20):
 
 It does not answer the NetSuite or price question, because nothing it was given says what the answer is. The reply then
 waited in `python src/approvals.py list`, next to the research finding that Cohere is hiring an Accounts Payable
-Manager. [The dossier](https://github.com/cmd-siri-bot/account-dossier-agent/blob/main/examples/FILE-02-cohere.md) is in
+Manager. [The dossier](https://github.com/cmd-siri-bot/account-dossier-agent/blob/master/examples/FILE-02-cohere.md) is in
 the other repo.

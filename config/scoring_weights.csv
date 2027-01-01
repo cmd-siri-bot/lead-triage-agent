@@ -5,6 +5,7 @@ industry,weak,3,possible but low priority
 industry,unknown,5,unknown scores above weak by design
 employee_band,sweet_spot,15,100-1000
 employee_band,sellable,9,50-5000 outside sweet spot
+employee_band,small,6,25-49: below the sellable range but not tiny
 employee_band,below_floor,3,under 25
 employee_band,above_ceiling,6,over 5000 - enterprise motion mismatch
 employee_band,unknown,6,midpoint stance
@@ -20,11 +21,16 @@ intent,active_evaluation,25,named pain or timeline or vendor comparison
 intent,pricing_inquiry,20,direct cost question
 intent,general_research,8,vague early interest
 intent,job_seeking,0,hard DQ path
-intent,competitor_recon,0,hard DQ path
+intent,competitor_recon,0,a person looks unless the company is a confirmed competitor
 intent,spam_or_garbage,0,hard DQ path
 intent,injection_attempt,0,hard DQ path + security log
 geography,primary,10,US CA
 geography,secondary,6,UK IE NL DE FR AU NZ IL
 geography,other,2,sellable but deprioritized
 penalty,personal_email_resolved,-5,sloppy fill but real human
-penalty,low_confidence_match,-5,enrichment confidence low
+penalty,low_confidence_match,-5,the company was matched by similarity and not exactly
+threshold,p1_score,75,P1 also needs a buyer or champion with a buying intent
+threshold,p2_score,55,vague interest stops at P3 whatever the score
+threshold,p3_score,30,below this the lead is disqualified
+threshold,enterprise_employees,1000,P1 leads at or above this go to the enterprise queue
+threshold,low_confidence_match_pct,90,a match below this confidence takes the penalty

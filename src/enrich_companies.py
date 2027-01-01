@@ -1,54 +1,33 @@
-"""
-enrich_companies.py — Phase 2, part 2: enrich each unique real company with public,
-free data (per strategy doc §2.2 — no Clearbit/ZoomInfo, enrichment is web-based).
+"""Free public facts for every company in companies_seed.csv: what they do, and their revenue.
 
-Three sources, in order of reliability:
-  1. Company site scrape: homepage <title> + meta description ("what they do"),
-     plus a naive careers-page detector.
-  2. Wikipedia REST summary API: HQ/description best-effort, free, no key, no rate
-     limit worth worrying about. Used as the free stand-in for "web search" — real
-     search APIs (Google/Bing) all require signup even on their free tiers, and
-     scraping a search engine's results page is fragile and ToS-gray-area, so
-     Wikipedia is the more honest free option for well-known companies. Swap in
-     Google Custom Search (100 free queries/day) or Bing if you need long-tail
-     coverage beyond notable companies.
-  3. SEC EDGAR XBRL company facts: real revenue figures for public companies only
-     (funding_stage == "public" in our seed data). Free, official, no key — but
-     requires a descriptive User-Agent per SEC policy (see SEC_USER_AGENT below;
-     edit it to your own name/email before running for real, or SEC may 403 you).
+  1. The company's homepage title and description, and whether it has a careers page.
+  2. The Wikipedia summary, kept only when the article is about a company. "Asana" is also
+     a yoga posture, and "Caterpillar" is also a caterpillar.
+  3. Annual revenue from SEC filings, for public companies.
 
-Caching: every result is written to the `enrichments` table in data/enrichment.db,
-keyed by domain, so re-runs only fetch companies not already cached. Use --refresh
-to force re-fetching everything.
+Results are stored in enrichment.db by domain and reused. This step is slow and rarely
+needed, so triage.py does not run it.
 
-IMPORTANT: this script needs real internet access to arbitrary domains (company
-homepages, en.wikipedia.org, data.sec.gov). It will not work from a sandboxed
-environment with a restricted network allowlist — run it on your own machine.
-
-Usage: python src/enrich_companies.py [--refresh] [--limit N]
+    python src/enrich_companies.py [--refresh] [--limit N]
 """
 
 import argparse
-import csv
-import difflib
 import json
+import os
 import re
 import sqlite3
 import time
-from pathlib import Path
+from datetime import date
 
 import requests
 from bs4 import BeautifulSoup
 
-ROOT = Path(__file__).resolve().parent.parent
-SEED_FILE = ROOT / "data" / "companies_seed.csv"
-DB_FILE = ROOT / "data" / "enrichment.db"
-TICKER_CACHE = ROOT / "data" / "sec_company_tickers.json"
+import paths
 
-# SEC requires a descriptive User-Agent identifying you, or it will 403 you.
-# Edit this before running for real: https://www.sec.gov/os/webmaster-faq#developers
-SEC_USER_AGENT = "LeadTriageAgent research-project contact@example.com"
-SITE_USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) LeadTriageAgent/1.0"
+TICKER_CACHE = paths.DATA / "sec_company_tickers.json"
+# The SEC asks automated clients to say who they are. Set SEC_USER_AGENT to your name and email.
+SEC_USER_AGENT = os.environ.get("SEC_USER_AGENT") or "Mozilla/5.0 (compatible; lead-triage-bot/1.0)"
+SITE_USER_AGENT = "Mozilla/5.0 (compatible; lead-triage-bot/1.0)"
 
 SEC_RATE_LIMIT_DELAY = 0.15  # SEC allows 10 req/s; stay comfortably under it
 SITE_TIMEOUT = 10
@@ -58,9 +37,24 @@ SEC_TIMEOUT = 15
 CAREERS_HINTS = re.compile(r"career|jobs|join.?us|we.?re.?hiring", re.IGNORECASE)
 HQ_HINT_RE = re.compile(
     r"(?:headquartered|based|founded)\s+in\s+([A-Z][A-Za-z\s,.]+?)(?:[.,]|\s+in\s+\d{4}|$)")
+ORGANISATION_RE = re.compile(
+    r"\b(compan(y|ies)|corporation|conglomerate|startup|firm|bank|platform|software|website|marketplace|retailer|"
+    r"store|chain|brand|editor|developer|publisher|provider|exchange|service|nonprofit|non-profit|charit\w+|foundation|"
+    r"humanitarian organization)\b", re.I)
 
-ANNUAL_REPORT_FORMS = {"10-K", "20-F", "40-F"}  # domestic / foreign-private-issuer / Canadian MJDS
-REVENUE_TAGS = ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet"]
+ANNUAL_REPORT_FORMS = {"10-K", "20-F", "40-F"}  # domestic / foreign private issuer / Canadian
+REVENUE_TAGS = {
+    "us-gaap": ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax",
+                "RevenueFromContractWithCustomerIncludingAssessedTax", "SalesRevenueNet"],
+    "ifrs-full": ["Revenue"],  # foreign issuers on a 20-F often report only under IFRS
+}
+MAX_REVENUE_AGE_DAYS = 730
+
+
+def is_about_an_organisation(summary: dict) -> bool:
+    """Reads the short description, or the first sentence when there is none."""
+    text = summary.get("description") or (summary.get("extract") or "").split(". ")[0]
+    return bool(ORGANISATION_RE.search(text))
 
 
 # ---------------------------------------------------------------------------
@@ -98,7 +92,7 @@ def fetch_wikipedia_summary(company_name: str) -> dict:
                 continue
             resp.raise_for_status()
             data = resp.json()
-            if data.get("type") == "disambiguation":
+            if data.get("type") == "disambiguation" or not is_about_an_organisation(data):
                 continue
             extract = data.get("extract", "")
             hq_match = HQ_HINT_RE.search(extract)
@@ -119,15 +113,10 @@ SEC_SUFFIX_RE = re.compile(
 # e.g. "WHIRLPOOL CORP /DE/" — strip this before/between suffix-stripping passes.
 STATE_CODE_RE = re.compile(r"\s*/[A-Z]{2}/\s*$")
 
-# A handful of companies whose SEC legal name shares no meaningful substring with the
-# brand name at all — no string-similarity approach bridges "John Deere" to "DEERE & CO"
-# or "Instacart" to "Maplebear Inc." (its actual registrant name). Confirmed via direct
-# lookup against SEC's ticker file (2026-07-19); add more here as you find them rather
-# than trying to make the fuzzy matcher smarter — some of these are fundamentally
-# unmatchable without a lookup table.
-SEC_NAME_ALIASES = {
-    "john deere": "deere",  # -> normalize_sec_name("DEERE & CO") == "deere"
-}
+# Names no rule can connect to the right filer, by CIK. "Unity" alone matches a bank, and
+# "Honeywell" matches its aerospace spin-off.
+SEC_CIK_OVERRIDES = {"john deere": "0000315189", "unity": "0001810806", "honeywell": "0000773840",
+                     "robinhood": "0001783879", "instacart": "0001579091", "bill.com": "0001786352"}
 
 
 def normalize_sec_name(name: str) -> str:
@@ -162,69 +151,60 @@ def load_ticker_map() -> dict:
 
 
 def find_cik(company_name: str, ticker_map: dict) -> str | None:
+    """The filer's id, or None. Two candidates count as no answer: wrong revenue is worse than none."""
     query = normalize_sec_name(company_name)
-    query = SEC_NAME_ALIASES.get(query, query)
+    if query in SEC_CIK_OVERRIDES:
+        return SEC_CIK_OVERRIDES[query]
     if query in ticker_map:
         return ticker_map[query]
-    # Containment fallback: "robinhood" vs SEC's "Robinhood Markets" — "Markets" is a
-    # real brand word, not a legal suffix, so it survives normalization and a pure
-    # similarity ratio undershoots any reasonable cutoff for short names. But if our
-    # query is a clean prefix of a candidate (or vice versa), that's a strong signal
-    # regardless of the extra trailing word. Prefer the shortest such match (least
-    # extra text = most likely the right entity, not a coincidental prefix collision).
-    prefix_matches = [k for k in ticker_map if len(query) >= 4 and
-                      (k.startswith(query + " ") or query.startswith(k + " ") or k == query)]
-    if prefix_matches:
-        best = min(prefix_matches, key=len)
-        return ticker_map[best]
-    # fuzzy fallback on already-normalized names for everything else (typos, minor variants)
-    matches = difflib.get_close_matches(query, ticker_map.keys(), n=1, cutoff=0.80)
-    return ticker_map[matches[0]] if matches else None
+
+    def squeeze(name):  # "Kohl's" and "KOHLS Corp", "The Trade Desk" and "Trade Desk, Inc."
+        return re.sub(r"[^a-z0-9]", "", re.sub(r"^the ", "", name))
+    same = {cik for name, cik in ticker_map.items() if squeeze(name) == squeeze(query)}
+    longer = {cik for name, cik in ticker_map.items() if len(query) >= 4 and name.startswith(query + " ")}
+    found = same or longer  # "Robinhood" and "Robinhood Markets"
+    return found.pop() if len(found) == 1 else None
 
 
-IFRS_REVENUE_TAGS = ["Revenue"]  # IFRS standard concept name (IAS 1 / IFRS 15), singular —
-                                 # distinct from us-gaap's plural "Revenues". Foreign private
-                                 # issuers filing 20-F often report under ifrs-full instead of
-                                 # reconciling to US-GAAP, so us-gaap-only lookups miss them
-                                 # entirely (confirmed via Grab Holdings, which has zero
-                                 # us-gaap revenue tags but presumably reports IFRS revenue).
+def latest_annual_revenue(facts: dict, today: date | None = None) -> dict | None:
+    """The newest full-year figure across every revenue tag.
 
-
-def _best_annual_entry(entries: list) -> dict | None:
-    """Prefer fp=='FY' entries, but fall back to any entry under an accepted annual
-    form — the form type (10-K/20-F/40-F) already guarantees it's annual data, and
-    some companies' XBRL tagging doesn't consistently set fp='FY' even on annual
-    filings (confirmed via Amazon, where fp=='FY' filtering alone found nothing
-    despite the revenue tag being present)."""
-    annual_strict = [e for e in entries if e.get("form") in ANNUAL_REPORT_FORMS and e.get("fp") == "FY"]
-    pool = annual_strict or [e for e in entries if e.get("form") in ANNUAL_REPORT_FORMS]
-    return max(pool, key=lambda e: e.get("end", "")) if pool else None
+    Companies change tags over the years, so the first tag with data is often years old.
+    A 10-K also lists quarters, so the period must be about a year long."""
+    newest = None
+    for taxonomy, tags in REVENUE_TAGS.items():
+        for tag in tags:
+            for e in facts.get(taxonomy, {}).get(tag, {}).get("units", {}).get("USD", []):
+                if e.get("form") not in ANNUAL_REPORT_FORMS or not e.get("start"):
+                    continue
+                end = date.fromisoformat(e["end"])
+                if 350 <= (end - date.fromisoformat(e["start"])).days <= 380:
+                    rank = (end, e.get("filed", ""), e["val"])
+                    if newest is None or rank > newest[0]:
+                        newest = (rank, e)
+    if newest is None or ((today or date.today()) - newest[0][0]).days > MAX_REVENUE_AGE_DAYS:
+        return None
+    return newest[1]
 
 
 def fetch_sec_revenue(cik: str) -> dict:
-    url = f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json"
+    empty = dict(sec_cik=cik, sec_revenue_usd=None, sec_revenue_fy=None, sec_revenue_form=None)
     try:
-        resp = requests.get(url, headers={"User-Agent": SEC_USER_AGENT}, timeout=SEC_TIMEOUT)
+        resp = requests.get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json",
+                            headers={"User-Agent": SEC_USER_AGENT}, timeout=SEC_TIMEOUT)
         resp.raise_for_status()
-        all_facts = resp.json().get("facts", {})
-
-        for taxonomy, tags in [("us-gaap", REVENUE_TAGS), ("ifrs-full", IFRS_REVENUE_TAGS)]:
-            facts = all_facts.get(taxonomy, {})
-            for tag in tags:
-                entries = facts.get(tag, {}).get("units", {}).get("USD", [])
-                latest = _best_annual_entry(entries)
-                if latest:
-                    return dict(sec_cik=cik, sec_revenue_usd=latest["val"],
-                               sec_revenue_fy=latest.get("fy"), sec_revenue_form=latest.get("form"),
-                               sec_ok=True)
-        return dict(sec_cik=cik, sec_revenue_usd=None, sec_revenue_fy=None, sec_revenue_form=None, sec_ok=True)
     except requests.exceptions.RequestException:
-        return dict(sec_cik=cik, sec_revenue_usd=None, sec_revenue_fy=None, sec_revenue_form=None, sec_ok=False)
+        return empty | {"sec_ok": False}
+    latest = latest_annual_revenue(resp.json().get("facts", {}))
+    if not latest:
+        return empty | {"sec_ok": True}
+    return dict(sec_cik=cik, sec_revenue_usd=latest["val"], sec_revenue_fy=f"ending {latest['end']}",
+                sec_revenue_form=latest["form"], sec_ok=True)
 
 
 # ---------------------------------------------------------------------------
 def init_db():
-    conn = sqlite3.connect(DB_FILE)
+    conn = sqlite3.connect(paths.DB)
     conn.execute("""CREATE TABLE IF NOT EXISTS enrichments (
         domain TEXT PRIMARY KEY, company_name TEXT,
         site_title TEXT, site_description TEXT, has_careers_page INTEGER, site_ok INTEGER,
@@ -268,7 +248,7 @@ def main():
     ap.add_argument("--limit", type=int, default=None, help="only process first N companies")
     args = ap.parse_args()
 
-    companies = list(csv.DictReader(open(SEED_FILE, newline="", encoding="utf-8")))
+    companies = paths.read_csv(paths.SEED)
     if args.limit:
         companies = companies[: args.limit]
 
@@ -333,7 +313,7 @@ def main():
         if stats["sec_attempted"]:
             print(f"  SEC revenue found:    {stats['sec_ok']}/{stats['sec_attempted']} "
                  f"(of {stats['sec_attempted']} public companies)")
-    print(f"\nCached in {DB_FILE}, table `enrichments`. Re-run anytime — already-cached "
+    print(f"\nCached in {paths.DB}, table `enrichments`. Re-run anytime — already-cached "
          f"domains are skipped automatically. Use --refresh to force re-fetching.")
 
 

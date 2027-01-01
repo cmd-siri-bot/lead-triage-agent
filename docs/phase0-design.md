@@ -1,5 +1,9 @@
 # Phase 0 — Design Decisions (locked before build)
 
+> **Historical, July 2026.** The rubric as it was locked before any lead was scored. The weights are still in use. The
+> live versions are `config/scoring_weights.csv` and `config/icp.yaml`.
+
+
 Date locked: 2026-07-19
 Rule of this doc: weights and thresholds below were set **before** any leads were
 generated or scored. Phase 5 evals are allowed to prove them wrong — that error

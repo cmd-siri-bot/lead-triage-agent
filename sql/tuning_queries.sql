@@ -1,85 +1,44 @@
 -- ============================================================================
--- tuning_queries.sql — example "what if we changed a weight" queries.
--- Run after scoring_engine.sql. These are read-only exploration queries a
--- RevOps leader could run and understand without touching Python — that's the
--- whole point of scoring in SQL.
+-- "What if we changed this?" Read-only questions to ask before editing
+-- config/scoring_weights.csv. Run a pipeline first, then:
+--
+--   sqlite3 -header -column data/enrichment.db < sql/tuning_queries.sql
+--
+-- To see a change for real: edit the CSV, run src/build_scoring_db.py and
+-- src/run_scoring.py. Both take about a second and call no model.
 -- ============================================================================
 
--- ----------------------------------------------------------------------------
--- Tuning query 1: what if the sweet-spot employee-band weight went from 15 to 20?
--- Shows exactly which leads would move tier, not just an aggregate count —
--- an auditor can see precisely who benefits from a proposed weight change.
--- NOTE: this queries the pre-DQ score layer (v_scored_leads) in isolation, on
--- purpose, to show the weight's effect cleanly. A lead matched to a competitor
--- domain can appear here with a moved score-tier even though its FINAL tier
--- (v_final_routing) stays DQ regardless — the hard-DQ overlay always wins
--- downstream. Check v_final_routing.final_tier before assuming this query's
--- "proposed_tier" is what a lead would actually be routed as.
--- ----------------------------------------------------------------------------
-WITH proposed AS (
-    SELECT n.lead_id,
-        f.industry_pts +
-        (CASE WHEN n.employee_count_est BETWEEN 100 AND 1000 THEN 20 ELSE f.employee_pts END)
-        + f.revenue_pts + f.persona_pts + f.intent_pts + f.geography_pts + f.penalty_pts AS new_score
-    FROM v_normalized_leads n JOIN v_feature_scores f ON n.lead_id = f.lead_id
-)
-SELECT s.lead_id, n.matched_company, s.score AS current_score, p.new_score,
-       s.score_tier AS current_tier,
-       CASE
-           WHEN p.new_score >= 75 AND n.role IN ('economic_buyer','champion')
-                AND n.intent IN ('active_evaluation','pricing_inquiry') THEN 'P1'
-           WHEN p.new_score >= 55 AND n.intent = 'general_research' THEN 'P3'
-           WHEN p.new_score >= 55 THEN 'P2'
-           WHEN p.new_score >= 30 THEN 'P3'
-           ELSE 'DQ'
-       END AS proposed_tier
-FROM v_scored_leads s
-JOIN proposed p ON s.lead_id = p.lead_id
-JOIN v_normalized_leads n ON s.lead_id = n.lead_id
-WHERE s.score_tier != CASE
-           WHEN p.new_score >= 75 AND n.role IN ('economic_buyer','champion')
-                AND n.intent IN ('active_evaluation','pricing_inquiry') THEN 'P1'
-           WHEN p.new_score >= 55 AND n.intent = 'general_research' THEN 'P3'
-           WHEN p.new_score >= 55 THEN 'P2'
-           WHEN p.new_score >= 30 THEN 'P3'
-           ELSE 'DQ'
-       END;
+-- 1. What if sweet-spot companies were worth 20 points, up from 15? Which leads would
+--    cross a line, by name.
+WITH line AS (SELECT MAX(CASE WHEN name = 'p1_score' THEN value END) AS p1,
+                     MAX(CASE WHEN name = 'p2_score' THEN value END) AS p2,
+                     MAX(CASE WHEN name = 'p3_score' THEN value END) AS p3 FROM thresholds),
+     proposed AS (SELECT lead_id, score, score + 5 AS new_score FROM v_scored_leads WHERE employee_band = 'sweet_spot')
+SELECT p.lead_id, r.matched_company, r.role, r.intent, r.final_tier AS tier_now, p.score, p.new_score
+FROM proposed p JOIN v_final_routing r USING (lead_id), line
+WHERE r.dq_reason IS NULL AND (
+      -- points only move a lead that also passes the gates in v_scored_leads
+      (r.final_tier = 'P2' AND p.new_score >= p1 AND r.role IN ('economic_buyer', 'champion')
+         AND r.intent IN ('active_evaluation', 'pricing_inquiry'))
+   OR (r.final_tier = 'P3' AND p.new_score >= p2 AND r.intent <> 'general_research')
+   OR (r.final_tier = 'DQ' AND p.new_score >= p3))
+ORDER BY p.new_score DESC;
 
+-- 2. Is P1 too generous? How many leads each P1 threshold would give the account executives.
+WITH RECURSIVE t(threshold) AS (SELECT 75 UNION ALL SELECT threshold + 5 FROM t WHERE threshold < 95)
+SELECT threshold,
+       (SELECT COUNT(*) FROM v_final_routing WHERE final_tier = 'P1' AND score >= threshold) AS still_p1,
+       ROUND(100.0 * (SELECT COUNT(*) FROM v_final_routing WHERE final_tier = 'P1' AND score >= threshold)
+             / (SELECT COUNT(*) FROM leads), 1) AS pct_of_leads
+FROM t;
 
--- ----------------------------------------------------------------------------
--- Tuning query 2: closes the loop on the Phase 1 finding that P1 volume (30%
--- of leads) looked too high for a real "buried in the noise" inbound funnel.
--- What if the P1 score threshold were raised from 75 to 85 instead of lowered?
--- ----------------------------------------------------------------------------
-SELECT
-    (SELECT COUNT(*) FROM v_final_routing WHERE final_tier = 'P1') AS p1_count_at_threshold_75,
-    (SELECT COUNT(*) FROM v_scored_leads s JOIN v_normalized_leads n ON s.lead_id = n.lead_id
-     WHERE s.score >= 85 AND n.role IN ('economic_buyer','champion')
-           AND n.intent IN ('active_evaluation','pricing_inquiry')) AS p1_count_at_threshold_85,
-    ROUND(100.0 * (SELECT COUNT(*) FROM v_final_routing WHERE final_tier = 'P1') /
-         (SELECT COUNT(*) FROM leads), 1) AS p1_pct_at_75,
-    ROUND(100.0 * (SELECT COUNT(*) FROM v_scored_leads s JOIN v_normalized_leads n ON s.lead_id = n.lead_id
-         WHERE s.score >= 85 AND n.role IN ('economic_buyer','champion')
-               AND n.intent IN ('active_evaluation','pricing_inquiry')) /
-         (SELECT COUNT(*) FROM leads), 1) AS p1_pct_at_85;
+-- 3. What are people being asked to look at, and would it have been worth it?
+SELECT dq_reason AS why, COUNT(*) AS leads, ROUND(AVG(s.score)) AS avg_score, MAX(s.best_case_score) AS best_possible
+FROM v_final_routing r JOIN v_scored_leads s USING (lead_id)
+WHERE final_tier = 'HUMAN_REVIEW' GROUP BY dq_reason ORDER BY leads DESC;
 
-
--- ----------------------------------------------------------------------------
--- Tuning query 3: uses Phase 2's real SEC enrichment data — where would actual
--- revenue disagree with the funding_stage heuristic currently driving the
--- revenue_funding score component? (Only meaningful after enrich_companies.py
--- has been run for real — the sandbox validation run has no real SEC data.)
--- ----------------------------------------------------------------------------
-SELECT
-    c.company_name, c.funding_stage AS heuristic_input, e.sec_revenue_usd,
-    e.sec_revenue_fy, e.sec_revenue_form,
-    CASE WHEN e.sec_revenue_usd >= 20000000 AND e.sec_revenue_usd <= 500000000
-         THEN 'sweet_spot (per revenue_band_usd in icp.yaml)'
-         WHEN e.sec_revenue_usd IS NOT NULL THEN 'outside sweet spot'
-         ELSE 'no SEC data'
-    END AS what_real_revenue_says
-FROM companies c
-LEFT JOIN enrichments e ON c.domain = e.domain
+-- 4. Public companies by real revenue. Funding stage gives all of these the same points.
+SELECT c.company_name, c.employee_count_est, ROUND(e.sec_revenue_usd / 1e6) AS revenue_musd, e.sec_revenue_fy AS fiscal_year
+FROM companies c JOIN enrichments e USING (domain)
 WHERE c.funding_stage = 'public' AND e.sec_revenue_usd IS NOT NULL
-ORDER BY e.sec_revenue_usd DESC
-LIMIT 15;
+ORDER BY e.sec_revenue_usd DESC LIMIT 15;

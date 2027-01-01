@@ -1,20 +1,12 @@
-"""
-llm_backends.py — shared multi-backend LLM calling logic.
+"""One function for the two places that need written language: telling apart two companies
+with the same name, and writing briefs. Intent classification uses Jev instead.
 
-Used by match_company.py (company disambiguation) and generate_briefs.py
-(triage-brief generation). classify_leads.py used this for intent
-classification through Phase 4; as of Phase 5 it calls TypeSafe AI's Jev
-instead (see jev_client.py / jev_qualify.py) and no longer imports this
-module — see docs/jev-rebuild-notes.md. Three backends, selected via
-LLM_BACKEND env var:
-  "ollama"           (default) — free, private, local. `ollama pull llama3.2` first.
-  "openai_compatible" — Groq, OpenRouter, or anything on the standard chat-completions
-                       wire format. Needs LLM_BASE_URL, LLM_MODEL, LLM_API_KEY.
-  "anthropic"        — Claude API. Needs ANTHROPIC_API_KEY.
+  anthropic          Claude. Used when ANTHROPIC_API_KEY is set
+  ollama             a local model, free and private. Used otherwise
+  openai_compatible  Groq, OpenRouter and similar. Needs LLM_BASE_URL, LLM_MODEL, LLM_API_KEY
 
-Without the selected backend reachable, callers get None back and should degrade
-gracefully (flag for human review, fall back to a deterministic classifier, etc.)
-rather than crash — "cannot resolve" beats "guessed wrong" or "pipeline crashed."
+LLM_BACKEND overrides the choice. Answers must match a JSON schema. On any failure callers
+get None and take the safe path: a person looks at it, or the lead goes without a brief.
 """
 
 import json
@@ -22,99 +14,88 @@ import os
 
 import requests
 
-LLM_BACKEND = os.environ.get("LLM_BACKEND", "ollama").lower()
+import paths  # noqa: F401  (loads .env)
+import spend
+
+BACKEND = os.environ.get("LLM_BACKEND", "").lower() or (
+    "anthropic" if os.environ.get("ANTHROPIC_API_KEY") else "ollama")
+ANTHROPIC_MODEL = os.environ.get("ANTHROPIC_MODEL") or "claude-haiku-5-5"
 OLLAMA_HOST = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
 OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "llama3.2")
+BUDGET_USD = float(os.environ.get("TRIAGE_BUDGET_USD", "1.00"))
+
+ledger = spend.Ledger(BUDGET_USD, os.environ.get("LLM_LEDGER_PATH") or None)
+_client = None
 
 
-def call_ollama(prompt: str) -> dict | None:
-    """Ollama's /api/chat with format='json' forces valid JSON output — no markdown-fence
-    stripping needed, unlike most hosted chat APIs."""
-    try:
-        resp = requests.post(
-            f"{OLLAMA_HOST}/api/chat",
-            json={"model": OLLAMA_MODEL, "messages": [{"role": "user", "content": prompt}],
-                 "format": "json", "stream": False},
-            timeout=30,
-        )
-        resp.raise_for_status()
-        return json.loads(resp.json()["message"]["content"])
-    except requests.exceptions.ConnectionError:
-        print(f"  [ollama unreachable at {OLLAMA_HOST} — is `ollama serve` running and has "
-             f"`{OLLAMA_MODEL}` been pulled?]")
-        return None
-    except Exception as e:
-        print(f"  [ollama call failed: {e}]")
-        return None
+def model_name() -> str:
+    """Part of every cache key, so changing model never serves the old model's answer."""
+    return {"anthropic": ANTHROPIC_MODEL, "ollama": OLLAMA_MODEL}.get(BACKEND, os.environ.get("LLM_MODEL", ""))
 
 
-def call_openai_compatible(prompt: str) -> dict | None:
-    """Works with Groq, OpenRouter, or any other provider on the standard OpenAI
-    chat-completions wire format — same request shape as Ollama's, just a different
-    base URL/model/key."""
-    base_url = os.environ.get("LLM_BASE_URL")
-    model = os.environ.get("LLM_MODEL")
-    api_key = os.environ.get("LLM_API_KEY", "")
-    if not base_url or not model:
-        print("  [LLM_BACKEND=openai_compatible requires LLM_BASE_URL and LLM_MODEL env vars]")
-        return None
-    try:
-        resp = requests.post(
-            f"{base_url.rstrip('/')}/chat/completions",
-            headers={"Authorization": f"Bearer {api_key}"} if api_key else {},
-            json={"model": model, "messages": [{"role": "user", "content": prompt}],
-                 "response_format": {"type": "json_object"}},
-            timeout=30,
-        )
-        resp.raise_for_status()
-        content = resp.json()["choices"][0]["message"]["content"]
-        return json.loads(content)
-    except Exception as e:
-        print(f"  [openai_compatible call to {base_url} failed: {e}]")
-        return None
-
-
-def call_anthropic(prompt: str) -> dict | None:
-    api_key = os.environ.get("ANTHROPIC_API_KEY")
-    if not api_key:
-        print("  [LLM_BACKEND=anthropic requires ANTHROPIC_API_KEY]")
-        return None
-    try:
+def _anthropic(system: str, user: str, schema: dict, purpose: str, model: str | None, max_tokens: int) -> dict:
+    global _client
+    if _client is None:
         import anthropic
-        client = anthropic.Anthropic(api_key=api_key)
-        resp = client.messages.create(
-            model="claude-sonnet-4-6", max_tokens=200,
-            messages=[{"role": "user", "content": prompt}],
-        )
-        raw = resp.content[0].text.strip().strip("`").removeprefix("json").strip()
-        return json.loads(raw)
+        _client = anthropic.Anthropic(max_retries=4)
+    model = model or ANTHROPIC_MODEL
+    for attempt in (1, 2):
+        held = ledger.reserve(model, len(system) + len(user), max_tokens)
+        try:
+            r = _client.messages.create(
+                model=model, max_tokens=max_tokens, system=system, messages=[{"role": "user", "content": user}],
+                output_config={"effort": "low", "format": {"type": "json_schema", "schema": schema}})
+            ledger.record(model, r.usage, purpose)
+        finally:
+            ledger.release(held)
+        if r.stop_reason == "end_turn":
+            return json.loads([b.text for b in r.content if b.type == "text"][-1])
+        if attempt == 1 and r.stop_reason == "max_tokens":
+            max_tokens *= 2
+        elif r.stop_reason != "schema_enforcement_failed":
+            break
+    raise RuntimeError(f"{model} stopped with {r.stop_reason!r}")
+
+
+def _ollama(system: str, user: str, schema: dict) -> dict:
+    r = requests.post(f"{OLLAMA_HOST}/api/chat", timeout=120, json={
+        "model": OLLAMA_MODEL, "stream": False, "format": schema,
+        "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]})
+    r.raise_for_status()
+    return json.loads(r.json()["message"]["content"])
+
+
+def _openai_compatible(system: str, user: str, schema: dict) -> dict:
+    key = os.environ.get("LLM_API_KEY", "")
+    r = requests.post(
+        f"{os.environ['LLM_BASE_URL'].rstrip('/')}/chat/completions", timeout=120,
+        headers={"Authorization": f"Bearer {key}"} if key else {},
+        json={"model": os.environ["LLM_MODEL"], "response_format": {"type": "json_object"}, "messages": [
+            {"role": "system", "content": f"{system}\n\nAnswer with JSON matching this schema: {json.dumps(schema)}"},
+            {"role": "user", "content": user}]})
+    r.raise_for_status()
+    return json.loads(r.json()["choices"][0]["message"]["content"])
+
+
+def call_llm(system: str, user: str, schema: dict, purpose: str, model: str | None = None,
+             max_tokens: int = 4_000) -> dict | None:
+    try:
+        if BACKEND == "anthropic":
+            out = _anthropic(system, user, schema, purpose, model, max_tokens)
+        elif BACKEND == "ollama":
+            out = _ollama(system, user, schema)
+        elif BACKEND == "openai_compatible":
+            out = _openai_compatible(system, user, schema)
+        else:
+            raise ValueError(f"unknown LLM_BACKEND {BACKEND!r}")
     except Exception as e:
-        print(f"  [anthropic call failed: {e}]")
+        print(f"  [{purpose}: {BACKEND} call failed: {type(e).__name__}: {e}]")
         return None
-
-
-BACKENDS = {"ollama": call_ollama, "openai_compatible": call_openai_compatible,
-           "anthropic": call_anthropic}
-
-
-def call_llm(prompt: str) -> dict | None:
-    """Dispatches to whichever backend LLM_BACKEND selects. Returns None on any
-    failure — callers must handle that as a graceful-degradation signal, not an error."""
-    call = BACKENDS.get(LLM_BACKEND)
-    if call is None:
-        print(f"  [unknown LLM_BACKEND={LLM_BACKEND!r}, must be one of {list(BACKENDS)}]")
+    if not isinstance(out, dict) or not set(schema["required"]) <= out.keys():
+        print(f"  [{purpose}: {BACKEND} answer is missing fields]")
         return None
-    return call(prompt)
+    return out
 
 
 def backend_status_message() -> str:
-    """Human-readable line describing the active backend, for scripts to print at startup."""
-    if LLM_BACKEND == "ollama":
-        return f"LLM backend: ollama ({OLLAMA_MODEL} @ {OLLAMA_HOST})"
-    if LLM_BACKEND == "openai_compatible":
-        return (f"LLM backend: openai_compatible (model={os.environ.get('LLM_MODEL', 'NOT SET')}, "
-               f"base_url={os.environ.get('LLM_BASE_URL', 'NOT SET')})")
-    if LLM_BACKEND == "anthropic":
-        state = "set" if os.environ.get("ANTHROPIC_API_KEY") else "NOT set"
-        return f"LLM backend: anthropic (ANTHROPIC_API_KEY {state})"
-    return f"LLM backend: unknown ({LLM_BACKEND!r})"
+    return f"LLM: {BACKEND} ({model_name() or 'no model set'})"

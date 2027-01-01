@@ -1,0 +1,3 @@
+-r requirements.txt
+pytest>=8
+slack_bolt>=1.20

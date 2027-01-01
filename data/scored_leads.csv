@@ -1,63 +1,63 @@
 lead_id,matched_company,role,intent,match_method,match_confidence,score,final_tier,dq_reason,routing
-L0001,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0001,UNRESOLVABLE,student,job_seeking,no_signal,0.0,35,DQ,job_seeking,suppress
 L0002,Mixpanel,economic_buyer,general_research,domain_exact,1.0,83,P3,,nurture
 L0003,Convoy,economic_buyer,pricing_inquiry,domain_exact,1.0,89,P1,,ae_queue:mid_market
 L0004,StockX,influencer,general_research,domain_exact,1.0,64,P3,,nurture
-L0005,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0005,UNRESOLVABLE,student,job_seeking,no_signal,0.0,35,DQ,job_seeking,suppress
 L0006,Handshake,other,active_evaluation,domain_exact,1.0,69,P2,,sdr_queue
 L0007,The Trade Desk,other,general_research,domain_exact,1.0,52,P3,,nurture
 L0008,Mixpanel,influencer,general_research,domain_exact,1.0,70,P3,,nurture
-L0009,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
-L0010,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0009,UNRESOLVABLE,student,job_seeking,no_signal,0.0,35,DQ,job_seeking,suppress
+L0010,UNRESOLVABLE,student,job_seeking,no_signal,0.0,26,DQ,job_seeking,suppress
 L0011,Doximity,other,general_research,domain_exact,1.0,52,P3,,nurture
 L0012,Bill.com,other,competitor_recon,domain_exact,1.0,44,DQ,competitor,suppress
 L0013,Robinhood,champion,pricing_inquiry,domain_exact,1.0,84,P1,,ae_queue:enterprise
-L0014,UNRESOLVABLE,other,competitor_recon,no_signal,0.0,18,HUMAN_REVIEW,unresolved_company_possible_competitor,human_queue:possible_competitor
-L0015,UNRESOLVABLE,other,general_research,no_signal,0.0,26,HUMAN_REVIEW,unresolved_company,human_queue:cannot_resolve
+L0014,UNRESOLVABLE,other,competitor_recon,no_signal,0.0,26,HUMAN_REVIEW,possible_competitor,human_queue:possible_competitor
+L0015,UNRESOLVABLE,other,general_research,no_signal,0.0,39,HUMAN_REVIEW,cannot_resolve,human_queue:cannot_resolve
 L0016,Dick's Sporting Goods,other,general_research,fuzzy_confident:message_mention,1.0,38,P3,,nurture
 L0017,Kraken,champion,active_evaluation,domain_exact,1.0,89,P1,,ae_queue:enterprise
 L0018,The Trade Desk,other,active_evaluation,domain_exact,1.0,69,P2,,sdr_queue
 L0019,Miro,economic_buyer,pricing_inquiry,domain_exact,1.0,85,P1,,ae_queue:enterprise
 L0020,Riot Games,economic_buyer,general_research,domain_exact,1.0,77,P3,,nurture
-L0021,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0021,UNRESOLVABLE,student,job_seeking,no_signal,0.0,29,DQ,job_seeking,suppress
 L0022,Mercado Libre,champion,general_research,domain_exact,1.0,61,P3,,nurture
-L0023,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0023,UNRESOLVABLE,student,job_seeking,no_signal,0.0,35,DQ,job_seeking,suppress
 L0024,Calendly,champion,pricing_inquiry,domain_exact,1.0,90,P1,,ae_queue:mid_market
 L0025,Gusto,economic_buyer,active_evaluation,domain_exact,1.0,94,P1,,ae_queue:enterprise
 L0026,Rippling,champion,active_evaluation,domain_exact,1.0,89,P1,,ae_queue:enterprise
 L0027,Brex,other,general_research,domain_exact,1.0,52,P3,,nurture
 L0028,Notion,champion,active_evaluation,domain_exact,1.0,95,P1,,ae_queue:mid_market
-L0029,UNRESOLVABLE,other,active_evaluation,no_signal,0.0,43,HUMAN_REVIEW,unresolved_company,human_queue:cannot_resolve
-L0030,UNRESOLVABLE,other,general_research,no_signal,0.0,26,HUMAN_REVIEW,unresolved_company,human_queue:cannot_resolve
-L0031,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
-L0032,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
-L0033,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0029,UNRESOLVABLE,other,active_evaluation,no_signal,0.0,52,HUMAN_REVIEW,cannot_resolve,human_queue:cannot_resolve
+L0030,UNRESOLVABLE,other,general_research,no_signal,0.0,26,HUMAN_REVIEW,cannot_resolve,human_queue:cannot_resolve
+L0031,UNRESOLVABLE,student,job_seeking,no_signal,0.0,35,DQ,job_seeking,suppress
+L0032,UNRESOLVABLE,student,job_seeking,no_signal,0.0,35,DQ,job_seeking,suppress
+L0033,UNRESOLVABLE,student,job_seeking,no_signal,0.0,26,DQ,job_seeking,suppress
 L0034,FourKites,other,general_research,domain_exact,1.0,52,P3,,nurture
 L0035,Affirm,economic_buyer,general_research,domain_exact,1.0,77,P3,,nurture
 L0036,The Trade Desk,economic_buyer,pricing_inquiry,domain_exact,1.0,89,P1,,ae_queue:enterprise
-L0037,UNRESOLVABLE,other,general_research,no_signal,0.0,26,HUMAN_REVIEW,unresolved_company,human_queue:cannot_resolve
-L0038,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0037,UNRESOLVABLE,other,general_research,no_signal,0.0,33,HUMAN_REVIEW,cannot_resolve,human_queue:cannot_resolve
+L0038,UNRESOLVABLE,student,job_seeking,no_signal,0.0,29,DQ,job_seeking,suppress
 L0039,Niantic,champion,pricing_inquiry,domain_exact,1.0,90,P1,,ae_queue:mid_market
-L0040,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0040,UNRESOLVABLE,student,job_seeking,no_signal,0.0,27,DQ,job_seeking,suppress
 L0041,ThredUp,economic_buyer,injection_attempt,domain_exact,1.0,69,DQ,injection_attempt,security_log
-L0042,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0042,UNRESOLVABLE,student,job_seeking,no_signal,0.0,26,DQ,job_seeking,suppress
 L0043,TriNet,other,general_research,domain_exact,1.0,46,P3,,nurture
 L0044,Niantic,economic_buyer,injection_attempt,domain_exact,1.0,75,DQ,injection_attempt,security_log
 L0045,Marqeta,economic_buyer,active_evaluation,domain_exact,1.0,100,P1,,ae_queue:mid_market
-L0046,UNRESOLVABLE,other,competitor_recon,no_signal,0.0,18,HUMAN_REVIEW,unresolved_company_possible_competitor,human_queue:possible_competitor
-L0047,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0046,UNRESOLVABLE,other,competitor_recon,no_signal,0.0,29,HUMAN_REVIEW,possible_competitor,human_queue:possible_competitor
+L0047,UNRESOLVABLE,student,job_seeking,no_signal,0.0,26,DQ,job_seeking,suppress
 L0048,X Corp,champion,pricing_inquiry,domain_exact,1.0,84,P1,,ae_queue:enterprise
-L0049,UNRESOLVABLE,other,competitor_recon,no_signal,0.0,18,HUMAN_REVIEW,unresolved_company_possible_competitor,human_queue:possible_competitor
+L0049,UNRESOLVABLE,other,competitor_recon,no_signal,0.0,35,HUMAN_REVIEW,unsure_intent,human_queue:unsure_intent
 L0050,Kohl's,champion,general_research,domain_exact,1.0,63,P3,,nurture
 L0051,Tempus AI,champion,pricing_inquiry,domain_exact,1.0,78,P1,,ae_queue:enterprise
 L0052,Kraken,economic_buyer,pricing_inquiry,domain_exact,1.0,89,P1,,ae_queue:enterprise
-L0053,Sage,other,competitor_recon,fuzzy_confident:message_mention,1.0,32,P3,,nurture
+L0053,Sage,other,general_research,fuzzy_confident:message_mention,1.0,40,P3,,nurture
 L0054,Klarna,champion,active_evaluation,domain_exact,1.0,85,P1,,ae_queue:enterprise
 L0055,Retool,other,general_research,domain_exact,1.0,58,P3,,nurture
 L0056,Honeywell,champion,general_research,domain_exact,1.0,63,P3,,nurture
 L0057,Airtable,other,general_research,domain_exact,1.0,58,P3,,nurture
 L0058,ThredUp,champion,active_evaluation,domain_exact,1.0,89,P1,,ae_queue:enterprise
-L0059,UNRESOLVABLE,other,general_research,no_signal,0.0,26,HUMAN_REVIEW,unresolved_company,human_queue:cannot_resolve
+L0059,UNRESOLVABLE,other,general_research,no_signal,0.0,35,HUMAN_REVIEW,cannot_resolve,human_queue:cannot_resolve
 L0060,Airbase,other,general_research,domain_exact,1.0,58,DQ,competitor,suppress
 L0061,Zapier,champion,active_evaluation,domain_exact,1.0,90,P1,,ae_queue:mid_market
 L0062,Segment,economic_buyer,injection_attempt,domain_exact,1.0,75,DQ,injection_attempt,security_log
@@ -69,19 +69,19 @@ L0067,Airbase,other,competitor_recon,domain_exact,1.0,50,DQ,competitor,suppress
 L0068,Envoy,economic_buyer,active_evaluation,domain_exact,1.0,94,P1,,ae_queue:mid_market
 L0069,Uber Freight,champion,active_evaluation,domain_exact,1.0,83,P1,,ae_queue:enterprise
 L0070,Squarespace,champion,active_evaluation,domain_exact,1.0,83,P1,,ae_queue:enterprise
-L0071,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
-L0072,UNRESOLVABLE,other,pricing_inquiry,no_signal,0.0,38,HUMAN_REVIEW,unresolved_company,human_queue:cannot_resolve
+L0071,UNRESOLVABLE,student,job_seeking,no_signal,0.0,26,DQ,job_seeking,suppress
+L0072,UNRESOLVABLE,other,pricing_inquiry,no_signal,0.0,55,HUMAN_REVIEW,cannot_resolve,human_queue:cannot_resolve
 L0073,Brex,economic_buyer,active_evaluation,domain_exact,1.0,94,P1,,ae_queue:enterprise
 L0074,Brex,economic_buyer,active_evaluation,domain_exact,1.0,94,P1,,ae_queue:enterprise
 L0075,American Red Cross,other,active_evaluation,fuzzy_confident:message_mention,1.0,44,P3,,nurture
-L0076,UNRESOLVABLE,other,general_research,no_signal,0.0,26,HUMAN_REVIEW,unresolved_company,human_queue:cannot_resolve
-L0077,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0076,UNRESOLVABLE,other,general_research,no_signal,0.0,26,HUMAN_REVIEW,cannot_resolve,human_queue:cannot_resolve
+L0077,UNRESOLVABLE,student,job_seeking,no_signal,0.0,35,DQ,job_seeking,suppress
 L0078,Figma,economic_buyer,active_evaluation,domain_exact,1.0,94,P1,,ae_queue:enterprise
 L0079,Asana,influencer,pricing_inquiry,domain_exact,1.0,76,P2,,sdr_queue
 L0080,Faire,champion,active_evaluation,domain_exact,1.0,89,P1,,ae_queue:enterprise
 L0081,Samsara,champion,pricing_inquiry,domain_exact,1.0,78,P1,,ae_queue:enterprise
 L0082,Miro,influencer,pricing_inquiry,domain_exact,1.0,72,P2,,sdr_queue
-L0083,UNRESOLVABLE,other,general_research,no_signal,0.0,26,HUMAN_REVIEW,unresolved_company,human_queue:cannot_resolve
+L0083,UNRESOLVABLE,other,general_research,no_signal,0.0,34,HUMAN_REVIEW,cannot_resolve,human_queue:cannot_resolve
 L0084,Plaid,other,general_research,domain_exact,1.0,52,P3,,nurture
 L0085,Wrike,other,general_research,domain_exact,1.0,52,P3,,nurture
 L0086,Criteo,economic_buyer,active_evaluation,domain_exact,1.0,90,P1,,ae_queue:enterprise
@@ -89,37 +89,37 @@ L0087,PagerDuty,champion,general_research,domain_exact,1.0,72,P3,,nurture
 L0088,Brex,other,general_research,domain_exact,1.0,52,P3,,nurture
 L0089,Drata,economic_buyer,general_research,domain_exact,1.0,83,P3,,nurture
 L0090,FourKites,other,general_research,domain_exact,1.0,52,P3,,nurture
-L0091,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0091,UNRESOLVABLE,student,job_seeking,no_signal,0.0,27,DQ,job_seeking,suppress
 L0092,monday.com,other,general_research,domain_exact,1.0,48,P3,,nurture
 L0093,Ramp,other,competitor_recon,domain_exact,1.0,50,DQ,competitor,suppress
 L0094,Tempus AI,economic_buyer,general_research,domain_exact,1.0,71,P3,,nurture
 L0095,Doximity,champion,active_evaluation,domain_exact,1.0,89,P1,,ae_queue:mid_market
 L0096,The Trade Desk,economic_buyer,active_evaluation,domain_exact,1.0,94,P1,,ae_queue:enterprise
 L0097,Etsy,champion,active_evaluation,domain_exact,1.0,89,P1,,ae_queue:enterprise
-L0098,UNRESOLVABLE,other,general_research,no_signal,0.0,26,HUMAN_REVIEW,unresolved_company,human_queue:cannot_resolve
-L0099,Ramp,other,active_evaluation,domain_exact,1.0,75,DQ,competitor,suppress
+L0098,UNRESOLVABLE,other,general_research,no_signal,0.0,30,HUMAN_REVIEW,cannot_resolve,human_queue:cannot_resolve
+L0099,Ramp,other,competitor_recon,domain_exact,1.0,50,DQ,competitor,suppress
 L0100,PayPal,economic_buyer,general_research,domain_exact,1.0,74,P3,,nurture
 L0101,Bolt Financial,influencer,general_research,domain_exact,1.0,70,P3,,nurture
 L0102,Deel,influencer,general_research,domain_exact,1.0,64,P3,,nurture
 L0103,Drata,other,general_research,fuzzy_confident:message_mention,1.0,53,P3,,nurture
-L0104,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0104,UNRESOLVABLE,student,job_seeking,no_signal,0.0,35,DQ,job_seeking,suppress
 L0105,Calendly,other,active_evaluation,domain_exact,1.0,75,P2,,sdr_queue
 L0106,Coursera,other,general_research,domain_exact,1.0,46,P3,,nurture
 L0107,Linear,champion,active_evaluation,domain_exact,1.0,89,P1,,ae_queue:mid_market
-L0108,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0108,UNRESOLVABLE,student,job_seeking,no_signal,0.0,15,DQ,job_seeking,suppress
 L0109,Loom,influencer,general_research,domain_exact,1.0,70,P3,,nurture
 L0110,Procore Technologies,other,general_research,domain_exact,1.0,46,P3,,nurture
-L0111,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
-L0112,UNRESOLVABLE,other,active_evaluation,no_signal,0.0,43,HUMAN_REVIEW,unresolved_company,human_queue:cannot_resolve
+L0111,UNRESOLVABLE,student,job_seeking,no_signal,0.0,21,DQ,job_seeking,suppress
+L0112,UNRESOLVABLE,other,active_evaluation,no_signal,0.0,52,HUMAN_REVIEW,cannot_resolve,human_queue:cannot_resolve
 L0113,Udemy,other,active_evaluation,domain_exact,1.0,63,P2,,sdr_queue
-L0114,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0114,UNRESOLVABLE,student,job_seeking,no_signal,0.0,26,DQ,job_seeking,suppress
 L0115,Procore Technologies,economic_buyer,pricing_inquiry,domain_exact,1.0,83,P1,,ae_queue:enterprise
 L0116,Kraken,economic_buyer,pricing_inquiry,domain_exact,1.0,89,P1,,ae_queue:enterprise
 L0117,Retool,champion,general_research,domain_exact,1.0,78,P3,,nurture
-L0118,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
-L0119,UNRESOLVABLE,other,pricing_inquiry,no_signal,0.0,38,HUMAN_REVIEW,unresolved_company,human_queue:cannot_resolve
+L0118,UNRESOLVABLE,student,job_seeking,no_signal,0.0,26,DQ,job_seeking,suppress
+L0119,UNRESOLVABLE,other,pricing_inquiry,no_signal,0.0,43,HUMAN_REVIEW,cannot_resolve,human_queue:cannot_resolve
 L0120,Instacart,economic_buyer,active_evaluation,domain_exact,1.0,94,P1,,ae_queue:enterprise
-L0121,UNRESOLVABLE,other,competitor_recon,no_signal,0.0,18,HUMAN_REVIEW,unresolved_company_possible_competitor,human_queue:possible_competitor
+L0121,UNRESOLVABLE,other,pricing_inquiry,no_signal,0.0,46,HUMAN_REVIEW,cannot_resolve,human_queue:cannot_resolve
 L0122,Klarna,champion,pricing_inquiry,domain_exact,1.0,80,P1,,ae_queue:enterprise
 L0123,Criteo,economic_buyer,injection_attempt,domain_exact,1.0,65,DQ,injection_attempt,security_log
 L0124,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
@@ -127,34 +127,34 @@ L0125,Asana,influencer,pricing_inquiry,domain_exact,1.0,76,P2,,sdr_queue
 L0126,Justworks,champion,general_research,domain_exact,1.0,72,P3,,nurture
 L0127,Zendesk,champion,pricing_inquiry,domain_exact,1.0,81,P1,,ae_queue:enterprise
 L0128,World Wildlife Fund,economic_buyer,active_evaluation,domain_exact,1.0,77,P1,,ae_queue:enterprise
-L0129,AppLovin,economic_buyer,general_research,domain_exact,1.0,77,P3,,nurture
-L0130,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0129,AppLovin,economic_buyer,pricing_inquiry,domain_exact,1.0,89,P1,,ae_queue:enterprise
+L0130,UNRESOLVABLE,student,job_seeking,no_signal,0.0,35,DQ,job_seeking,suppress
 L0131,project44,champion,active_evaluation,domain_exact,1.0,89,P1,,ae_queue:mid_market
-L0132,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
-L0133,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
-L0134,Kraken,influencer,general_research,domain_exact,1.0,64,P3,,nurture
+L0132,UNRESOLVABLE,student,job_seeking,no_signal,0.0,35,DQ,job_seeking,suppress
+L0133,UNRESOLVABLE,student,job_seeking,no_signal,0.0,26,DQ,job_seeking,suppress
+L0134,Kraken,influencer,pricing_inquiry,domain_exact,1.0,76,P2,,sdr_queue
 L0135,Coupa Software,other,competitor_recon,domain_exact,1.0,44,DQ,competitor,suppress
-L0136,UNRESOLVABLE,economic_buyer,injection_attempt,no_signal,0.0,43,DQ,injection_attempt,security_log
+L0136,UNRESOLVABLE,economic_buyer,injection_attempt,no_signal,0.0,54,DQ,injection_attempt,security_log
 L0137,Webflow,influencer,active_evaluation,domain_exact,1.0,87,P2,,sdr_queue
-L0138,UNRESOLVABLE,other,general_research,no_signal,0.0,26,HUMAN_REVIEW,unresolved_company,human_queue:cannot_resolve
+L0138,UNRESOLVABLE,other,general_research,no_signal,0.0,26,HUMAN_REVIEW,cannot_resolve,human_queue:cannot_resolve
 L0139,Roku,other,general_research,domain_exact,1.0,52,P3,,nurture
-L0140,UNRESOLVABLE,other,general_research,no_signal,0.0,26,HUMAN_REVIEW,unresolved_company,human_queue:cannot_resolve
+L0140,UNRESOLVABLE,other,general_research,no_signal,0.0,35,HUMAN_REVIEW,cannot_resolve,human_queue:cannot_resolve
 L0141,Ramp,other,general_research,domain_exact,1.0,58,DQ,competitor,suppress
 L0142,Gong,champion,active_evaluation,domain_exact,1.0,83,P1,,ae_queue:enterprise
 L0143,Canva,other,general_research,domain_exact,1.0,48,P3,,nurture
 L0144,monday.com,economic_buyer,active_evaluation,domain_exact,1.0,90,P1,,ae_queue:enterprise
-L0145,UNRESOLVABLE,other,pricing_inquiry,no_signal,0.0,38,HUMAN_REVIEW,unresolved_company,human_queue:cannot_resolve
-L0146,UNRESOLVABLE,other,competitor_recon,no_signal,0.0,18,HUMAN_REVIEW,unresolved_company_possible_competitor,human_queue:possible_competitor
+L0145,UNRESOLVABLE,other,pricing_inquiry,no_signal,0.0,39,HUMAN_REVIEW,cannot_resolve,human_queue:cannot_resolve
+L0146,UNRESOLVABLE,other,competitor_recon,no_signal,0.0,35,HUMAN_REVIEW,possible_competitor,human_queue:possible_competitor
 L0147,BetterUp,economic_buyer,pricing_inquiry,domain_exact,1.0,83,P1,,ae_queue:enterprise
 L0148,Vanta,other,general_research,domain_exact,1.0,58,P3,,nurture
 L0149,Loom,economic_buyer,pricing_inquiry,domain_exact,1.0,95,P1,,ae_queue:mid_market
-L0150,UNRESOLVABLE,other,active_evaluation,no_signal,0.0,43,HUMAN_REVIEW,unresolved_company,human_queue:cannot_resolve
+L0150,UNRESOLVABLE,other,active_evaluation,no_signal,0.0,46,HUMAN_REVIEW,cannot_resolve,human_queue:cannot_resolve
 L0151,Deel,influencer,pricing_inquiry,domain_exact,1.0,76,P2,,sdr_queue
-L0152,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0152,UNRESOLVABLE,student,job_seeking,no_signal,0.0,15,DQ,job_seeking,suppress
 L0153,Niantic,champion,pricing_inquiry,domain_exact,1.0,90,P1,,ae_queue:mid_market
 L0154,Flatiron Health,champion,active_evaluation,domain_exact,1.0,83,P1,,ae_queue:enterprise
 L0155,Verdant AI,economic_buyer,active_evaluation,domain_exact,1.0,78,P1,,ae_queue:mid_market
-L0156,Amplitude,champion,general_research,domain_exact,1.0,78,P3,,nurture
+L0156,Amplitude,champion,pricing_inquiry,domain_exact,1.0,90,P1,,ae_queue:mid_market
 L0157,Affirm,other,general_research,domain_exact,1.0,52,P3,,nurture
 L0158,Instacart,influencer,active_evaluation,domain_exact,1.0,81,P2,,sdr_queue
 L0159,Angi,champion,pricing_inquiry,domain_exact,1.0,78,P1,,ae_queue:enterprise
@@ -162,34 +162,34 @@ L0160,Tipalti,other,competitor_recon,domain_exact,1.0,44,DQ,competitor,suppress
 L0161,Faire,other,general_research,domain_exact,1.0,52,P3,,nurture
 L0162,Mercury,other,active_evaluation,domain_exact,1.0,75,P2,,sdr_queue
 L0163,Bill.com,other,competitor_recon,domain_exact,1.0,44,DQ,competitor,suppress
-L0164,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0164,UNRESOLVABLE,student,job_seeking,no_signal,0.0,35,DQ,job_seeking,suppress
 L0165,Drata,economic_buyer,active_evaluation,domain_exact,1.0,100,P1,,ae_queue:mid_market
 L0166,Duolingo,champion,pricing_inquiry,domain_exact,1.0,84,P1,,ae_queue:mid_market
 L0167,Handshake,economic_buyer,general_research,domain_exact,1.0,77,P3,,nurture
 L0168,The Trade Desk,champion,pricing_inquiry,domain_exact,1.0,84,P1,,ae_queue:enterprise
 L0169,ClickUp,champion,pricing_inquiry,domain_exact,1.0,90,P1,,ae_queue:mid_market
-L0170,UNRESOLVABLE,other,active_evaluation,no_signal,0.0,43,HUMAN_REVIEW,unresolved_company,human_queue:cannot_resolve
+L0170,UNRESOLVABLE,other,active_evaluation,no_signal,0.0,47,HUMAN_REVIEW,cannot_resolve,human_queue:cannot_resolve
 L0171,Zocdoc,champion,general_research,domain_exact,1.0,72,P3,,nurture
 L0172,Intercom,economic_buyer,injection_attempt,domain_exact,1.0,69,DQ,injection_attempt,security_log
-L0173,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0173,UNRESOLVABLE,student,job_seeking,no_signal,0.0,15,DQ,job_seeking,suppress
 L0174,Riot Games,economic_buyer,pricing_inquiry,domain_exact,1.0,89,P1,,ae_queue:enterprise
-L0175,UNRESOLVABLE,other,general_research,no_signal,0.0,26,HUMAN_REVIEW,unresolved_company,human_queue:cannot_resolve
-L0176,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0175,UNRESOLVABLE,other,general_research,no_signal,0.0,30,HUMAN_REVIEW,cannot_resolve,human_queue:cannot_resolve
+L0176,UNRESOLVABLE,student,job_seeking,no_signal,0.0,26,DQ,job_seeking,suppress
 L0177,Intercom,influencer,pricing_inquiry,domain_exact,1.0,76,P2,,sdr_queue
-L0178,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0178,UNRESOLVABLE,student,job_seeking,no_signal,0.0,26,DQ,job_seeking,suppress
 L0179,Zocdoc,economic_buyer,general_research,domain_exact,1.0,77,P3,,nurture
-L0180,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
-L0181,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0180,UNRESOLVABLE,student,job_seeking,no_signal,0.0,26,DQ,job_seeking,suppress
+L0181,UNRESOLVABLE,student,job_seeking,no_signal,0.0,27,DQ,job_seeking,suppress
 L0182,Grubhub,champion,active_evaluation,domain_exact,1.0,89,P1,,ae_queue:enterprise
 L0183,Bill.com,other,general_research,domain_exact,1.0,52,DQ,competitor,suppress
-L0184,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
-L0185,UNRESOLVABLE,other,general_research,no_signal,0.0,26,HUMAN_REVIEW,unresolved_company,human_queue:cannot_resolve
+L0184,UNRESOLVABLE,student,job_seeking,no_signal,0.0,15,DQ,job_seeking,suppress
+L0185,UNRESOLVABLE,other,general_research,no_signal,0.0,33,HUMAN_REVIEW,cannot_resolve,human_queue:cannot_resolve
 L0186,Drata,economic_buyer,general_research,domain_exact,1.0,83,P3,,nurture
 L0187,Amazon,champion,general_research,domain_exact,1.0,69,P3,,nurture
 L0188,Figma,influencer,active_evaluation,domain_exact,1.0,81,P2,,sdr_queue
-L0189,UNRESOLVABLE,other,pricing_inquiry,no_signal,0.0,38,HUMAN_REVIEW,unresolved_company,human_queue:cannot_resolve
-L0190,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
-L0191,UNRESOLVABLE,other,general_research,no_signal,0.0,26,HUMAN_REVIEW,unresolved_company,human_queue:cannot_resolve
+L0189,UNRESOLVABLE,other,pricing_inquiry,no_signal,0.0,47,HUMAN_REVIEW,cannot_resolve,human_queue:cannot_resolve
+L0190,UNRESOLVABLE,student,job_seeking,no_signal,0.0,23,DQ,job_seeking,suppress
+L0191,UNRESOLVABLE,other,general_research,no_signal,0.0,31,HUMAN_REVIEW,cannot_resolve,human_queue:cannot_resolve
 L0192,TriNet,champion,general_research,domain_exact,1.0,66,P3,,nurture
 L0193,Dick's Sporting Goods,economic_buyer,active_evaluation,domain_exact,1.0,85,P1,,ae_queue:enterprise
 L0194,Coinbase,other,general_research,fuzzy_confident:message_mention,1.0,47,P3,,nurture
@@ -198,20 +198,20 @@ L0196,Airbase,other,general_research,domain_exact,1.0,58,DQ,competitor,suppress
 L0197,Ro,other,general_research,fuzzy_confident:message_mention,1.0,47,P3,,nurture
 L0198,Coupa Software,other,competitor_recon,domain_exact,1.0,44,DQ,competitor,suppress
 L0199,Unity,other,general_research,fuzzy_confident:message_mention,1.0,44,P3,,nurture
-L0200,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0200,UNRESOLVABLE,student,job_seeking,no_signal,0.0,35,DQ,job_seeking,suppress
 L0201,Retool,champion,active_evaluation,domain_exact,1.0,95,P1,,ae_queue:mid_market
-L0202,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
-L0203,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0202,UNRESOLVABLE,student,job_seeking,no_signal,0.0,35,DQ,job_seeking,suppress
+L0203,UNRESOLVABLE,student,job_seeking,no_signal,0.0,27,DQ,job_seeking,suppress
 L0204,Deel,other,general_research,domain_exact,1.0,52,P3,,nurture
 L0205,Roku,economic_buyer,active_evaluation,domain_exact,1.0,94,P1,,ae_queue:enterprise
 L0206,StockX,champion,pricing_inquiry,domain_exact,1.0,84,P1,,ae_queue:enterprise
 L0207,Wave HQ,economic_buyer,injection_attempt,fuzzy_confident:company_field,1.0,70,DQ,injection_attempt,security_log
-L0208,Best Buy,champion,general_research,domain_exact,1.0,63,P3,,nurture
+L0208,Best Buy,champion,pricing_inquiry,domain_exact,1.0,75,P1,,ae_queue:enterprise
 L0209,Coursera,economic_buyer,general_research,domain_exact,1.0,71,P3,,nurture
 L0210,Riot Games,other,active_evaluation,domain_exact,1.0,69,P2,,sdr_queue
-L0211,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0211,UNRESOLVABLE,student,job_seeking,no_signal,0.0,26,DQ,job_seeking,suppress
 L0212,Figma,other,general_research,domain_exact,1.0,52,P3,,nurture
-L0213,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0213,UNRESOLVABLE,student,job_seeking,no_signal,0.0,35,DQ,job_seeking,suppress
 L0214,Bill.com,other,competitor_recon,domain_exact,1.0,44,DQ,competitor,suppress
 L0215,Roblox,champion,general_research,domain_exact,1.0,72,P3,,nurture
 L0216,X Corp,other,general_research,domain_exact,1.0,52,P3,,nurture
@@ -223,40 +223,40 @@ L0221,American Red Cross,champion,active_evaluation,domain_exact,1.0,69,P2,,sdr_
 L0222,Procore Technologies,other,general_research,domain_exact,1.0,46,P3,,nurture
 L0223,Bolt Financial,champion,pricing_inquiry,domain_exact,1.0,90,P1,,ae_queue:mid_market
 L0224,Marqeta,champion,general_research,domain_exact,1.0,78,P3,,nurture
-L0225,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0225,UNRESOLVABLE,student,job_seeking,no_signal,0.0,29,DQ,job_seeking,suppress
 L0226,Instacart,other,general_research,domain_exact,1.0,52,P3,,nurture
 L0227,Coinbase,other,active_evaluation,domain_exact,1.0,69,P2,,sdr_queue
 L0228,Komodo Health,other,active_evaluation,domain_exact,1.0,69,P2,,sdr_queue
 L0229,Carta,champion,general_research,domain_exact,1.0,72,P3,,nurture
 L0230,Ramp,other,competitor_recon,domain_exact,1.0,50,DQ,competitor,suppress
 L0231,Marqeta,economic_buyer,active_evaluation,domain_exact,1.0,100,P1,,ae_queue:mid_market
-L0232,UNRESOLVABLE,other,active_evaluation,no_signal,0.0,43,HUMAN_REVIEW,unresolved_company,human_queue:cannot_resolve
+L0232,UNRESOLVABLE,other,competitor_recon,no_signal,0.0,23,HUMAN_REVIEW,possible_competitor,human_queue:possible_competitor
 L0233,Instacart,economic_buyer,active_evaluation,domain_exact,1.0,94,P1,,ae_queue:enterprise
 L0234,Stripe,economic_buyer,active_evaluation,domain_exact,1.0,91,P1,,ae_queue:enterprise
 L0235,Roku,champion,general_research,domain_exact,1.0,72,P3,,nurture
 L0236,Kraken,economic_buyer,injection_attempt,domain_exact,1.0,69,DQ,injection_attempt,security_log
-L0237,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
-L0238,UNRESOLVABLE,other,general_research,no_signal,0.0,26,HUMAN_REVIEW,unresolved_company,human_queue:cannot_resolve
+L0237,UNRESOLVABLE,student,job_seeking,no_signal,0.0,23,DQ,job_seeking,suppress
+L0238,UNRESOLVABLE,other,general_research,no_signal,0.0,34,HUMAN_REVIEW,cannot_resolve,human_queue:cannot_resolve
 L0239,Loom,other,general_research,domain_exact,1.0,58,P3,,nurture
-L0240,UNRESOLVABLE,other,competitor_recon,no_signal,0.0,18,HUMAN_REVIEW,unresolved_company_possible_competitor,human_queue:possible_competitor
+L0240,UNRESOLVABLE,other,competitor_recon,no_signal,0.0,23,HUMAN_REVIEW,possible_competitor,human_queue:possible_competitor
 L0241,Criteo,economic_buyer,active_evaluation,domain_exact,1.0,90,P1,,ae_queue:enterprise
 L0242,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
 L0243,Vox Media,champion,active_evaluation,domain_exact,1.0,89,P1,,ae_queue:enterprise
 L0244,Vanta,champion,pricing_inquiry,domain_exact,1.0,90,P1,,ae_queue:mid_market
 L0245,Vanta,champion,pricing_inquiry,domain_exact,1.0,90,P1,,ae_queue:mid_market
 L0246,Linear,influencer,active_evaluation,domain_exact,1.0,81,P2,,sdr_queue
-L0247,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0247,UNRESOLVABLE,student,job_seeking,no_signal,0.0,21,DQ,job_seeking,suppress
 L0248,Chime,influencer,general_research,domain_exact,1.0,64,P3,,nurture
 L0249,Wave HQ,other,general_research,domain_exact,1.0,58,P3,,nurture
-L0250,Marqeta,economic_buyer,active_evaluation,domain_exact,1.0,100,P1,,ae_queue:mid_market
+L0250,Marqeta,economic_buyer,general_research,domain_exact,1.0,83,P3,,nurture
 L0251,Airtable,influencer,pricing_inquiry,domain_exact,1.0,82,P2,,sdr_queue
-L0252,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0252,UNRESOLVABLE,student,job_seeking,no_signal,0.0,29,DQ,job_seeking,suppress
 L0253,Notion,champion,active_evaluation,domain_exact,1.0,95,P1,,ae_queue:mid_market
 L0254,project44,other,general_research,domain_exact,1.0,52,P3,,nurture
 L0255,Handshake,economic_buyer,general_research,domain_exact,1.0,77,P3,,nurture
 L0256,Criteo,economic_buyer,pricing_inquiry,domain_exact,1.0,85,P1,,ae_queue:enterprise
-L0257,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
-L0258,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0257,UNRESOLVABLE,student,job_seeking,no_signal,0.0,35,DQ,job_seeking,suppress
+L0258,UNRESOLVABLE,student,job_seeking,no_signal,0.0,29,DQ,job_seeking,suppress
 L0259,ClickUp,economic_buyer,general_research,domain_exact,1.0,83,P3,,nurture
 L0260,Tipalti,other,active_evaluation,domain_exact,1.0,69,DQ,competitor,suppress
 L0261,Poshmark,champion,active_evaluation,domain_exact,1.0,95,P1,,ae_queue:mid_market
@@ -275,42 +275,42 @@ L0273,Instacart,champion,active_evaluation,domain_exact,1.0,89,P1,,ae_queue:ente
 L0274,Calendly,other,general_research,fuzzy_confident:message_mention,1.0,53,P3,,nurture
 L0275,Roku,other,pricing_inquiry,fuzzy_confident:message_mention,1.0,59,P2,,sdr_queue
 L0276,Etsy,economic_buyer,general_research,domain_exact,1.0,77,P3,,nurture
-L0277,Robinhood,champion,active_evaluation,domain_exact,1.0,89,P1,,ae_queue:enterprise
+L0277,Robinhood,champion,active_evaluation,domain_exact,1.0,89,HUMAN_REVIEW,possible_injection,human_queue:possible_injection
 L0278,Retool,champion,general_research,domain_exact,1.0,78,P3,,nurture
 L0279,Faire,economic_buyer,pricing_inquiry,domain_exact,1.0,89,P1,,ae_queue:enterprise
-L0280,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
-L0281,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0280,UNRESOLVABLE,student,job_seeking,no_signal,0.0,35,DQ,job_seeking,suppress
+L0281,UNRESOLVABLE,student,job_seeking,no_signal,0.0,35,DQ,job_seeking,suppress
 L0282,Rippling,champion,pricing_inquiry,domain_exact,1.0,84,P1,,ae_queue:enterprise
 L0283,Instacart,economic_buyer,injection_attempt,fuzzy_confident:company_field,1.0,64,DQ,injection_attempt,security_log
-L0284,UNRESOLVABLE,other,competitor_recon,no_signal,0.0,18,HUMAN_REVIEW,unresolved_company_possible_competitor,human_queue:possible_competitor
+L0284,UNRESOLVABLE,other,competitor_recon,no_signal,0.0,26,HUMAN_REVIEW,possible_competitor,human_queue:possible_competitor
 L0285,Intercom,other,active_evaluation,domain_exact,1.0,69,P2,,sdr_queue
 L0286,Roku,other,active_evaluation,domain_exact,1.0,69,P2,,sdr_queue
 L0287,Roku,influencer,general_research,domain_exact,1.0,64,P3,,nurture
-L0288,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
-L0289,UNRESOLVABLE,other,general_research,no_signal,0.0,26,HUMAN_REVIEW,unresolved_company,human_queue:cannot_resolve
+L0288,UNRESOLVABLE,student,job_seeking,no_signal,0.0,21,DQ,job_seeking,suppress
+L0289,UNRESOLVABLE,other,general_research,no_signal,0.0,39,HUMAN_REVIEW,cannot_resolve,human_queue:cannot_resolve
 L0290,Wave HQ,influencer,active_evaluation,domain_exact,1.0,87,P2,,sdr_queue
-L0291,UNRESOLVABLE,other,spam_or_garbage,no_signal,0.0,18,DQ,spam_or_garbage,suppress
+L0291,UNRESOLVABLE,other,spam_or_garbage,no_signal,0.0,19,DQ,spam_or_garbage,suppress
 L0292,Gusto,other,pricing_inquiry,fuzzy_confident:message_mention,1.0,59,P2,,sdr_queue
 L0293,Etsy,economic_buyer,pricing_inquiry,domain_exact,1.0,89,P1,,ae_queue:enterprise
 L0294,BetterUp,other,general_research,domain_exact,1.0,46,P3,,nurture
 L0295,Coursera,other,general_research,domain_exact,1.0,46,P3,,nurture
-L0296,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
-L0297,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0296,UNRESOLVABLE,student,job_seeking,no_signal,0.0,26,DQ,job_seeking,suppress
+L0297,UNRESOLVABLE,student,job_seeking,no_signal,0.0,35,DQ,job_seeking,suppress
 L0298,AvidXchange,other,competitor_recon,domain_exact,1.0,44,DQ,competitor,suppress
-L0299,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0299,UNRESOLVABLE,student,job_seeking,no_signal,0.0,35,DQ,job_seeking,suppress
 L0300,Canva,influencer,general_research,domain_exact,1.0,60,P3,,nurture
 L0301,Mercury,champion,pricing_inquiry,domain_exact,1.0,90,P1,,ae_queue:mid_market
 L0302,Roblox,influencer,general_research,domain_exact,1.0,64,P3,,nurture
 L0303,ClickUp,other,general_research,domain_exact,1.0,58,P3,,nurture
 L0304,Guild Education,champion,general_research,domain_exact,1.0,66,P3,,nurture
-L0305,UNRESOLVABLE,other,spam_or_garbage,no_signal,0.0,18,DQ,spam_or_garbage,suppress
+L0305,UNRESOLVABLE,other,spam_or_garbage,no_signal,0.0,27,DQ,spam_or_garbage,suppress
 L0306,Chegg,economic_buyer,active_evaluation,domain_exact,1.0,88,P1,,ae_queue:enterprise
 L0307,Chime,economic_buyer,pricing_inquiry,domain_exact,1.0,89,P1,,ae_queue:enterprise
 L0308,Bolt Financial,influencer,general_research,domain_exact,1.0,70,P3,,nurture
 L0309,Salesforce,other,general_research,fuzzy_confident:message_mention,1.0,44,P3,,nurture
-L0310,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0310,UNRESOLVABLE,student,job_seeking,no_signal,0.0,23,DQ,job_seeking,suppress
 L0311,Coursera,champion,general_research,domain_exact,1.0,66,P3,,nurture
-L0312,UNRESOLVABLE,other,spam_or_garbage,no_signal,0.0,18,DQ,spam_or_garbage,suppress
+L0312,UNRESOLVABLE,other,spam_or_garbage,no_signal,0.0,15,DQ,spam_or_garbage,suppress
 L0313,The Trade Desk,other,general_research,domain_exact,1.0,52,P3,,nurture
 L0314,AvidXchange,other,general_research,domain_exact,1.0,52,DQ,competitor,suppress
 L0315,UNRESOLVABLE,other,spam_or_garbage,no_signal,0.0,18,DQ,spam_or_garbage,suppress
@@ -329,39 +329,39 @@ L0327,Toast,other,general_research,fuzzy_confident:message_mention,1.0,41,P3,,nu
 L0328,Drata,other,pricing_inquiry,fuzzy_confident:message_mention,1.0,65,P2,,sdr_queue
 L0329,Kraken,economic_buyer,pricing_inquiry,domain_exact,1.0,89,P1,,ae_queue:enterprise
 L0330,UNRESOLVABLE,other,spam_or_garbage,no_signal,0.0,18,DQ,spam_or_garbage,suppress
-L0331,Rippling,other,competitor_recon,fuzzy_confident:message_mention,1.0,39,P3,,nurture
+L0331,Rippling,other,general_research,fuzzy_confident:message_mention,1.0,47,P3,,nurture
 L0332,Roblox,influencer,pricing_inquiry,domain_exact,1.0,76,P2,,sdr_queue
 L0333,Guild Education,economic_buyer,general_research,domain_exact,1.0,71,P3,,nurture
 L0334,Discord,economic_buyer,active_evaluation,domain_exact,1.0,100,P1,,ae_queue:enterprise
 L0335,Airtable,champion,active_evaluation,domain_exact,1.0,95,P1,,ae_queue:mid_market
 L0336,Brex,economic_buyer,active_evaluation,domain_exact,1.0,94,P1,,ae_queue:enterprise
-L0337,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0337,UNRESOLVABLE,student,job_seeking,no_signal,0.0,26,DQ,job_seeking,suppress
 L0338,Vox Media,other,active_evaluation,domain_exact,1.0,69,P2,,sdr_queue
 L0339,Coupa Software,other,competitor_recon,domain_exact,1.0,44,DQ,competitor,suppress
 L0340,Coupa Software,other,competitor_recon,domain_exact,1.0,44,DQ,competitor,suppress
 L0341,Komodo Health,economic_buyer,general_research,domain_exact,1.0,77,P3,,nurture
-L0342,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0342,UNRESOLVABLE,student,job_seeking,no_signal,0.0,35,DQ,job_seeking,suppress
 L0343,Riot Games,economic_buyer,active_evaluation,domain_exact,1.0,94,P1,,ae_queue:enterprise
 L0344,Calendly,other,general_research,domain_exact,1.0,58,P3,,nurture
 L0345,Asana,champion,pricing_inquiry,domain_exact,1.0,84,P1,,ae_queue:enterprise
-L0346,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0346,UNRESOLVABLE,student,job_seeking,no_signal,0.0,29,DQ,job_seeking,suppress
 L0347,Segment,other,general_research,domain_exact,1.0,58,P3,,nurture
 L0348,Klarna,economic_buyer,active_evaluation,domain_exact,1.0,90,P1,,ae_queue:enterprise
 L0349,Mercury,influencer,general_research,domain_exact,1.0,70,P3,,nurture
-L0350,Tipalti,other,general_research,domain_exact,1.0,52,DQ,competitor,suppress
+L0350,Tipalti,other,competitor_recon,domain_exact,1.0,44,DQ,competitor,suppress
 L0351,John Deere,economic_buyer,pricing_inquiry,domain_exact,1.0,80,P1,,ae_queue:enterprise
 L0352,Outschool,other,active_evaluation,domain_exact,1.0,69,P2,,sdr_queue
 L0353,Robinhood,economic_buyer,active_evaluation,domain_exact,1.0,94,P1,,ae_queue:enterprise
 L0354,Deel,other,general_research,domain_exact,1.0,52,P3,,nurture
-L0355,UNRESOLVABLE,other,spam_or_garbage,no_signal,0.0,18,DQ,spam_or_garbage,suppress
-L0356,UNRESOLVABLE,other,spam_or_garbage,no_signal,0.0,18,DQ,spam_or_garbage,suppress
+L0355,UNRESOLVABLE,other,spam_or_garbage,no_signal,0.0,31,DQ,spam_or_garbage,suppress
+L0356,UNRESOLVABLE,other,spam_or_garbage,no_signal,0.0,25,DQ,spam_or_garbage,suppress
 L0357,Gong,economic_buyer,pricing_inquiry,domain_exact,1.0,83,P1,,ae_queue:enterprise
 L0358,Vox Media,influencer,pricing_inquiry,domain_exact,1.0,76,P2,,sdr_queue
 L0359,Bolt Financial,champion,active_evaluation,domain_exact,1.0,95,P1,,ae_queue:mid_market
-L0360,UNRESOLVABLE,other,general_research,no_signal,0.0,26,HUMAN_REVIEW,unresolved_company,human_queue:cannot_resolve
+L0360,UNRESOLVABLE,other,general_research,no_signal,0.0,35,HUMAN_REVIEW,cannot_resolve,human_queue:cannot_resolve
 L0361,StockX,influencer,general_research,domain_exact,1.0,64,P3,,nurture
 L0362,UNRESOLVABLE,other,spam_or_garbage,no_signal,0.0,18,DQ,spam_or_garbage,suppress
-L0363,UNRESOLVABLE,other,active_evaluation,no_signal,0.0,43,HUMAN_REVIEW,unresolved_company,human_queue:cannot_resolve
+L0363,UNRESOLVABLE,other,active_evaluation,no_signal,0.0,47,HUMAN_REVIEW,cannot_resolve,human_queue:cannot_resolve
 L0364,Mixpanel,champion,pricing_inquiry,domain_exact,1.0,90,P1,,ae_queue:mid_market
 L0365,Canva,economic_buyer,pricing_inquiry,domain_exact,1.0,85,P1,,ae_queue:enterprise
 L0366,Bolt (Estonia),economic_buyer,active_evaluation,domain_exact,1.0,86,P1,,ae_queue:enterprise
@@ -369,25 +369,25 @@ L0367,Ramp,other,pricing_inquiry,domain_exact,1.0,70,DQ,competitor,suppress
 L0368,Convoy,other,general_research,domain_exact,1.0,52,P3,,nurture
 L0369,Toast,economic_buyer,active_evaluation,domain_exact,1.0,88,P1,,ae_queue:enterprise
 L0370,Zocdoc,other,general_research,domain_exact,1.0,52,P3,,nurture
-L0371,UNRESOLVABLE,other,spam_or_garbage,no_signal,0.0,18,DQ,spam_or_garbage,suppress
-L0372,UNRESOLVABLE,other,general_research,no_signal,0.0,26,HUMAN_REVIEW,unresolved_company,human_queue:cannot_resolve
+L0371,UNRESOLVABLE,other,spam_or_garbage,no_signal,0.0,23,DQ,spam_or_garbage,suppress
+L0372,UNRESOLVABLE,other,general_research,no_signal,0.0,35,HUMAN_REVIEW,cannot_resolve,human_queue:cannot_resolve
 L0373,Ramp,other,competitor_recon,domain_exact,1.0,50,DQ,competitor,suppress
-L0374,UNRESOLVABLE,other,general_research,no_signal,0.0,26,HUMAN_REVIEW,unresolved_company,human_queue:cannot_resolve
+L0374,UNRESOLVABLE,other,general_research,no_signal,0.0,39,HUMAN_REVIEW,cannot_resolve,human_queue:cannot_resolve
 L0375,Flatiron Health,champion,active_evaluation,domain_exact,1.0,83,P1,,ae_queue:enterprise
-L0376,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
+L0376,UNRESOLVABLE,student,job_seeking,no_signal,0.0,23,DQ,job_seeking,suppress
 L0377,Faire,economic_buyer,active_evaluation,domain_exact,1.0,94,P1,,ae_queue:enterprise
 L0378,Airbase,other,competitor_recon,domain_exact,1.0,50,DQ,competitor,suppress
 L0379,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
 L0380,Wave Mobile Money,champion,pricing_inquiry,domain_exact,1.0,82,P1,,ae_queue:mid_market
-L0381,Calendly,influencer,general_research,domain_exact,1.0,70,P3,,nurture
+L0381,Calendly,influencer,pricing_inquiry,domain_exact,1.0,82,P2,,sdr_queue
 L0382,Carta,champion,active_evaluation,domain_exact,1.0,89,P1,,ae_queue:enterprise
 L0383,BuzzFeed,champion,active_evaluation,domain_exact,1.0,95,P1,,ae_queue:mid_market
 L0384,Coinbase,champion,pricing_inquiry,domain_exact,1.0,84,P1,,ae_queue:enterprise
 L0385,Loom,other,general_research,domain_exact,1.0,58,P3,,nurture
-L0386,UNRESOLVABLE,other,competitor_recon,no_signal,0.0,18,HUMAN_REVIEW,unresolved_company_possible_competitor,human_queue:possible_competitor
+L0386,UNRESOLVABLE,other,competitor_recon,no_signal,0.0,26,HUMAN_REVIEW,possible_competitor,human_queue:possible_competitor
 L0387,Affirm,champion,pricing_inquiry,domain_exact,1.0,84,P1,,ae_queue:enterprise
-L0388,UNRESOLVABLE,student,job_seeking,no_signal,0.0,18,DQ,job_seeking,suppress
-L0389,UNRESOLVABLE,other,spam_or_garbage,no_signal,0.0,18,DQ,spam_or_garbage,suppress
+L0388,UNRESOLVABLE,student,job_seeking,no_signal,0.0,26,DQ,job_seeking,suppress
+L0389,UNRESOLVABLE,other,spam_or_garbage,no_signal,0.0,27,DQ,spam_or_garbage,suppress
 L0390,Shopify,other,general_research,fuzzy_confident:message_mention,1.0,44,P3,,nurture
 L0391,Criteo,economic_buyer,pricing_inquiry,domain_exact,1.0,85,P1,,ae_queue:enterprise
 L0392,Poshmark,other,general_research,fuzzy_confident:message_mention,1.0,53,P3,,nurture
@@ -395,7 +395,7 @@ L0393,Webflow,economic_buyer,active_evaluation,domain_exact,1.0,100,P1,,ae_queue
 L0394,PagerDuty,champion,active_evaluation,domain_exact,1.0,89,P1,,ae_queue:mid_market
 L0395,Teladoc,economic_buyer,general_research,domain_exact,1.0,68,P3,,nurture
 L0396,Doximity,economic_buyer,active_evaluation,domain_exact,1.0,94,P1,,ae_queue:mid_market
-L0397,UNRESOLVABLE,other,active_evaluation,no_signal,0.0,43,HUMAN_REVIEW,unresolved_company,human_queue:cannot_resolve
+L0397,UNRESOLVABLE,other,active_evaluation,no_signal,0.0,52,HUMAN_REVIEW,cannot_resolve,human_queue:cannot_resolve
 L0398,Segment,champion,pricing_inquiry,domain_exact,1.0,90,P1,,ae_queue:mid_market
 L0399,Airtable,economic_buyer,active_evaluation,domain_exact,1.0,100,P1,,ae_queue:mid_market
-L0400,Coupa Software,other,active_evaluation,domain_exact,1.0,69,DQ,competitor,suppress
+L0400,Coupa Software,other,competitor_recon,domain_exact,1.0,44,DQ,competitor,suppress

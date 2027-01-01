@@ -1,5 +1,18 @@
 # Jev rebuild notes (Phase 5)
 
+> **Historical, July 2026.** How Jev first replaced the local model. The code has moved on, and three claims below did
+> not hold up when they were checked in January 2027. They are kept as written, with the corrections here:
+>
+> - **94.0% against 93.2% is not an improvement.** Jev won 8 leads and lost 5. A difference that small is what chance
+>   looks like (McNemar p = 0.58), and the 400 leads contain only 174 distinct messages.
+> - **"96% of errors are caught before they reach a rep" was not true.** The flag was written to a CSV and nothing read
+>   it, so every flagged lead was routed like the rest. It does route now.
+> - **The cost comparison used Claude Haiku 4.5.** Haiku 5.5 costs a tenth of that. Measured now: $0.035 per 1,000
+>   messages for Jev, $0.146 for Haiku 5.5. Jev's advantage is speed.
+>
+> Current numbers: [evaluation.md](evaluation.md).
+
+
 Working notes on replacing `classify_intent_llm()`'s free-text prompt-and-parse
 step with [TypeSafe AI's Jev](https://typesafe.ai), kept alongside the code
 rather than only in a chat history. This documents what was actually built and

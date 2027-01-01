@@ -3,3 +3,12 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+.ruff_cache/
+
+# Real leads and what we find out about them stay on this machine
+runs/
+data/approvals.db
+data/approved_replies.csv
+data/live_companies.db
+data/dossier.db
+data/dossiers/

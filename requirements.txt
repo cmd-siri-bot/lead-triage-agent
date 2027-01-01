@@ -1,9 +1,11 @@
+anthropic>=2.25,<3
 beautifulsoup4==4.15.0
-Faker==40.31.0
-numpy==2.5.1
-pandas==3.0.3
-python-dateutil==2.9.0.post0
 python-dotenv==1.2.3
 PyYAML==6.0.3
 requests==2.34.2
-typesafe-sdk==0.7.0
+typesafe-sdk==0.7.6
+
+# Optional:
+#   slack_bolt                              the approval queue in Slack
+#   -e ../account-dossier-agent             --live and --dossiers
+#   Faker==40.31.0                          only to regenerate the 400 evaluation leads

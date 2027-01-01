@@ -1,7 +1,10 @@
 # Error Analysis
 
-**Historical — describes the Ollama-based classifier retired in Phase 5.** Kept
-as-is rather than rewritten: it's an accurate dissection of that classifier's
+> **Historical, July 2026.** The mistakes of the local model that Jev replaced. Current numbers:
+> [evaluation.md](evaluation.md).
+
+
+Kept as-is rather than rewritten: it's an accurate dissection of that classifier's
 actual errors at the time, not a claim about current behavior. For the current
 Jev-based classifier's errors (a different failure mode, not a subset of this
 one), see [`jev-rebuild-notes.md`](jev-rebuild-notes.md#final-result).

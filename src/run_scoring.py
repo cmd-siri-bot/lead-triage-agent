@@ -1,70 +1,52 @@
-"""
-run_scoring.py — Phase 3: execute the SQL scoring engine and produce the scored/
-tiered/routed output table, then validate against labels.csv (eval only — the
-scoring engine itself never sees labels.csv).
+"""Runs the SQL scoring engine and writes scored_leads.csv.
 
-Usage: python src/run_scoring.py
+When an answer key exists it prints how the result compares. The scoring itself never reads it.
+
+    python src/run_scoring.py
 """
 
 import csv
 import sqlite3
 from collections import Counter
-from pathlib import Path
+from contextlib import closing
 
-ROOT = Path(__file__).resolve().parent.parent
-DB_FILE = ROOT / "data" / "enrichment.db"
-SQL_FILE = ROOT / "sql" / "scoring_engine.sql"
-OUT_FILE = ROOT / "data" / "scored_leads.csv"
+import paths
+
+SQL_FILE = paths.ROOT / "sql" / "scoring_engine.sql"
+COLUMNS = ["lead_id", "matched_company", "role", "intent", "match_method", "match_confidence", "score", "final_tier",
+           "dq_reason", "routing"]
+
+
+def score(db) -> list[dict]:
+    db.executescript(SQL_FILE.read_text(encoding="utf-8"))
+    return [dict(zip(COLUMNS, r, strict=True)) for r in
+            db.execute(f"SELECT {','.join(COLUMNS)} FROM v_final_routing ORDER BY lead_id")]
+
+
+def print_evaluation(rows: list[dict], labels: dict[str, dict]) -> None:
+    tiers = [(labels[r["lead_id"]]["true_tier"], r["final_tier"]) for r in rows]
+    right = sum(a == b for a, b in tiers)
+    hits = tiers.count(("P1", "P1"))
+    said, real = sum(got == "P1" for _, got in tiers), sum(want == "P1" for want, _ in tiers)
+    print(f"\nTier accuracy: {right}/{len(tiers)} ({100 * right / len(tiers):.1f}%)")
+    print(f"P1 precision:  {hits}/{said}\nP1 recall:     {hits}/{real}")
+    for (want, got), n in Counter(t for t in tiers if t[0] != t[1]).most_common():
+        print(f"  {want} -> {got}: {n}")
 
 
 def main():
-    conn = sqlite3.connect(DB_FILE)
-    conn.executescript(SQL_FILE.read_text(encoding="utf-8"))
-    conn.commit()
-
-    cols = ["lead_id", "matched_company", "role", "intent", "match_method",
-           "match_confidence", "score", "final_tier", "dq_reason", "routing"]
-    rows = conn.execute(f"SELECT {','.join(cols)} FROM v_final_routing").fetchall()
-
-    with open(OUT_FILE, "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        w.writerow(cols)
-        w.writerows(rows)
-
-    by_id = {r[0]: dict(zip(cols, r)) for r in rows}
-    print(f"Scored {len(rows)} leads -> {OUT_FILE}\n")
-    print("Tier distribution:", dict(Counter(r["final_tier"] for r in by_id.values())))
-    print("Routing distribution:", dict(Counter(r["routing"] for r in by_id.values())))
-
-    # --- Validate against labels.csv (eval only, never joined into the SQL itself) ---
-    labels = {r["lead_id"]: r for r in csv.DictReader(open(ROOT / "data" / "labels.csv"))}
-
-    tier_correct = 0
-    confusion = Counter()
-    for lid, lab in labels.items():
-        true_tier = lab["true_tier"]
-        got_tier = by_id[lid]["final_tier"]
-        confusion[(true_tier, got_tier)] += 1
-        if got_tier == true_tier:
-            tier_correct += 1
-
-    p1_true = [lid for lid, lab in labels.items() if lab["true_tier"] == "P1"]
-    p1_got = [lid for lid, r in by_id.items() if r["final_tier"] == "P1"]
-    p1_true_positive = len(set(p1_true) & set(p1_got))
-    p1_precision = p1_true_positive / len(p1_got) if p1_got else 0.0
-    p1_recall = p1_true_positive / len(p1_true) if p1_true else 0.0
-
-    print(f"\nTier accuracy (P1/P2/P3/DQ/HUMAN_REVIEW, {len(labels)} leads): "
-         f"{tier_correct}/{len(labels)} ({tier_correct/len(labels)*100:.1f}%)")
-    print(f"P1 precision: {p1_precision*100:.1f}% ({p1_true_positive}/{len(p1_got)} predicted P1 are correct)")
-    print(f"P1 recall:    {p1_recall*100:.1f}% ({p1_true_positive}/{len(p1_true)} true P1 were caught)")
-
-    print("\nConfusion matrix (true -> predicted), errors only, sorted by frequency:")
-    for (true, got), count in sorted(confusion.items(), key=lambda x: -x[1]):
-        if true != got:
-            print(f"  {true} -> {got}: {count}")
-
-    conn.close()
+    with closing(sqlite3.connect(paths.DB)) as db:
+        rows = score(db)
+    with open(paths.RUN / "scored_leads.csv", "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=COLUMNS)
+        writer.writeheader()
+        writer.writerows(rows)
+    print(f"Scored {len(rows)} leads")
+    print("Tiers:", dict(Counter(r["final_tier"] for r in rows)))
+    print("Destinations:", dict(Counter(r["routing"] for r in rows).most_common()))
+    labels = paths.read_labels()
+    if labels:
+        print_evaluation(rows, labels)
 
 
 if __name__ == "__main__":

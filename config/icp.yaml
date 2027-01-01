@@ -1,47 +1,52 @@
-# icp.yaml — Ideal Customer Profile for Meridian Software
-# Meridian is a fictional AP automation / payables platform (mid-market B2B fintech).
-# This file is the single source of truth for the scoring engine. The SQL layer
-# reads a materialized version of these values from the scoring_weights config table.
-# Format shared with Project 3 (same schema, different vendor values).
+# icp.yaml: who we sell to, how we score them, and which public signals mean they need us.
+#
+# One file, two agents. The lead qualification agent scores inbound leads with it; the
+# account dossier agent computes "Likely Pressures" and "Opening Angles" from it.
+# Both repos carry an identical copy, and a joined run passes the lead agent's copy to
+# the dossier agent, so there is only ever one in play.
+#
+# Meridian Software is fictional. To use this for real, edit `vendor`, `competitor_list`
+# and `pain_map`, then add two or three of your own emails under `voice_examples`.
+
+schema_version: "1.0"
+updated: "2027-01-01"
 
 vendor:
   name: Meridian Software
-  category: accounts-payable automation / global payables
+  category: accounts payable automation and global payables
+  one_liner: >
+    Automates the full accounts payable cycle, from supplier onboarding, invoice
+    processing and approvals to tax compliance and mass global payouts, so finance
+    teams can grow without adding headcount.
   motion: inbound + outbound, mid-market AE-led sales
   acv_band: 25k-120k USD
 
 firmographics:
   industries:
-    # tier: strong = core ICP, fit = sellable, weak = possible but low priority
+    # strong = core ICP, fit = sellable, weak = possible but low priority
     strong:
       - software_saas
       - ecommerce_marketplaces
       - digital_media_adtech
-      - fintech_crypto        # high payee-volume businesses
+      - fintech_crypto              # high payee-volume businesses
       - gaming
     fit:
       - business_services
       - healthcare_tech
       - logistics_supply_chain
       - education_tech
-      - manufacturing_traditional  # reclassified from weak, 2026-07-19 hand-audit:
-      - retail_brick_mortar        # AP pain is largely industry-agnostic; a strong
-                                    # buyer signal (economic_buyer/champion + active
-                                    # intent) shouldn't be capped by industry alone
+      - manufacturing_traditional   # moved up from weak, 2026-07-19 hand-audit: AP pain is
+      - retail_brick_mortar         # mostly industry-agnostic, so a strong buyer signal
+                                    # should not be capped by industry alone
     weak:
       - nonprofit
 
   employee_range:
-    # ranges consumed as bands — enrichment gives estimates, never exact counts
+    # Bands, because enrichment gives estimates and never exact counts.
     sweet_spot: [100, 1000]
-    sellable:   [50, 5000]
-    below_floor: 25          # under this → likely too small, soft penalty
-    hard_floor: 10           # under this → DQ candidate
-
-  revenue_band_usd:
-    sweet_spot: [20000000, 500000000]
-    note: "Only reliably available for public cos (EDGAR) or funded startups (press).
-           Missing revenue is NOT penalized — scorer must handle nulls gracefully."
+    sellable: [50, 5000]
+    below_floor: 25                 # under this: likely too small, soft penalty
+    hard_floor: 10                  # under this: disqualified
 
   funding_stage:
     positive_signal: [series_b, series_c, series_d_plus, public, pe_backed]
@@ -51,59 +56,46 @@ firmographics:
 geography:
   primary: [US, CA]
   secondary: [UK, IE, NL, DE, FR, AU, NZ, IL]
-  restricted: [sanctioned_countries]   # hard DQ
-  other: soft_penalty                  # sellable but deprioritized
+  # Comprehensively sanctioned countries: disqualified outright. A starting point, not
+  # legal advice. Sanctions change, and regions (Crimea, Donetsk, Luhansk) have no code.
+  restricted: [CU, IR, KP, SY]
+  # Anything else is sellable but deprioritized.
 
 personas:
-  # matched against free-text title via normalizer + LLM classification into these enums
-  economic_buyer:
-    - cfo
-    - vp_finance
-    - controller
-  champion:
-    - ap_manager
-    - director_finance_ops
-    - head_of_accounting
-  influencer:
-    - senior_accountant
-    - procurement_lead
-    - finance_systems_admin
-  wrong_persona:               # right company, wrong person — P3 nurture, not DQ
-    - engineering
-    - marketing
-    - sales
-    - hr
-  disqualifying:
-    - student
-    - job_seeker
-    - competitor_employee
+  economic_buyer: [cfo, vp_finance, controller]
+  champion: [ap_manager, director_finance_ops, head_of_accounting]
+  influencer: [senior_accountant, procurement_lead, finance_systems_admin]
+  wrong_persona: [engineering, marketing, sales, hr]   # right company, wrong person
+  disqualifying: [student, job_seeker, competitor_employee]
 
 intent:
-  # the LLM classifies the free-text "what are you looking for?" message into ONE enum
+  # Human-readable summary. The wording the classifier sees is in the lead agent's jev_qualify.py.
   classes:
-    active_evaluation:   "naming a pain, timeline, or comparing vendors"
-    pricing_inquiry:     "asking cost/pricing directly"
-    general_research:    "vague interest, early education"
-    job_seeking:         "asking about roles, internships, careers"
-    competitor_recon:    "competitor asking about features/pricing"
-    spam_or_garbage:     "nonsense, sales pitches TO us, link spam"
-    injection_attempt:   "message tries to instruct the pipeline (security flag, auto-DQ)"
+    active_evaluation: "naming a pain, timeline, or comparing vendors"
+    pricing_inquiry: "asking cost/pricing directly"
+    general_research: "vague interest, early education"
+    job_seeking: "asking about roles, internships, careers"
+    competitor_recon: "competitor asking about features/pricing"
+    spam_or_garbage: "nonsense, sales pitches TO us, link spam"
+    injection_attempt: "message tries to instruct the pipeline (security flag, auto-DQ)"
 
 disqualifiers:
-  hard:                        # any one of these → tier DQ regardless of score
+  hard:                             # any one of these: DQ regardless of score
     - intent in [job_seeking, spam_or_garbage, injection_attempt]
-    - persona == competitor_employee
     - company_domain in competitor_list
     - geography in restricted
-    - personal_email AND company_unresolvable
     - employee_estimate < hard_floor
-  soft:                        # score penalties, not auto-DQ (see scoring_weights)
-    - personal_email but company resolved   # sloppy form fill, still a human
+  human_review:                     # never auto-suppressed, never auto-routed
+    - company cannot be resolved
+    - intent confidence below the floor
+    - message looks like an instruction to the pipeline, but no known attack pattern matched
+  soft:                             # score penalties, see the lead agent's scoring_weights.csv
+    - personal_email but company resolved
+    - low confidence company match
     - employee_estimate below below_floor
     - funding_stage in negative_signal
 
 competitor_list:
-  # real companies (adjacent AP/payables space) used for recon-persona generation
   - tipalti.com
   - bill.com
   - stampli.com
@@ -111,3 +103,109 @@ competitor_list:
   - ramp.com
   - coupa.com
   - avidxchange.com
+
+# ------------------------------------------------------------------
+# The pain map: a public signal -> the pressure it implies -> the angle
+# outreach may build from. Most telling first: when two signals have equally good
+# evidence, the one higher up becomes the opening angle.
+#   patterns      word-bounded regexes, tried first. Case is ignored except in (?-i:...)
+#   detect_in     source types the patterns may match in
+#   min_count     how many open roles it takes before hiring counts as a signal
+#   max_age_days  how long the news stays a reason to call. Older facts do not match, and
+#                 undated ones are ranked low (an open job posting is always current)
+# ------------------------------------------------------------------
+pain_map:
+  - id: hiring_ap_clerks
+    signal: "Hiring 2+ AP clerks / AP specialists"
+    detect_in: [careers, news]
+    patterns:
+      - '\baccounts?[ -]payable\b'
+      - '\bAP (clerk|specialist|analyst|associate|coordinator|accountant|lead|manager)s?\b'
+    min_count: 2
+    persona: AP Manager
+    pressure: "Invoice volume is outgrowing manual processing"
+    angle: "Absorb volume growth without adding clerks"
+
+  - id: hiring_ap_leader
+    signal: "Hiring someone to run accounts payable"
+    detect_in: [careers]
+    patterns:
+      - '\bopen "[^"]*\b(accounts payable|AP) (manager|lead|supervisor|director|head)\b'
+      - '\bopen "[^"]*\b(manager|director|head),? (of )?accounts payable\b'
+    persona: VP Finance / Controller   # the AP lead does not exist yet
+    pressure: "Payables is being built out or handed over, so how it runs is an open question"
+    angle: "Give the new AP lead a system instead of a backlog"
+
+  - id: new_finance_leader
+    signal: "Hiring or just appointed a Controller, VP Finance, CFO or Head of RevOps"
+    detect_in: [careers, news, press_release, filing, blog]
+    patterns:
+      - '\bopen "[^"]*\b(controller|vp,? (of )?finance|vice president,? (of )?finance|head of finance|chief financial officer|cfo|head of (revops|revenue operations|bizops))\b'
+      - '\b(appoint|hire|hiring|name|recruit|join|promot|succeed)\w*\b.{0,80}\b(controller|vp,? (of )?finance|vice president,? (of )?finance|head of finance|chief financial officer|cfo|head of (revops|revenue operations|bizops))\b'
+    max_age_days: 365
+    persona: VP Finance / Controller
+    pressure: "Finance function is changing hands; a systems review is likely"
+    angle: "Help the incoming leader ship a quick win"
+
+  - id: international_expansion
+    signal: "International expansion: new offices, entities, or countries announced"
+    detect_in: [news, press_release, filing, blog, website]
+    patterns:
+      - '\bexpan(d|ds|ded|ding|sion)\b.{0,40}\b(into|to|across)\b.{0,25}(\b(countries|markets)\b|(?-i:\b(?!January|February|March|April|May|June|July|August|September|October|November|December)[A-Z][a-z]+))'
+      - '\b(new|opens?|opened|opening)\b.{0,30}\b(office|entity|entities|subsidiary|headquarters)\b.{0,30}\bin (?-i:[A-Z])'
+    max_age_days: 540
+    persona: CFO
+    pressure: "Cross-border payments, tax forms, and multi-entity AP"
+    angle: "Global payouts and tax compliance without an in-house ops team"
+
+  - id: erp_change
+    signal: "ERP migration, or adopting NetSuite / Sage Intacct"
+    detect_in: [careers, blog, news, press_release]
+    patterns:
+      - '\b(netsuite|sage intacct|oracle fusion|dynamics 365|sap s/4hana)\b'
+      - '\berp\b.{0,40}\b(migrat|implement|rollout|replac|select|transition)\w*'
+      - '\b(migrat|implement|replac|select|transition)\w*\b.{0,40}\berp\b'
+    max_age_days: 540
+    persona: VP Finance / Controller
+    pressure: "Finance stack in flux; integrations being re-evaluated now"
+    angle: "Land during the migration, not after it closes"
+
+  - id: controls_risk
+    signal: "Discloses a problem or risk in internal controls, manual processes or payment fraud"
+    detect_in: [filing, news]
+    patterns:
+      - '\bmaterial weakness(es)?\b'
+      - '\bineffective\b.{0,40}\binternal controls?\b'
+      - '\bmanual (process|processes|controls?)\b'
+    persona: CFO
+    pressure: "Audit and SOX pressure on payables controls"
+    angle: "Controls and audit trail first, ROI second"
+
+  - id: payout_model
+    signal: "Pays many sellers, creators, publishers, contractors or suppliers as part of its business model"
+    detect_in: [website, product_page, filing, news, press_release]
+    patterns:
+      - '\b(pays?|paying|paid|payouts?|payments?) (to |out to )?(its |their |our )?(\w+ ){0,2}(sellers|creators|publishers|contractors|brands|suppliers|merchants|hosts|drivers)\b'
+      - '\b(seller|creator|publisher|contractor|supplier|vendor) payouts?\b'
+    persona: AP Manager
+    pressure: "High payee counts, tax forms (1099/W-8), and payment-error support load"
+    angle: "Payee self-service onboarding and mass payouts"
+
+  - id: hypergrowth
+    signal: "Headcount growing more than 30% a year, or a major funding round in the last year"
+    detect_in: [news, press_release, blog, careers]
+    patterns:
+      - '\braised\b(?!.{0,40}\b(guidance|outlook|forecast|target|prices?)\b).{0,40}[$€£]\s?\d'
+      - '\bseries [b-h]\b(?! (shares|preferred))'
+      - '\bdoubled?\b.{0,40}\b(headcount|team|workforce|employees)\b'
+    max_age_days: 365
+    persona: CFO
+    pressure: "Spend and supplier count scaling faster than finance processes"
+    angle: "Fix it at this size, before it compounds"
+
+# Names and terms outreach may use without citing a claim.
+vocabulary: [AP, ERP]
+
+# Two or three real emails you have sent. Outreach copies their tone, never their facts.
+# Left empty on purpose: made-up examples would only teach it a made-up voice.
+voice_examples: []
